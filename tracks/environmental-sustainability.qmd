@@ -31,7 +31,7 @@ Right-sizing matters most for agentic work, where the model runs for hours and l
 That cuts both ways, and the explorer shows both directions: a single chatbot query uses far less energy than doing the same small task by hand, while a five-day autonomous agent run on 32 GPUs uses far more than the researcher it replaces. Task type decides the answer.
 
 ::: {.slides-cta}
-<a class="btn btn-primary" href="../interactive/ai-footprint-explorer.html" target="_blank">🔎 Open the AI Environmental Footprint Explorer</a>
+<a class="btn btn-primary" href="https://aquistbe.github.io/ai-footprint-explorer/" target="_blank">🔎 Open the AI Environmental Footprint Explorer</a>
 :::
 
 The explorer above puts specific AI tasks (a quick chatbot query, a long reasoning query, an image, a 5-second video) on the same scale as things you already have intuition for — a Google search, an hour of streaming, a load of laundry, a mile of driving — and against the "manual" way of doing the same task. Every figure shows its low/mid/high range and its source. Activity 3 below walks you through it.
@@ -117,11 +117,11 @@ The explorer above puts specific AI tasks (a quick chatbot query, a long reasoni
 <details class="activity"><summary>Activity 3 · Novice — Put AI's footprint on a scale you know (and find its limits)</summary>
 ```
 
-**Time** ~20 min · **Tools** the [AI Environmental Footprint Explorer](../interactive/ai-footprint-explorer.html)
+**Time** ~20 min · **Tools** the [AI Environmental Footprint Explorer](https://aquistbe.github.io/ai-footprint-explorer/)
 
 **Goal.** Practice reasoning with ranges and sourced uncertainty instead of a single scary or reassuring number — and know where the honest answer is "we don't know."
 
-**Setup.** Open the [AI Environmental Footprint Explorer](../interactive/ai-footprint-explorer.html) in a new tab.
+**Setup.** Open the [AI Environmental Footprint Explorer](https://aquistbe.github.io/ai-footprint-explorer/) in a new tab.
 
 **Steps.**
 
@@ -185,7 +185,7 @@ The explorer above puts specific AI tasks (a quick chatbot query, a long reasoni
 
 4. **Now fix the two things that matter.** First the time base: an August 2026 capacity snapshot describes **2026**, not 2025, and in a fleet doubling annually the energy is the integral of the growth curve, not the endpoint times 8,760. Second the load factor: published fleet-wide effective load runs **0.4–0.6**, not 0.6–0.8. The scripts do both, and report a 2026 estimate and a 2025 back-cast separately.
 
-5. **Rank the four corrections by how much each one moves your answer.** Change one parameter at a time from the naive values and record the effect. Then check your ranking against Module "Capacity is not consumption" in the [Footprint Explorer](../interactive/ai-footprint-explorer.html).
+5. **Rank the four corrections by how much each one moves your answer.** Change one parameter at a time from the naive values and record the effect. Then check your ranking against Module "Capacity is not consumption" in the [Footprint Explorer](https://aquistbe.github.io/ai-footprint-explorer/).
 
 6. **State the boundary problem.** In one or two sentences, explain why the IEA figure being larger than de Vries-Gao's does not mean either is wrong.
 
@@ -237,14 +237,14 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [AI Environmental Footprint Explorer](../interactive/ai-footprint-explorer.html) — the interactive tool used in Activity 3.
+- [AI Environmental Footprint Explorer](https://aquistbe.github.io/ai-footprint-explorer/) — the interactive tool used in Activity 3.
 - [ML CO2 Impact](https://mlco2.github.io/impact/) — estimate the carbon of compute.
 
 ---
 
 ## How these materials were built
 
-The [AI Environmental Footprint Explorer](../interactive/ai-footprint-explorer.html) and the activities on this page were built by D. Alex Quistberg with [Claude](https://www.anthropic.com/claude) (Anthropic). Claude did the research synthesis, the code, and the testing; every figure was traced to a primary source and checked before it went in, and the editorial judgments — which numbers to trust, which to leave out, how to frame the disagreements — are the author's.
+The [AI Environmental Footprint Explorer](https://aquistbe.github.io/ai-footprint-explorer/) and the activities on this page were built by D. Alex Quistberg with [Claude](https://www.anthropic.com/claude) (Anthropic). Claude did the research synthesis, the code, and the testing; every figure was traced to a primary source and checked before it went in, and the editorial judgments — which numbers to trust, which to leave out, how to frame the disagreements — are the author's.
 
 Several figures were corrected during that process after checking against primary sources, including a widely repeated per-image estimate that turned out to be about fifteen times too high. That is why the [changelog](https://github.com/aquistbe/DSPH-Faculty-and-Staff-AI-Training/blob/main/CHANGELOG.md) exists, and why nothing in the Explorer is presented without its source.
 

@@ -239,7 +239,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Right-sizing matters most for agentic work, where the model runs for hours and launches its own experiments rather than answering one question. In July 2026 METR proposed a metric it calls the <a href="https://metr.org/blog/2026-07-21-expenditure-horizon/"><em>expenditure horizon</em></a>: the dollar amount at which an AI agent’s progress on a task equals what a human researcher achieves for the same spend. On a hard ML-engineering benchmark, the best model tested crossed at about $3,300 — roughly comparable to a person. The energy accounts are not comparable at that point. A dollar spent on GPU time buys on the order of 15x more electricity than a dollar spent on someone’s hours, so a task where AI and a person cost the same can still differ by an order of magnitude in kilowatt-hours. Cost parity and energy parity are different thresholds, and the metrics the field is building measure the first one.</p>
 <p>That cuts both ways, and the explorer shows both directions: a single chatbot query uses far less energy than doing the same small task by hand, while a five-day autonomous agent run on 32 GPUs uses far more than the researcher it replaces. Task type decides the answer.</p>
 <div class="slides-cta">
-<p><a class="btn btn-primary" href="../interactive/ai-footprint-explorer.html" target="_blank">🔎 Open the AI Environmental Footprint Explorer</a></p>
+<p><a class="btn btn-primary" href="https://aquistbe.github.io/ai-footprint-explorer/" target="_blank">🔎 Open the AI Environmental Footprint Explorer</a></p>
 </div>
 <p>The explorer above puts specific AI tasks (a quick chatbot query, a long reasoning query, an image, a 5-second video) on the same scale as things you already have intuition for — a Google search, an hour of streaming, a load of laundry, a mile of driving — and against the “manual” way of doing the same task. Every figure shows its low/mid/high range and its source. Activity 3 below walks you through it.</p>
 </section>
@@ -317,9 +317,9 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Draft a one-line “responsible use” norm for your team.</p>
 </details>
 <details class="activity"><summary>Activity 3 · Novice — Put AI's footprint on a scale you know (and find its limits)</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> the <a href="../interactive/ai-footprint-explorer.html">AI Environmental Footprint Explorer</a></p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> the <a href="https://aquistbe.github.io/ai-footprint-explorer/">AI Environmental Footprint Explorer</a></p>
 <p><strong>Goal.</strong> Practice reasoning with ranges and sourced uncertainty instead of a single scary or reassuring number — and know where the honest answer is “we don’t know.”</p>
-<p><strong>Setup.</strong> Open the <a href="../interactive/ai-footprint-explorer.html">AI Environmental Footprint Explorer</a> in a new tab.</p>
+<p><strong>Setup.</strong> Open the <a href="https://aquistbe.github.io/ai-footprint-explorer/">AI Environmental Footprint Explorer</a> in a new tab.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>In <strong>Module A</strong>, pick “Typical frontier chatbot query.” Note the mid-range energy figure, then switch the toggle to <strong>Low</strong> and <strong>High</strong>. Write down all three numbers and the everyday activities they land closest to.</p></li>
@@ -378,7 +378,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Note that the two published figures differ from <em>each other</em> by a factor of three before you even add yours.</p></li>
 <li><p><strong>Write down, before reading further, why you think your number is too high.</strong> Be specific — name a quantity and a direction.</p></li>
 <li><p><strong>Now fix the two things that matter.</strong> First the time base: an August 2026 capacity snapshot describes <strong>2026</strong>, not 2025, and in a fleet doubling annually the energy is the integral of the growth curve, not the endpoint times 8,760. Second the load factor: published fleet-wide effective load runs <strong>0.4–0.6</strong>, not 0.6–0.8. The scripts do both, and report a 2026 estimate and a 2025 back-cast separately.</p></li>
-<li><p><strong>Rank the four corrections by how much each one moves your answer.</strong> Change one parameter at a time from the naive values and record the effect. Then check your ranking against Module “Capacity is not consumption” in the <a href="../interactive/ai-footprint-explorer.html">Footprint Explorer</a>.</p></li>
+<li><p><strong>Rank the four corrections by how much each one moves your answer.</strong> Change one parameter at a time from the naive values and record the effect. Then check your ranking against Module “Capacity is not consumption” in the <a href="https://aquistbe.github.io/ai-footprint-explorer/">Footprint Explorer</a>.</p></li>
 <li><p><strong>State the boundary problem.</strong> In one or two sentences, explain why the IEA figure being larger than de Vries-Gao’s does not mean either is wrong.</p></li>
 </ol>
 <p><strong>Expected result.</strong> A defensible band of roughly <strong>120–250 TWh for 2026</strong> and <strong>55–130 TWh for 2025</strong>, a ranked list of what went wrong in the naive version, and a written statement of why your 2025 estimate should sit <em>below</em> the IEA’s 155 TWh rather than matching it.</p>
@@ -424,14 +424,14 @@ ul.task-list li input[type="checkbox"] {
 <section id="useful-resources" class="level2">
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
-<li><a href="../interactive/ai-footprint-explorer.html">AI Environmental Footprint Explorer</a> — the interactive tool used in Activity 3.</li>
+<li><a href="https://aquistbe.github.io/ai-footprint-explorer/">AI Environmental Footprint Explorer</a> — the interactive tool used in Activity 3.</li>
 <li><a href="https://mlco2.github.io/impact/">ML CO2 Impact</a> — estimate the carbon of compute.</li>
 </ul>
 <hr>
 </section>
 <section id="how-these-materials-were-built" class="level2">
 <h2 class="anchored" data-anchor-id="how-these-materials-were-built">How these materials were built</h2>
-<p>The <a href="../interactive/ai-footprint-explorer.html">AI Environmental Footprint Explorer</a> and the activities on this page were built by D. Alex Quistberg with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic). Claude did the research synthesis, the code, and the testing; every figure was traced to a primary source and checked before it went in, and the editorial judgments — which numbers to trust, which to leave out, how to frame the disagreements — are the author’s.</p>
+<p>The <a href="https://aquistbe.github.io/ai-footprint-explorer/">AI Environmental Footprint Explorer</a> and the activities on this page were built by D. Alex Quistberg with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic). Claude did the research synthesis, the code, and the testing; every figure was traced to a primary source and checked before it went in, and the editorial judgments — which numbers to trust, which to leave out, how to frame the disagreements — are the author’s.</p>
 <p>Several figures were corrected during that process after checking against primary sources, including a widely repeated per-image estimate that turned out to be about fifteen times too high. That is why the <a href="https://github.com/aquistbe/DSPH-Faculty-and-Staff-AI-Training/blob/main/CHANGELOG.md">changelog</a> exists, and why nothing in the Explorer is presented without its source.</p>
 <p>Worth naming on a page about AI’s costs: building this used AI, and that use had a footprint. It is a reasonable example of the right-sizing Activity 1 asks you to practise — and of the disclosure this track argues for.</p>
 </section>
