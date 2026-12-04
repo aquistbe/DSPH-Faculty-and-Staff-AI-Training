@@ -1,5 +1,7 @@
 # Demo Script: Moving a Course from Blackboard to Canvas with AI
 
+> Recording a video version? Use `blackboard-to-canvas-recording-script.md` in this folder: it has the clip-by-clip walkthrough with every prompt and command inline.
+
 Session: Faculty discussion (week of November 16, 2026)
 Length: about 30 minutes: 20-minute core demo, 10-minute optional API segment, then questions
 Main tools: Blackboard Learn (Original), Canvas sandbox, ChatGPT Edu (Claude optional), Python 3 for the API segment
