@@ -4,7 +4,7 @@
 
 Session: Faculty discussion (week of November 16, 2026)
 Length: about 30 minutes: 20-minute core demo, 10-minute optional API segment, then questions
-Main tools: Blackboard Learn (Original), Canvas sandbox, ChatGPT Edu (Claude optional), Python 3 for the API segment
+Main tools: Blackboard Learn (Original), Canvas sandbox, Copilot (ChatGPT Edu or Claude as alternatives), Python 3 for the API segment
 Handout: `demo-materials/Blackboard_to_Canvas_Quick_Guide.docx`
 Page for participants: `tracks/blackboard-to-canvas.qmd` ("Moving a Course from Blackboard to Canvas with AI")
 Scripts: `demo-materials/canvas-migration/` (inventory, module builder, page updater, example plan)
@@ -36,10 +36,12 @@ Do the slow steps ahead of time. An import can take several minutes and you don'
 - [ ] Copy your syllabus schedule (weeks and topics) into the same text file.
 - [ ] Optional for contrast: create a second, empty sandbox (or reset the course) so you can start an import live and let it run in the background.
 
-**ChatGPT Edu (and Claude, if you show it)**
+**Copilot (and ChatGPT Edu or Claude, if you show them)**
 
 - [ ] Run the two prompts below once on your real material, so you know what the output looks like and roughly how long it takes.
-- [ ] Open a fresh chat for the live demo. Turn off memory or close unrelated chats in the sidebar if they'd be visible on screen.
+- [ ] Open a fresh chat for the live demo. In Copilot, turn **Work IQ off** (the Work / Web switch) so nothing from your email or files shows up on screen. Collapse the left pane or close unrelated chats if they'd be visible.
+- [ ] If you'll show Claude, pick it from Copilot's model menu (not a model labeled "with Data Retention"), so it runs under Drexel's Copilot protections.
+- [ ] Have ChatGPT Edu open in another tab as a backup.
 
 **API segment (optional)**
 
@@ -65,8 +67,8 @@ Do the slow steps ahead of time. An import can take several minutes and you don'
 | 0:00–0:02 | Why now | The Drexel timeline | Blackboard Original goes read-only Dec 31. Export what you want to reuse now. |
 | 0:02–0:06 | Export and import | Blackboard **Export Package** screen (or screenshot); Canvas **Import Course Content** with the Blackboard content type and **Remove dates** | Export, not Archive: the archive includes student work and grades. Canvas does the moving; no AI needed. |
 | 0:06–0:09 | What came over | Modules page; yellow **Completed** and the issues list; link validator results | This is the mess: flat structure, duplicates, broken Blackboard links, no dates. Here's where AI helps. |
-| 0:09–0:14 | AI sorts the cleanup | ChatGPT Edu, Prompt 1 | It sorts the to-do list and drafts modules from my syllabus. I check every placement. It doesn't know my course. |
-| 0:14–0:19 | AI rebuilds a page | ChatGPT Edu, Prompt 2; paste into Canvas; accessibility checker; Student View | Same content, clean structure, alt text. It flags dates and Blackboard links; it doesn't guess. Compare before you save. |
+| 0:09–0:14 | AI sorts the cleanup | Copilot, Prompt 1 | It sorts the to-do list and drafts modules from my syllabus. I check every placement. It doesn't know my course. |
+| 0:14–0:19 | AI rebuilds a page | Copilot, Prompt 2; paste into Canvas; accessibility checker; Student View | Same content, clean structure, alt text. It flags dates and Blackboard links; it doesn't guess. Compare before you save. |
 | 0:19–0:20 | What still needs you | The "What still needs your hands" list on the page | Dates, quiz settings, rubrics, blogs/journals/wikis, integrations like Course Reserves. |
 | 0:20–0:30 | Optional: the API | Terminal: inventory → `inventory.md` flags → module plan → dry run → (optional) apply one module → page export/update dry run | Read-only first, dry run second, sandbox always. The token never leaves my computer. |
 | 0:30– | Questions | — | Point to the page, the handout, and ITG. |
@@ -130,7 +132,7 @@ Show the first two for sure. The `--apply` steps are optional live.
 ## Talking points
 
 - **Export vs. archive.** The export package is instructor content only. The archive adds submissions, grades, and discussion posts. Still check uploaded files: you may have uploaded something with student names yourself.
-- **Which AI tool.** ChatGPT Edu is the Drexel-approved option, governed by Drexel's Terms of Use. Claude on a personal account is for Low Risk data only. Course pages with no student information are usually fine; check first.
+- **Which AI tool.** Copilot (Premium, or Copilot Chat signed in with a Drexel account) and ChatGPT Edu are both Drexel-licensed; the prompts work the same in either. Claude is available two ways: from Copilot Premium's model menu, under Drexel's Copilot protections, or on a personal account, for Low Risk data only. Course pages with no student information are usually fine; check first.
 - **AI doesn't log in to Canvas.** In the API segment, AI helped write the plan; the scripts run on my computer with my token. The token is a password: it never goes into a chat, and I revoke it after.
 - **Dry run, sandbox, backup.** Every script that changes anything shows what it would do first, runs in the sandbox first, and the page updater saves the old version before replacing it.
 - **What AI is bad at here.** Knowing your course. It will place items in plausible weeks, tidy titles, and fill in dates if you let it. Tell it to flag, not fill, and check its placements.
@@ -144,12 +146,12 @@ Show the first two for sure. The `--apply` steps are optional live.
 - **"What about my question pools / publisher test banks?"** Pools may need to be moved separately, and some question types (for example hot spot) aren't supported. For publisher banks, ask the publisher for a Canvas-ready version.
 - **"How do I get a sandbox?"** Tell the room who to ask at DSPH.
 - **"Who can help?"** The Instructional Technology Group (itg@drexel.edu), your unit's Canvas Implementation Lead, and the Countdown to Canvas site. The Teaching and Learning Center offers an OSCQR-based course review.
-- **"Can I just ask AI to do the whole migration?"** No. AI tools can't log in to Canvas for you, and the import tool already does the moving. AI is useful for the judgment-heavy cleanup and for writing scripts you run yourself.
+- **"Can I just ask AI to do the whole migration?"** No. AI tools can't log in to Canvas for you, and the import tool already does the moving. Copilot can't either: Drexel has no Copilot–Canvas connection, and building one would need IT approval and your token. AI is useful for the judgment-heavy cleanup and for writing scripts you run yourself.
 
 ## If something goes wrong live
 
 - **Import still running or failed:** switch to screenshots. Large packages can fail; the fix is to export in smaller pieces.
-- **ChatGPT Edu is slow or down:** show the saved output from your prep run.
+- **Copilot is slow or down:** switch to ChatGPT Edu in the other tab, or show the saved output from your prep run.
 - **Script error:** read the one-line message aloud (it's written for that). 401 means the token; "Could not reach Canvas" means the address. Paste only the error text, never the token, if you ask AI for help.
 - **Something with a student name appears on screen:** stop sharing, remove it, and resume. Better: check in prep.
 

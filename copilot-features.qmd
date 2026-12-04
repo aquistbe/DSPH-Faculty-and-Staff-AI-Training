@@ -46,7 +46,7 @@ This is what the left pane showed for Drexel in December 2026. Yours may be in a
 | **Researcher** | Microsoft's research agent: several minutes of searching the web and your files, then a report with citations. |
 | **Analyst** | Microsoft's data agent: analyzes spreadsheets step by step and shows its work. |
 | **Planner** | An agent for Microsoft Planner: turns goals or meeting notes into a plan with tasks, owners, and dates. |
-| **Adobe Acrobat** | Adobe's agent for PDFs: summarize, ask questions of, and compare PDF files. Made by Adobe, not Microsoft (see [the store](#more-agents-plugins-the-store)). |
+| **Adobe Acrobat** | Adobe's agent for PDFs: summarize, ask questions of, and compare PDF files. Made by Adobe, not Microsoft. It may be listed, but Drexel doesn't currently allow agents from other companies to be connected (see [the store](#more-agents-plugins-the-store)). |
 | **Teach** | Tools for teaching: lesson plans, rubrics, quiz questions, and versions of a reading at different levels. See [Teach](#teach). |
 | **Automations** | Tasks that run on a schedule or when something happens, such as the ones you set up with [Workflows](#workflows). |
 | **New agent** | Build your own agent ([Core 3](workshop3.qmd)). Included with Copilot Premium. |
@@ -166,7 +166,7 @@ Each card says what the feature is, gives one prompt to try, and names what to w
 
 **Try:** *"Draft a rubric for a 1,500-word policy brief in an MPH course on urban health. Four criteria, four levels, with plain descriptions of each level."*
 
-**Watch for:** it drafts; you decide. Check that rubrics and questions match your learning objectives and your [course AI policy](tracks/course-ai-policy.qmd). Don't upload student work with names or grades unless Drexel's rules for student records allow it.
+**Watch for:** it drafts; you decide. Check that rubrics and questions match your learning objectives and your [course AI policy](tracks/course-ai-policy.qmd). Copilot Premium is approved for student records, but include only what the task needs: a rubric rarely needs a student's name. Don't put student information in an agent or notebook you share with others.
 
 ### Create
 
@@ -186,7 +186,7 @@ Each card says what the feature is, gives one prompt to try, and names what to w
 | **SharePoint List agent** | Creates and fills in SharePoint lists by chat | Inventories, contact lists, event or request tracking |
 | **Planner** | Plans and tasks in Microsoft Planner | Project and grant timelines, event planning |
 | **Learning** | Suggests training on a topic, from Microsoft and LinkedIn Learning | Building a skill at your own pace |
-| **Priority Matrix** | Sorts tasks into urgent / important | Personal task triage. Made by another company (Appfluence) |
+| **Priority Matrix** | Sorts tasks into urgent / important | Personal task triage. Made by another company (Appfluence), so not available at Drexel for now |
 | **Workforce Insights** | Reports on how teams spend time in meetings and email | Mostly for managers; likely needs extra setup to show anything useful |
 
 ### What you may hear about but not see
@@ -196,9 +196,9 @@ Each card says what the feature is, gives one prompt to try, and names what to w
 
 I haven't tested each agent at Drexel; the descriptions come from the store listings and Microsoft's documentation. Try them on low-risk work first.
 
-::: {.callout-warning}
-## Check who made an agent before giving it Drexel data
-Each store listing shows who made the agent. **Microsoft's own agents** (Researcher, Analyst, Planner, Workflows, Prompt Coach, and others) run under Drexel's Copilot data protections. **Agents made by other companies** (such as Adobe Acrobat or Priority Matrix) may send your content to that company's service, under that company's terms. Drexel's PHI approval for Copilot Premium doesn't automatically cover them. Read the listing's privacy details and use these with low-risk data unless Drexel has said otherwise.
+::: {.callout-note}
+## Agents from other companies
+Each store listing shows who made the agent. **Microsoft's own agents** (Researcher, Analyst, Planner, Workflows, Prompt Coach, and others) run under Drexel's Copilot data protections. **Agents made by other companies** (such as Adobe Acrobat or Priority Matrix) may appear in the store, but Drexel doesn't currently allow them to be connected. If that changes, remember that they can send your content to that company's service, under that company's terms, which Drexel's Copilot approval doesn't automatically cover.
 :::
 
 ## Where to start, by role

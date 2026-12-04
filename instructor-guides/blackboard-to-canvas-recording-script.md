@@ -25,10 +25,12 @@ Live-session version: `blackboard-to-canvas-demo.md`. Participant page: `tracks/
 - [ ] **Syllabus schedule:** weeks and topics.
 - [ ] **One messy page's HTML:** open the page → Edit → `</>` (HTML editor, bottom right) → copy. A Blackboard folder page or the old syllabus page works well.
 
-### ChatGPT Edu
+### Copilot (or ChatGPT Edu or Claude)
 
 - [ ] Run Prompts 1 and 2 (below) once on your real material so you know what the output looks like.
-- [ ] For the recording, open a **fresh chat**. Hide or close unrelated chats in the sidebar.
+- [ ] For the recording, open a **fresh chat**. Collapse the left pane or hide unrelated chats.
+- [ ] In Copilot, turn **Work IQ off** (the Work / Web switch), so nothing from your email or files appears in an answer.
+- [ ] Say once on camera that the same prompts work in ChatGPT Edu, and in Claude (chosen from Copilot's model menu, or on a personal account for Low Risk content only).
 
 ### API clip only
 
@@ -96,7 +98,7 @@ clear
 
 ### Clip 4. AI sorts the cleanup and plans modules (4–5 min)
 
-1. Open ChatGPT Edu (fresh chat).
+1. Open Copilot (fresh chat, Work IQ off).
 2. Paste **Prompt 1**, then paste the import issues, broken links, module list, and syllabus schedule underneath.
 
 **Prompt 1**
@@ -126,7 +128,7 @@ Move the policy brief to Week 9 and split Week 5 into two modules.
 
 1. In Canvas, open the messy page. Show it as students would see it.
 2. Click **Edit → `</>`** to show the HTML. Copy it.
-3. In ChatGPT Edu, paste **Prompt 2**, then the HTML underneath.
+3. In Copilot, paste **Prompt 2**, then the HTML underneath.
 
 **Prompt 2**
 
@@ -181,7 +183,7 @@ python3 canvas_inventory.py COURSE_ID
    Open `inventory.md` and show the **Flags** section (Blackboard links, empty pages, duplicates, items outside any module, assignments with no due date).
    **Say:** This only reads. It changes nothing.
 
-2. **Plan.** In ChatGPT Edu, paste **Prompt 3**, then `inventory.md` and the syllabus schedule underneath.
+2. **Plan.** In Copilot, paste **Prompt 3**, then `inventory.md` and the syllabus schedule underneath.
 
 **Prompt 3**
 
@@ -232,7 +234,7 @@ If you skip this clip, a 30-second screenshot of the `inventory.md` Flags sectio
 - [ ] Watch every clip and cut or blur:
   - any student name;
   - the token, the `export` lines, or Terminal history;
-  - unrelated chats in the ChatGPT sidebar;
+  - unrelated chats in the Copilot or ChatGPT sidebar, and anything Work IQ pulled from your email or files;
   - email or calendar pop-ups.
 - [ ] Check captions. Auto-captions often get "Canvas," "OSCQR," "ITG," and course names wrong.
 - [ ] Revoke the token: **Account → Settings**.

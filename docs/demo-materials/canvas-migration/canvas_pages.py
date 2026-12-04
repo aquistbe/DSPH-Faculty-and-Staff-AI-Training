@@ -13,8 +13,8 @@ update   Compares each file in pages/ with the page now in Canvas. Only pages
          Canvas version to backup/<page-url>.html, then uploads your version.
          It never creates or deletes pages, and never touches page titles.
 
-Edit the files in pages/ with any editor, or paste one into ChatGPT Edu or
-Claude, ask for a cleaned-up version, and save the result over the file. Check
+Edit the files in pages/ with any editor, or paste one into Copilot, ChatGPT Edu,
+or Claude, ask for a cleaned-up version, and save the result over the file. Check
 each page has no student names, grades, or feedback before you paste it.
 
 Setup (Mac Terminal; on Windows PowerShell use $env:NAME="value"):

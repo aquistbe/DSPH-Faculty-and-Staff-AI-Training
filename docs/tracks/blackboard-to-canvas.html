@@ -297,7 +297,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Export, don’t archive.</strong> In Blackboard, an <strong>Export Package</strong> contains course content only. An <strong>Archive</strong> adds student submissions, grades, and discussion posts. Use the export for everything on this page.</li>
-<li><strong>Check the export for student information anyway.</strong> Course files can include things you uploaded yourself: an old roster, a graded spreadsheet, a sample of student work. Remove those before any file goes near an AI tool.</li>
+<li><strong>Check the export for student information anyway.</strong> Course files can include things you uploaded yourself: an old roster, a graded spreadsheet, a sample of student work. Remove those before any file goes near an AI tool. Copilot Premium and ChatGPT Edu are Drexel-licensed, but cleanup doesn’t need student information, so leave it out. With Claude on a personal account, removing it is required.</li>
 <li><strong>Work in a sandbox.</strong> Import into a practice or sandbox course first, not the course students will see. If you don’t have one, ask the Instructional Technology Group (ITG) at <a href="mailto:itg@drexel.edu">itg@drexel.edu</a>.</li>
 <li><strong>Download the export right away.</strong> Blackboard deletes <a href="https://help.anthology.com/Blackboard/Instructor/en/course-and-content-management/reuse-content/export-and-archive-courses.html">user-created export packages after 30 days</a>.</li>
 </ul>
@@ -327,17 +327,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="even">
 <td>Sorting import issues, planning modules</td>
 <td>No</td>
-<td>ChatGPT Edu; Claude if the content is Low Risk only</td>
+<td>Copilot; ChatGPT Edu; Claude (see below)</td>
 </tr>
 <tr class="odd">
 <td>Rewriting pages and syllabus text</td>
 <td>Usually no. Check first</td>
-<td>ChatGPT Edu; Claude if Low Risk only</td>
+<td>Copilot; ChatGPT Edu; Claude (see below)</td>
 </tr>
 <tr class="even">
 <td>Writing API scripts</td>
 <td>No (describe the task; don’t upload data)</td>
-<td>ChatGPT Edu, Copilot Chat, or Claude</td>
+<td>Copilot, ChatGPT Edu, or Claude</td>
 </tr>
 <tr class="odd">
 <td>Running scripts with your Canvas token</td>
@@ -346,6 +346,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+<p><strong>Which AI tool.</strong> The prompts below work the same in any of these:</p>
+<ul>
+<li><strong>Copilot</strong> (<a href="../copilot-features.html">Copilot Premium</a> if you’ve opted in, or Copilot Chat in the browser). Turn <strong>Work IQ off</strong> (the Work / Web switch), so answers don’t pull in your email or files. Copilot can’t see your Canvas course; you paste or upload what it needs.</li>
+<li><strong>ChatGPT Edu.</strong> Works the same way.</li>
+<li><strong>Claude.</strong> If you have Copilot Premium, choose Claude from Copilot’s model menu: it then runs under Drexel’s Copilot protections. Claude on a personal claude.ai account is for Low Risk data only.</li>
+</ul>
 <p>Publisher materials (test banks, slide decks) may have license terms that limit how you can copy or share them. Check before pasting them into any tool.</p>
 </section>
 </section>
@@ -378,12 +384,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Common pitfalls.</strong> Importing into the live course instead of the sandbox (an import <em>adds to</em> the course; it does not replace it). Unzipping the export first. Picking <strong>Archive</strong> in Blackboard.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Novice — Sort the cleanup list and plan your modules with AI</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu (or Claude, if the content is Low Risk only)</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot, ChatGPT Edu, or Claude</p>
 <p><strong>Goal.</strong> Turn a messy import into a prioritized to-do list and a cleaner module structure.</p>
 <p><strong>Setup.</strong> Gather three things, as text: (1) the import issues and broken-link lists from Activity 1; (2) your module list (copy it from the <strong>Modules</strong> page, or use <code>inventory.md</code> from Activity 4); (3) your syllabus schedule. Check that none of it names a student.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
-<li><p>Paste the three items into ChatGPT Edu with this prompt:</p>
+<li><p>Paste the three items into Copilot (Work IQ off), ChatGPT Edu, or Claude with this prompt:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>I imported a Blackboard course into a Canvas sandbox. Below are (1) the import issues Canvas reported, (2) the broken links, (3) the current module list, and (4) my syllabus schedule.</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>Do two things:</span>
@@ -399,12 +405,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Stretch (optional).</strong> Ask it to output the plan in the CSV format used by the module-building script in Activity 4 (<code>module,type,ref,title,indent</code>).</p>
 </details>
 <details class="activity"><summary>Activity 3 · Moderate — Rebuild a messy page</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu (or Claude, if Low Risk only), Canvas editor</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot, ChatGPT Edu, or Claude; Canvas editor</p>
 <p><strong>Goal.</strong> Turn a cluttered imported page into a clean, accessible Canvas page without losing content.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>In the sandbox, open a page that came over badly (Blackboard folder pages and the syllabus are common ones). Click <strong>Edit</strong>, then the <strong>HTML editor</strong> button (<code>&lt;/&gt;</code>) at the bottom right of the editor, and copy the HTML.</p></li>
-<li><p>Check it for student names, grades, or feedback. Then paste it into ChatGPT Edu with:</p>
+<li><p>Check it for student names, grades, or feedback. Then paste it into Copilot, ChatGPT Edu, or Claude with:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>This is a course page imported from Blackboard into Canvas. Rewrite the HTML as a clean Canvas page:</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>keep every piece of content and every link; do not add or remove information;</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>use headings (h2, h3) in order, short paragraphs, and real lists;</span>
@@ -422,7 +428,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Common pitfalls.</strong> Accepting “improved” wording you didn’t ask for. Letting the AI fill in dates. Losing an embedded video or file link: if the original had one, the new version must too.</p>
 </details>
 <details class="activity"><summary>Activity 4 · Advanced — Do it in bulk with the Canvas API</summary>
-<p><strong>Time</strong> ~30 min · <strong>Tools</strong> Python 3 (on a Mac, typing <code>python3</code> in Terminal offers to install it if needed), a Canvas access token, your sandbox, ChatGPT Edu or Claude (to plan and to explain errors)</p>
+<p><strong>Time</strong> ~30 min · <strong>Tools</strong> Python 3 (on a Mac, typing <code>python3</code> in Terminal offers to install it if needed), a Canvas access token, your sandbox, and Copilot, ChatGPT Edu, or Claude (to plan and to explain errors)</p>
 <p><strong>Goal.</strong> Take an inventory of the whole imported course, build modules from a plan, and update many pages at once, with dry runs and backups.</p>
 <p><strong>Setup.</strong></p>
 <ol type="1">
@@ -444,7 +450,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>Inventory.</strong> Find the course ID (the number in the course URL) and run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> canvas_inventory.py 123456</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Open <code>inventory.md</code>. The <strong>Flags</strong> section is your cleanup list. Check file names for anything that identifies a student before you share it with an AI tool.</p></li>
-<li><p><strong>Plan.</strong> Paste <code>inventory.md</code> and your syllabus schedule into ChatGPT Edu:</p>
+<li><p><strong>Plan.</strong> Paste <code>inventory.md</code> and your syllabus schedule into Copilot, ChatGPT Edu, or Claude:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Here is an inventory of a Canvas course imported from Blackboard, and my syllabus schedule. Write a module plan as CSV with the columns module,type,ref,title,indent.</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>type is one of Page, Assignment, Quiz, Discussion, File, SubHeader, ExternalUrl.</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ref is the exact "ref" value shown in the inventory (the page_url for pages, the numeric id for everything else). For ExternalUrl, ref is the web address. For SubHeader, leave ref blank and put the text in title.</span>
@@ -533,7 +539,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Use the Blackboard <strong>export package</strong>, not the archive. Before anything goes into an AI tool, check pages and file names for student names, grades, or feedback. ChatGPT Edu is governed by Drexel’s Terms of Use; Claude and other consumer tools are for Low Risk data only. Your Canvas token stays on your computer. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Use the Blackboard <strong>export package</strong>, not the archive. Before anything goes into an AI tool, check pages and file names for student names, grades, or feedback. Copilot (signed in with your Drexel account) and ChatGPT Edu are Drexel-licensed. Claude chosen inside Copilot Premium runs under Copilot’s protections; Claude on a personal account and other consumer tools are for Low Risk data only. Your Canvas token stays on your computer. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
