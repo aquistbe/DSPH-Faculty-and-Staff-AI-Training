@@ -19,7 +19,7 @@ This is a **live demonstration**, not a hands-on workshop. The date will be anno
 
 ## The Example: This Website
 
-The site you are reading was built and is maintained with AI. Since June 2026, the pages, slides, PowerPoint files, demo datasets, and the [AI Environmental Footprint Explorer](interactive/ai-footprint-explorer.html) have been drafted, built, and checked with Claude, mostly through **Claude Code** (an agentic tool that works in a folder of files) and the **Claude desktop app**. Every change is reviewed before it is published, and the full history is public on [GitHub](https://github.com/aquistbe/DSPH-Faculty-and-Staff-AI-Training).
+The site you are reading was built and is maintained with AI. Since June 2026, the pages, slides, PowerPoint files, demo datasets, and the [AI Environmental Footprint Explorer](https://aquistbe.github.io/ai-footprint-explorer/) have been drafted, built, and checked with Claude, mostly through **Claude Code** (an agentic tool that works in a folder of files) and the **Claude desktop app**. Every change is reviewed before it is published, and the full history is public on [GitHub](https://github.com/aquistbe/DSPH-Faculty-and-Staff-AI-Training).
 
 It is a useful example because one project covers the three kinds of work most of us do: **teaching** (building course materials), **admin** (keeping a lot of pages accurate when something changes), and **research** (finding, checking, and citing evidence).
 
@@ -92,7 +92,7 @@ It is a useful example because one project covers the three kinds of work most o
 
 ## Example 3 --- Research: The AI Environmental Footprint Explorer
 
-**The task.** After news reports on data-center water use in July 2026, faculty and students asked how much energy and water AI really uses. The [Footprint Explorer](interactive/ai-footprint-explorer.html) answers that with ranges, sources, and the disagreements left visible.
+**The task.** After news reports on data-center water use in July 2026, faculty and students asked how much energy and water AI really uses. The [Footprint Explorer](https://aquistbe.github.io/ai-footprint-explorer/) answers that with ranges, sources, and the disagreements left visible.
 
 | The AI did | I did |
 |---|---|

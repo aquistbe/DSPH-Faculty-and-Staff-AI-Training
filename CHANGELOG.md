@@ -1,7 +1,7 @@
 # Changelog
 
 Substantive changes to the teaching materials in this repository — principally the
-[AI Environmental Footprint Explorer](interactive/ai-footprint-explorer.html) and the
+[AI Environmental Footprint Explorer](https://github.com/aquistbe/ai-footprint-explorer) and the
 [Environmental Sustainability track](tracks/environmental-sustainability.qmd).
 
 Git history records *that* a figure changed. This file records **what superseded what, and on
@@ -11,6 +11,17 @@ teaching material.
 
 Format: newest first. Each entry names the figure, the old value, the new value, and the source
 that forced the change.
+
+---
+
+## 2026-11-30 — Footprint Explorer moved to its own repository
+
+The AI Environmental Footprint Explorer now lives in
+[aquistbe/ai-footprint-explorer](https://github.com/aquistbe/ai-footprint-explorer), served at
+https://aquistbe.github.io/ai-footprint-explorer/, with its git history. Later changes to its
+figures are logged in [that repository's CHANGELOG](https://github.com/aquistbe/ai-footprint-explorer/blob/main/CHANGELOG.md),
+not here. The entries below are kept as they were. `interactive/ai-footprint-explorer.html` is now a
+redirect to the new address, and links on this site point there directly.
 
 ---
 
