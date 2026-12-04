@@ -13,6 +13,8 @@ Everyone begins with **[Core 1: Foundations & Capabilities](workshop1.qmd)** and
 
 Pick the role closest to yours, then work through the recommended sequence. Each entry links to either a session page or a self-paced track topic. You don't have to do them all — start with the ones marked **start here** and add from there.
 
+Faculty and staff with Copilot Premium: [Copilot Features](copilot-features.qmd#where-to-start-by-role) lists the three Copilot features to learn first for each role.
+
 ---
 
 ## Admin & Operations Staff
@@ -22,7 +24,7 @@ You manage schedules, budgets, reports, events, accreditation documents, and com
 | Order | Topic | Type | Why it matters for you |
 |-------|-------|------|----------------------|
 | 1 | [Core 1: Foundations](workshop1.qmd) | Core session | Prompting basics and data rules — **start here** |
-| 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Summarize, rewrite, and make tables with ChatGPT Edu and Copilot Chat; save reusable prompts |
+| 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Summarize, rewrite, and make tables with Copilot inside Word, Outlook, and Excel; save reusable prompts |
 | 3 | [Copilot for Email in Outlook](tracks/copilot-email.qmd) | Self-paced | Summarize threads, draft replies, and check tone where your email already lives |
 | 4 | [Data Security & Classification](tracks/data-security-classification.qmd) | Self-paced | You handle student records, budgets, and HR data — classification matters |
 | 5 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Catch errors before they reach a report or accreditation document |

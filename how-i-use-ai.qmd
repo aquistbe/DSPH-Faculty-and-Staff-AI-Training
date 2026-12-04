@@ -74,7 +74,7 @@ It is a useful example because one project covers the three kinds of work most o
 
 ## Example 2 --- Admin: One Fact Changes, Ten Pages Need Fixing
 
-**The task.** The site told people to use Copilot inside Word and Excel. Drexel doesn't have that license. Every page that said so needed fixing, and Core 2 needed rebuilding around Copilot Chat. The same week, three topics moved into a new **Everyday Tools** track.
+**The task.** The site told people to use Copilot inside Word and Excel. Drexel didn't have that license at the time (faculty and staff can now opt in to Copilot Premium). Every page that said so needed fixing, and Core 2 needed rebuilding around Copilot Chat. The same week, three topics moved into a new **Everyday Tools** track.
 
 | The AI did | I did |
 |---|---|

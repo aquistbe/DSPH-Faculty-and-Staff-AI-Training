@@ -121,7 +121,7 @@ Software teams are already using a model worth borrowing. In Anthropic's [Code R
 
 Code is easier to check than prose, because code can be run and tested. But the principles carry over to any document: a reviewer that didn't write the draft, every finding tied to the exact passage and the source it conflicts with, the most serious problems first, and a person deciding.
 
-**A simple version you can try now** with ChatGPT Edu or Copilot Chat. Open a **new chat**, so it has no memory of helping you write. Paste your draft and its source, and ask:
+**A simple version you can try now** in Copilot Premium (or ChatGPT Edu). Open a **new chat**, so it has no memory of helping you write. In Copilot, turn **Work IQ** off so it reviews only what you paste. Paste your draft and its source, and ask:
 
 > Review this draft against the source. List every claim, number, or citation the source doesn't support. For each one, quote the sentence from my draft and the passage from the source it conflicts with. Put the most serious problems first. Don't rewrite anything.
 
@@ -177,7 +177,7 @@ That tells a reader nothing they can act on. Which tool? For which parts? Did AI
 
 **Specific and honest---two sentences:**
 
-> I used ChatGPT Edu to brainstorm alternative framings for the significance section before drafting, and to critique the methods section after I had written it; all text in this manuscript was written by me. I verified every citation against the original article and every reported statistic against the source table, and I am responsible for the accuracy of all content, including the sections where AI provided feedback.
+> I used Microsoft 365 Copilot to brainstorm alternative framings for the significance section before drafting, and to critique the methods section after I had written it; all text in this manuscript was written by me. I verified every citation against the original article and every reported statistic against the source table, and I am responsible for the accuracy of all content, including the sections where AI provided feedback.
 
 Notice what makes it work: it names **the tool**, it names **what AI did and did not do** (brainstormed and critiqued; did not draft), it names **the verification step**, and it ends with **accountability**. It's two sentences. It took ninety seconds to write.
 
@@ -244,7 +244,7 @@ These are real DSPH work, spanning administrative, research, teaching, and stude
 
 1. For each of the ten, rate it quickly on three things: **stakes** (who is harmed if it's wrong), **reversibility** (can you undo it), and **verifiability** (can you check it easily). Then assign one of the four levels. Six minutes---move fast, first instinct.
 
-2. Pressure-test the map. Paste your ratings into ChatGPT Edu:
+2. Pressure-test the map. Paste your ratings into Copilot (or ChatGPT Edu):
 
    > Here are ten tasks and the scrutiny level I assigned each, with my stakes/reversibility/verifiability ratings. Which did I likely mis-rate, and which deserve closer human scrutiny than I gave them? Argue the other side for my three most confident calls.
 

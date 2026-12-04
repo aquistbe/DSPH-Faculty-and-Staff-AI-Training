@@ -9,7 +9,7 @@ Which AI tools to use at DSPH, how to get them, and the data rules that come wit
 :::
 :::
 
-This page is the reference for the tools we use across the core sessions and the electives. The short version: **use Drexel-licensed tools for Drexel work, check the Drexel data classification for each tool, and never put regulated or sensitive data into a consumer tool.**
+This page is the reference for the tools we use across the core sessions and the electives. **Copilot Premium is our main tool** for faculty and staff; **ChatGPT Edu** is the second tool and the main one for students. The short version: **use Drexel-licensed tools for Drexel work, check the Drexel data classification for each tool, and never put regulated or sensitive data into a consumer tool.**
 
 Drexel's official hub is **[AI at Drexel](https://drexel.edu/provost/ai)** (Office of the Provost). The **[AI Tools page](https://drexel.edu/provost/ai/tools)** lists each tool's availability and the **data classification level** it's approved for---treat that page as the authoritative source if anything here and Drexel's guidance differ.
 
@@ -17,13 +17,13 @@ Drexel's official hub is **[AI at Drexel](https://drexel.edu/provost/ai)** (Offi
 
 | Tool | Drexel access | Drexel data classification | Best for |
 |------|---------------|----------------------------|----------|
+| **Microsoft 365 Copilot Premium** (Copilot built into Word, Excel, PowerPoint, Outlook, Teams) | **Opt-in** for faculty and professional staff with Drexel's full Microsoft 365 suite; not students | **Approved for protected health information** when used per University policy | Copilot inside your Office apps, answers that draw on your email and files (Work IQ), Researcher and Analyst agents, GPT and Claude models |
 | **ChatGPT Edu** | Faculty, staff, and students, Drexel workspace | Governed by **Drexel ChatGPT Edu Terms of Use** | Writing, summarizing, analysis, plugins, scheduled tasks |
 | **Microsoft Copilot Chat with Enterprise Data Protection** | Students, faculty, and staff | **High Risk Data** when signed in with Drexel account; **Low Risk Data** otherwise | Web-based AI chat, drafting, summarizing |
-| **Microsoft 365 Copilot** (the paid Copilot inside Word, Excel, PowerPoint, Outlook, Teams) | **Not currently provided by Drexel** | n/a | Use Copilot Chat instead: paste or upload your content |
 | **Zoom AI Companion** | Faculty, staff, and students | **High Risk Data** when not recorded/transcribed; **Low Risk Data** when recorded/transcribed | Meeting summaries, recaps, action items |
 | **Adobe Acrobat AI Assistant / PDF Spaces** | Faculty, staff, and students | **Moderate Risk Data** | PDF summarizing, Q&A, cited answers |
 | **Adobe Creative Cloud / Express with Firefly** | Faculty, staff, and students; some licenses are extra cost | **Moderate Risk Data** | Graphics, infographics, communication visuals |
-| **ChatGPT personal, Claude, Gemini, Perplexity, other no-cost tools** | Personal or public access | **Low Risk Data only**; not Drexel-supported | Public or synthetic information only |
+| **ChatGPT personal, Claude (claude.ai and apps), Gemini, Perplexity, other no-cost tools** | Personal or public access | **Low Risk Data only**; not Drexel-supported | Public or synthetic information only |
 
 :::{.callout-important}
 ## The One Rule to Remember
@@ -41,13 +41,60 @@ Regulated or sensitive information --- PHI, non-directory PII, confidential HR i
 - **ChatGPT Edu --- yes.** Students were added in August 2026; sign in with your Drexel account.
 - **Copilot Chat with Enterprise Data Protection --- yes.** Sign in with your Drexel account and confirm EDP is active.
 - **Zoom AI Companion and the Adobe AI tools --- yes**, at the classifications listed in the table above.
-- **Microsoft 365 Copilot inside Word, Excel, PowerPoint, Outlook, and Teams --- no.** Drexel does not currently provide this license to anyone. Use **Copilot Chat in the browser** instead and paste or upload your content; every Copilot Chat prompt in these sessions works that way.
+- **Microsoft 365 Copilot Premium (Copilot inside Word, Excel, PowerPoint, Outlook, and Teams) --- no.** The opt-in is for faculty and professional staff only. Copilot Premium is the main tool in the sessions, so every activity has a **No Premium?** note: use **ChatGPT Edu** (or Copilot Chat in the browser) and paste or upload your content.
 - **Two Edu-workspace features have low-fidelity substitutes** if something isn't enabled for you: a **saved instruction block in a note** that you paste at the top of a chat does roughly what a **plugin** does (you re-paste it each time instead of it being built in), and a **shared OneDrive folder** of files and a written instruction doc does roughly what a **shared Project** does (the AI won't read the folder itself---you attach the files each session).
 - Your **course AI policies come from your instructors**, not from this site — and that includes the **APE** and the **ILE/capstone**, where the supervising instructor, advisor, or preceptor sets the rules. Drexel's [generative AI and teaching guidance](https://drexel.edu/teaching-and-learning/resources/teaching-tech/GAI-and-teaching/) is instructor-level guidance, not a university-wide policy. Read the syllabus first; these tools don't override it.
 
-## ChatGPT Edu (Primary Tool)
+## Microsoft Copilot (Main Tool)
 
-ChatGPT Edu is Drexel's institutionally supported version of ChatGPT. It is the default tool for most of what we do in these sessions.
+Drexel offers two versions of Copilot. They look similar, so it helps to know which one you have.
+
+- **Microsoft 365 Copilot Premium** --- the **main tool in these sessions**. A free **opt-in** for faculty and professional staff who have Drexel's full Microsoft 365 suite (announced December 2026). It puts Copilot inside Word, Excel, PowerPoint, Outlook, Teams, and OneNote. Opting in doesn't change your ChatGPT Edu access.
+- **Copilot Chat with Enterprise Data Protection** --- the free version everyone at Drexel has, including students. It can't work inside your files; you paste or upload instead.
+
+### Microsoft 365 Copilot Premium (opt-in, faculty and staff)
+
+**What it gives you**
+
+- **Copilot inside your Office apps:** draft and edit in Word, work with data in Excel, build slides in PowerPoint, and use **Draft with Copilot** and tone coaching in Outlook
+- **A choice of models:** GPT models from OpenAI and **Claude models from Anthropic**, plus **Think Deeper** for harder problems that need more reasoning
+- **Work IQ:** Copilot can use your Drexel email, meetings, chats, and files to answer questions such as "What did I promise people this week?" You can turn it off when you want answers from the web and the model's training only.
+- **Agents:** Microsoft's **Researcher** (multi-source research) and **Analyst** (data analysis), and simple agents you build yourself
+
+New to all of this? **[Copilot Features](copilot-features.qmd)** walks through the screen, explains each feature, and suggests which to reach for.
+
+**Who can get it**
+
+Faculty and professional staff whose Drexel job includes the **full Microsoft 365 suite**. People with web-only or email-only licenses are not eligible, and buying the full suite yourself does not make you eligible. Students are not included. It's free. Read Drexel's **[Get Started with Microsoft Copilot Premium](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20300/Get-Started-with-Microsoft-Copilot-Premium)** page (FAQ, training, and support), then submit the **[Copilot Premium Opt-in](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request)** form. Once the license is active, sign in at [copilot.cloud.microsoft](https://copilot.cloud.microsoft/) or in the Copilot app (Windows, Mac, iOS, Android); **M365 Copilot (Premium)** appears under your name. For license or access problems, contact the [IT Help Desk](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/Service/10737/IT-Help-Desk/Request). The models offered inside Copilot Premium change over time without any action from you.
+
+**Data rules**
+
+Prompts, responses, and data are **not used to train AI models**, and Drexel has approved Copilot Premium for **protected health information (PHI)** when used in accordance with University policies. That approval is the floor, not a free pass: **IRB protocols, data use agreements, and sponsor terms still apply** (see the Research Data callout above), and the minimum-necessary rule still applies to PHI.
+
+**Work IQ cuts both ways.** It respects your existing Microsoft 365 permissions, so it only sees what you can already open. But that's a lot: with it on, Copilot can pull from any email, chat, or file you can open. Answers may quote sensitive messages you didn't mean to include, and a draft may carry details from one thread into a reply on another. Turn Work IQ off for tasks that don't need your own content, and read every draft before it leaves your hands.
+
+**Choosing a model.** Copilot picks a model for you ("Auto"), or you can choose one from the model menu near the prompt box, including Claude. Microsoft says Claude in Copilot runs under the same Microsoft data terms and Enterprise Data Protection as the GPT models ([Microsoft's Copilot overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview?tabs=microsoft-365-copilot-premium%2Cmicrosoft-copilot-chat-basic-training)). The exception: any model labeled **"with Data Retention"** is stored by Anthropic under Anthropic's own terms, so don't use those with Drexel data. Microsoft's pages don't mention PHI for Claude specifically; for PHI, confirm with the [IT Help Desk](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/Service/10737/IT-Help-Desk/Request) before relying on it.
+
+### Copilot Chat (everyone)
+
+**What it gives you**
+
+- Web-based Copilot Chat for secure drafting, summarizing, and brainstorming when signed in with a Drexel account
+- Summarize, rewrite, and make tables from text or files you paste or upload
+- In Outlook, the free **Summarize** button on email threads and the **Copilot** pane for drafting and feedback ("Draft with Copilot" and "Coaching by Copilot" come only with Copilot Premium)
+- Help with Excel formulas and data questions when you paste the data or upload the file into Copilot Chat
+
+**How to get access**
+
+Sign in with your Drexel account at [m365.cloud.microsoft/chat](https://m365.cloud.microsoft/chat) or open the Copilot pane in Outlook. Confirm that Enterprise Data Protection is active before using it with Drexel content.
+
+**Data rules**
+
+Drexel's AI Tools page lists Copilot Chat with Enterprise Data Protection as usable with **High Risk Data** when signed in with a Drexel account, and **Low Risk Data** otherwise. Since April 2026, the in-app Copilot button in Word, Excel, and PowerPoint requires a paid license; without Copilot Premium, use Copilot Chat in the browser or Outlook instead ([details](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20230)). Do not use a personal Microsoft account for Drexel work.
+
+## ChatGPT Edu (Second Tool; Main Tool for Students)
+
+ChatGPT Edu is Drexel's institutionally supported version of ChatGPT. In these sessions it's the second tool: the **No Premium?** option for students and anyone without Copilot Premium, and the tool we use for plugins and scheduled tasks.
 
 **What it gives you**
 
@@ -64,25 +111,6 @@ ChatGPT Edu is **available to Drexel faculty, professional staff, and students**
 **Data rules**
 
 Use is governed by the [Drexel ChatGPT Edu Terms of Use](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/ArticleDet?ID=20194). Drexel data is not used to train OpenAI models, but the Terms prohibit sensitive information that Drexel must protect by law, contract, or policy. Do **not** enter PHI, non-directory PII, confidential HR information, protected contracts, export-controlled data, or other restricted information. Student directory information may be used when not marked confidential, but use caution with student work and records. ChatGPT Edu does not override IRB protocols, data use agreements, HIPAA, FERPA, or University policy.
-
-## Microsoft Copilot
-
-Drexel provides **Copilot Chat with Enterprise Data Protection** to faculty, staff, and students. Drexel does **not** currently provide the paid **Microsoft 365 Copilot** license, so the Copilot features built into Word, Excel, PowerPoint, and Teams are not available. In these sessions, you paste or upload content into Copilot Chat instead.
-
-**What it gives you**
-
-- Web-based Copilot Chat for secure drafting, summarizing, and brainstorming when signed in with a Drexel account
-- Summarize, rewrite, and make tables from text or files you paste or upload
-- In Outlook, the free **Summarize** button on email threads and the **Copilot** pane for drafting and feedback (the paid "Draft with Copilot" and "Coaching by Copilot" buttons are not available)
-- Help with Excel formulas and data questions when you paste the data or upload the file into Copilot Chat
-
-**How to get access**
-
-Sign in with your Drexel account at [m365.cloud.microsoft/chat](https://m365.cloud.microsoft/chat) or open the Copilot pane in Outlook. Confirm that Enterprise Data Protection is active before using it with Drexel content.
-
-**Data rules**
-
-Drexel's AI Tools page lists Copilot Chat with Enterprise Data Protection as usable with **High Risk Data** when signed in with a Drexel account, and **Low Risk Data** otherwise. Since April 2026, the in-app Copilot button in Word, Excel, and PowerPoint requires the paid Microsoft 365 Copilot license, which Drexel does not currently provide. Use Copilot Chat in the browser or Outlook instead ([details](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20230)). Do not use a personal Microsoft account for Drexel work.
 
 ## Zoom AI Companion (Meetings)
 
@@ -125,6 +153,8 @@ These tools are the focus of the [Documents & Visuals with Adobe](workshop4.qmd)
 ## Consumer and PI-Purchased Tools
 
 Claude, personal ChatGPT, Gemini, Perplexity, Consensus, OpenEvidence, Midjourney, and similar tools may be useful for public information, learning, and fully synthetic examples. They are **not Drexel-supported tools** unless separately approved through Drexel's review process.
+
+**The model is not the tool.** Claude models are available inside Copilot Premium, under Drexel's data protections. That doesn't make claude.ai, the Claude app, or Claude Code approved for Drexel data. The data rules follow the product you sign in to, not the model's name.
 
 Use these tools with **Low Risk Data only**. Drexel notes that data shared with no-cost tools may be used for model training. If you want to purchase or use a tool at a higher data classification level, complete Drexel's Third Party Risk Assessment process first.
 

@@ -11,3 +11,6 @@ assessment-instruments.md
 feedback-forms-setup.md
 current_state.md
 next_session.md
+
+# Node packages for the deck build scripts
+node_modules/

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -38,14 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-e5a00fd6c0fce5251246b1fbc19e77b5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-91bc41451db174b83854b5db29ae4328.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,19 +81,18 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">AI Workshops for DSPH</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -156,6 +156,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Tools &amp; Access</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./copilot-features.html"> 
+<span class="menu-text">Copilot Features</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./resources.html"> 
 <span class="menu-text">Resources</span></a>
   </li>  
@@ -170,6 +174,7 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -178,7 +183,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -188,9 +193,9 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#what-ai-is-and-which-tools-to-use-8-min" id="toc-what-ai-is-and-which-tools-to-use-8-min" class="nav-link" data-scroll-target="#what-ai-is-and-which-tools-to-use-8-min">What AI Is, and Which Tools to Use (8 min)</a></li>
   <li><a href="#what-it-can-do-six-real-tasks-9-min" id="toc-what-it-can-do-six-real-tasks-9-min" class="nav-link" data-scroll-target="#what-it-can-do-six-real-tasks-9-min">What It Can Do: Six Real Tasks (9 min)</a></li>
   <li><a href="#how-ai-gets-things-wrong-and-who-is-responsible-7-min" id="toc-how-ai-gets-things-wrong-and-who-is-responsible-7-min" class="nav-link" data-scroll-target="#how-ai-gets-things-wrong-and-who-is-responsible-7-min">How AI Gets Things Wrong, and Who Is Responsible (7 min)</a></li>
-  <li><a href="#guided-tour-chatgpt-edu-step-by-step" id="toc-guided-tour-chatgpt-edu-step-by-step" class="nav-link" data-scroll-target="#guided-tour-chatgpt-edu-step-by-step">Guided Tour: ChatGPT Edu, Step by Step</a>
+  <li><a href="#guided-tour-copilot-premium-step-by-step" id="toc-guided-tour-copilot-premium-step-by-step" class="nav-link" data-scroll-target="#guided-tour-copilot-premium-step-by-step">Guided Tour: Copilot Premium, Step by Step</a>
   <ul class="collapse">
-  <li><a href="#guided-tour-chatgpt-edu-step-by-step-1" id="toc-guided-tour-chatgpt-edu-step-by-step-1" class="nav-link" data-scroll-target="#guided-tour-chatgpt-edu-step-by-step-1">Guided Tour: ChatGPT Edu, Step by Step</a></li>
+  <li><a href="#guided-tour-copilot-premium-step-by-step-1" id="toc-guided-tour-copilot-premium-step-by-step-1" class="nav-link" data-scroll-target="#guided-tour-copilot-premium-step-by-step-1">Guided Tour: Copilot Premium, Step by Step</a></li>
   </ul></li>
   <li><a href="#activity-1-your-first-three-requests" id="toc-activity-1-your-first-three-requests" class="nav-link" data-scroll-target="#activity-1-your-first-three-requests">Activity 1: Your First Three Requests</a>
   <ul class="collapse">
@@ -207,7 +212,7 @@ ul.task-list li input[type="checkbox"] {
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -242,17 +247,21 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="what-youll-leave-with" class="level2">
 <h2 class="anchored" data-anchor-id="what-youll-leave-with">What You’ll Leave With</h2>
-<p>No experience needed. If you have never opened ChatGPT or Copilot, this session is for you. By the end of this hour, you will be able to:</p>
+<p>No experience needed. If you have never opened Copilot or ChatGPT, this session is for you. By the end of this hour, you will be able to:</p>
 <ol type="1">
-<li>Say in one sentence what tools like ChatGPT do, and what they get wrong</li>
-<li>Know which Drexel tools to use and what information never goes into them</li>
-<li>Sign in to ChatGPT Edu, type a request, and ask a follow-up</li>
+<li>Say in one sentence what tools like Copilot and ChatGPT do, and what they get wrong</li>
+<li>Know which Drexel tools to use and which information goes only into a tool approved for it</li>
+<li>Sign in to Copilot Premium (or ChatGPT Edu), type a request, and ask a follow-up</li>
 <li>Use four simple questions (PTCF) to get a better answer</li>
 </ol>
 </section>
 <section id="run-of-show" class="level2">
 <h2 class="anchored" data-anchor-id="run-of-show">Run of Show</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Time</th>
@@ -274,7 +283,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>0:23–0:33</td>
-<td>Guided tour: ChatGPT Edu, step by step (follow along)</td>
+<td>Guided tour: Copilot Premium, step by step (follow along)</td>
 </tr>
 <tr class="odd">
 <td>0:33–0:44</td>
@@ -329,8 +338,14 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="what-ai-is-and-which-tools-to-use-8-min" class="level2">
 <h2 class="anchored" data-anchor-id="what-ai-is-and-which-tools-to-use-8-min">What AI Is, and Which Tools to Use (8 min)</h2>
-<p><strong>What it is.</strong> ChatGPT and Copilot write text by predicting what words should come next, based on patterns in a huge amount of writing. That makes them good at drafting, summarizing, rewriting, and explaining. It also means they can sound confident and still be wrong. They are not search engines or databases.</p>
-<p><strong>Which tools to use.</strong> For Drexel work, use <strong>ChatGPT Edu</strong> or <strong>Copilot Chat</strong>, both signed in with your Drexel account. Other tools, including personal ChatGPT, Claude, and Gemini, are for public or low-risk information only. Full details are on the <a href="./tools.html">Tools &amp; Access</a> page.</p>
+<p><strong>What it is.</strong> Copilot and ChatGPT write text by predicting what words should come next, based on patterns in a huge amount of writing. That makes them good at drafting, summarizing, rewriting, and explaining. It also means they can sound confident and still be wrong. They are not search engines or databases.</p>
+<p><strong>Which tools to use.</strong> For Drexel work, sign in with your Drexel account:</p>
+<ul>
+<li><strong>Microsoft 365 Copilot Premium</strong> is our main tool. It’s built into Word, Excel, PowerPoint, Outlook, and Teams, and it’s free for faculty and professional staff who <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request">opt in</a>.</li>
+<li><strong>ChatGPT Edu</strong> is our second tool, and the main one for <strong>students</strong>, who can’t get Copilot Premium.</li>
+<li><strong>Copilot Chat</strong> is the free version of Copilot that everyone at Drexel has.</li>
+</ul>
+<p>Other tools, including personal ChatGPT, Claude, and Gemini, are for public or low-risk information only. Full details are on the <a href="./tools.html">Tools &amp; Access</a> page.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -341,7 +356,12 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Never paste in health information about a person, student records, Social Security numbers, or identifiable research data. When in doubt, leave it out or make the details up.</p>
+<p>Sensitive information goes <strong>only into a tool approved for it</strong>, and only when your job and University policy allow it. That means health information about a person, student records, Social Security numbers, and identifiable research data.</p>
+<ul>
+<li><strong>Copilot Premium</strong> is approved for protected health information. ChatGPT Edu is not. Personal AI tools never are.</li>
+<li><strong>Research study data</strong> also needs your PI’s OK and must follow the IRB protocol and any data use agreement.</li>
+<li><strong>In these sessions, use only fictional or non-sensitive material.</strong> When in doubt, leave it out or make the details up.</li>
+</ul>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -377,7 +397,7 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Analyze data and make a figure</strong> (live)</td>
+<td><strong>Analyze data and make a figure</strong> (live, with Copilot’s <strong>Analyst</strong> agent)</td>
 <td>Upload a spreadsheet and ask which speed limits have the highest share of severe pedestrian crashes, with a bar chart, three findings, and any data problems.</td>
 <td>It writes and runs the analysis itself, and flags missing and impossible values. You still check the numbers.</td>
 </tr>
@@ -404,11 +424,11 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td><strong>Form student groups</strong></td>
 <td>Replace names with IDs in Excel first. Upload only IDs plus program, concentration, and coding experience: “Make 6 groups of 4. Each group needs a strong coder, at least two programs, and no more than 2 students from one concentration. Show a table and check each rule.”</td>
-<td>Even in ChatGPT Edu, send the least information needed. Match IDs back to names yourself, and count each rule yourself.</td>
+<td>Even in an approved tool, send the least information needed. Match IDs back to names yourself, and count each rule yourself.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Try the data demo yourself later:</strong> download the <a href="demo-materials/Workshop1_Demo_RivertonPedCrashes.csv">fabricated crash dataset</a> (1,045 crashes in a fictional city), upload it to ChatGPT Edu, and paste this prompt:</p>
+<p><strong>Try the data demo yourself later:</strong> download the <a href="demo-materials/Workshop1_Demo_RivertonPedCrashes.csv">fabricated crash dataset</a> (1,045 crashes in a fictional city). In Copilot Premium, choose the <strong>Analyst</strong> agent, upload the file, and paste this prompt. (No Premium? ChatGPT Edu does the same job.)</p>
 <blockquote class="blockquote">
 <p>This file has pedestrian crashes in our city. Which speed limits have the highest share of crashes where someone was killed or seriously injured? Make a bar chart, give me 3 plain-language findings, and tell me about any data problems.</p>
 </blockquote>
@@ -423,7 +443,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Agentic tools such as Claude, OpenAI Codex, and Copilot agents can open files, run code, and check their own work across many steps. They are not Drexel-supported: use them with public or low-risk information only. Start with ChatGPT Edu.</p>
+<p>Agentic tools can open files, run code, and check their own work across many steps. Copilot Premium includes two built by Microsoft: <strong>Researcher</strong> (gathers sources and writes a structured report) and <strong>Analyst</strong> (works through data). Tools such as Claude Code and OpenAI Codex go further, but they are not Drexel-supported: use them with public or low-risk information only.</p>
 </div>
 </div>
 <hr>
@@ -435,18 +455,18 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>You are responsible.</strong> If your name is on it, you own it: accuracy, fairness, and tone. “The AI wrote it” is never the answer. We return to these rules in <a href="./workshop5.html">Core 4: Verify, Disclose, Decide</a>.</p>
 <hr>
 </section>
-<section id="guided-tour-chatgpt-edu-step-by-step" class="level2 activity">
-<h2 class="activity anchored" data-anchor-id="guided-tour-chatgpt-edu-step-by-step">Guided Tour: ChatGPT Edu, Step by Step</h2>
-<section id="guided-tour-chatgpt-edu-step-by-step-1" class="level3 activity">
-<h3 class="anchored" data-anchor-id="guided-tour-chatgpt-edu-step-by-step-1">Guided Tour: ChatGPT Edu, Step by Step</h3>
+<section id="guided-tour-copilot-premium-step-by-step" class="level2 activity">
+<h2 class="activity anchored" data-anchor-id="guided-tour-copilot-premium-step-by-step">Guided Tour: Copilot Premium, Step by Step</h2>
+<section id="guided-tour-copilot-premium-step-by-step-1" class="level3 activity">
+<h3 class="anchored" data-anchor-id="guided-tour-copilot-premium-step-by-step-1">Guided Tour: Copilot Premium, Step by Step</h3>
 <div class="activity-meta">
 <p>Duration: ~10 minutes | Format: Follow along with the instructor’s shared screen</p>
 </div>
 <p><strong>Goal:</strong> Everyone signed in and comfortable with the screen before we try real tasks.</p>
-<p><strong>Can’t sign in to ChatGPT Edu?</strong> Open Copilot Chat with your Drexel account instead, and say so in the Zoom chat if you need help. Everything today works in either tool.</p>
+<p><strong>No Premium?</strong> Students, and staff who haven’t opted in yet, follow the same steps in <strong>ChatGPT Edu</strong> (or in Copilot Chat at <a href="https://m365.cloud.microsoft/chat">m365.cloud.microsoft/chat</a>). Everything today works in any of the three. Say so in the Zoom chat if you need help.</p>
 <p>React with 👍 in Zoom after each step.</p>
 <ol type="1">
-<li><p><strong>Sign in.</strong> Go to ChatGPT Edu and sign in with your Drexel account. Check that you are in the Drexel workspace (the name appears near the top or bottom left).</p></li>
+<li><p><strong>Sign in.</strong> Go to <a href="https://copilot.cloud.microsoft/">copilot.cloud.microsoft</a> (or open the Copilot app) and sign in with your Drexel account. Check that <strong>M365 Copilot (Premium)</strong> appears under your name. If it doesn’t, your opt-in hasn’t been activated yet; use ChatGPT Edu or Copilot Chat today.</p></li>
 <li><p><strong>Find the message box.</strong> It is at the bottom of the screen. This is where you type your prompt.</p></li>
 <li><p><strong>Type a test prompt and press Enter:</strong></p>
 <blockquote class="blockquote">
@@ -460,6 +480,7 @@ ul.task-list li input[type="checkbox"] {
 <li><p><strong>Copy the answer.</strong> Hover over the response and click the copy icon, then paste it anywhere.</p></li>
 <li><p><strong>Start a new chat.</strong> Click “New chat.” The new chat does not remember the old one.</p></li>
 <li><p><strong>Find your history.</strong> Your past chats are listed on the left. You can rename or delete them there.</p></li>
+<li><p><strong>Find the Work IQ switch.</strong> Work IQ lets Copilot use your Drexel email, files, chats, and meetings to answer. Leave it <strong>off</strong> for today’s activities; you don’t need your own content, and the answers will be easier to compare.</p></li>
 </ol>
 </section>
 <hr>
@@ -472,7 +493,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Duration: ~11 minutes | Format: Individual, hands-on</p>
 </div>
 <p><strong>Goal:</strong> See what the tool does well by giving it everyday tasks.</p>
-<p>Copy each prompt below into ChatGPT Edu, one at a time. Read what comes back. There are no wrong answers here.</p>
+<p>Copy each prompt below into Copilot (or ChatGPT Edu), one at a time. Read what comes back. There are no wrong answers here.</p>
 <p><strong>Request 1 — Summarize</strong></p>
 <blockquote class="blockquote">
 <p>Summarize this in 3 bullet points for a busy colleague:</p>
@@ -584,15 +605,15 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="wrap-up-5-min">Wrap-Up (5 min)</h2>
 <ul>
 <li>AI writes drafts. You check them and decide.</li>
-<li>For Drexel work, use <strong>ChatGPT Edu or Copilot</strong> and follow the data rule.</li>
+<li>For Drexel work, use <strong>Copilot Premium</strong> (or <strong>ChatGPT Edu</strong> if you don’t have Premium) and follow the data rule.</li>
 <li>Before you type, ask the four questions: <strong>Persona, Task, Context, Format</strong>.</li>
 </ul>
-<p><strong>Try this before Core 2:</strong> pick one task you do every week—an email, a summary, a set of notes—and do it once with ChatGPT Edu using PTCF. Bring it to the next session.</p>
+<p><strong>Try this before Core 2:</strong> pick one task you do every week—an email, a summary, a set of notes—and do it once with Copilot or ChatGPT Edu using PTCF. Faculty and staff: if you haven’t opted in to Copilot Premium, <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request">do it now</a> so it’s active for Core 2. Bring it to the next session.</p>
 <hr>
 </section>
 <section id="looking-ahead" class="level2">
 <h2 class="anchored" data-anchor-id="looking-ahead">Looking Ahead</h2>
-<p><strong>Core 2: Workflow Enhancement</strong> — we take the one task you tried this week and make it part of your routine: summarizing, rewriting, and making tables in ChatGPT Edu and Copilot Chat, and saving the prompts that work.</p>
+<p><strong>Core 2: Workflow Enhancement</strong> — we take the one task you tried this week and make it part of your routine: summarizing, rewriting, and making tables with Copilot inside Word, Outlook, and Excel, and saving the prompts that work.</p>
 <hr>
 </section>
 <section id="give-feedback-on-this-workshop" class="level2 unnumbered">
@@ -791,7 +812,8 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -800,8 +822,69 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -815,6 +898,7 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -977,44 +1061,54 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1112,6 +1206,9 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

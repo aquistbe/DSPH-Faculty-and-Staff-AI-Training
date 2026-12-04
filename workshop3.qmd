@@ -9,7 +9,7 @@ format:
 ::: {.day-header}
 # Core 3 · Set It Up Once
 ::: {.day-subtitle}
-Building reusable assistants in ChatGPT Edu, testing their limits, and scheduling routine tasks
+Building reusable assistants in Copilot Premium, testing their limits, and scheduling routine tasks
 :::
 ::: {.day-time}
 Tuesday, November 10, 2026 | 1:00–2:00 PM on Zoom | Have your browser open next to Zoom
@@ -37,8 +37,8 @@ The Word files describe **"Crossing Points,"** a fictional study of pedestrian s
 
 In [Core 2](workshop2.qmd) you saved prompts that worked. In this session you will turn one into an assistant you can reuse. By the end of the hour, you will be able to:
 
-1. Know which tool to use for a reusable assistant: ChatGPT Edu, Copilot Chat, or Claude (personal account, low-risk data only)
-2. Build a reusable assistant in ChatGPT Edu from written instructions and a reference file
+1. Know which tool to use for a reusable assistant: Copilot Premium, ChatGPT Edu, or Claude (personal account, low-risk data only)
+2. Build a reusable assistant (a Copilot **agent**, or a ChatGPT Edu **plugin** if you don't have Premium) from written instructions and a reference file
 3. Write a one-page guardrail card and test whether the assistant follows it
 4. Decide which tasks are worth scheduling and set one up
 5. Keep your instructions in a Word document so you can use them in other tools
@@ -60,6 +60,7 @@ In [Core 2](workshop2.qmd) you saved prompts that worked. In this session you wi
 - Put **Zoom and your browser side by side** so you can follow my screen and work in your own browser.
 - **React with 👍** in Zoom when you finish a step.
 - **If you get stuck, say so in the Zoom chat.** You can paste an error message, but not sensitive content.
+- **No Premium?** Students, and staff who haven't [opted in](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request), build the same assistant as a **plugin in ChatGPT Edu**. Steps for both are below.
 :::
 
 :::{.callout-tip}
@@ -68,8 +69,8 @@ You don't need to be comfortable with every tool to take part. These five skills
 
 1. **See Zoom and your browser at the same time.** In Zoom, choose **View → Side-by-side** while I share my screen. If that's hard, switch back and forth with **Alt+Tab** (Windows) or **Command+Tab** (Mac).
 2. **Download a file.** Click a link under Demo Files. The file goes to your **Downloads** folder.
-3. **Copy text from this page.** Every prompt and set of instructions you need is in a gray box with a small **copy icon** (a clipboard) in its top-right corner. Click the icon, then click in ChatGPT and press **Ctrl+V** (Windows) or **Command+V** (Mac) to paste.
-4. **Attach a file in ChatGPT.** Click the **+** next to the message box, choose your file from **Downloads**, and wait until it shows in the message box.
+3. **Copy text from this page.** Every prompt and set of instructions you need is in a gray box with a small **copy icon** (a clipboard) in its top-right corner. Click the icon, then click in Copilot (or ChatGPT) and press **Ctrl+V** (Windows) or **Command+V** (Mac) to paste.
+4. **Attach a file.** In Copilot or ChatGPT, click the **+** (or paperclip) next to the message box, choose your file from **Downloads**, and wait until it shows in the message box.
 5. **Ask for help.** Type in the Zoom chat or use **Raise Hand** under Reactions.
 
 If you fall behind, it's fine to watch my screen and do the steps later. Everything stays on this page.
@@ -81,6 +82,7 @@ If you fall behind, it's fine to watch my screen and do the steps later. Everyth
 - **Instructions:** what the assistant does, the format it uses, and what it should not do.
 - **Reference file:** a file the assistant always works from, such as a template, a style guide, or a deadline list.
 - **Guardrail:** a rule about what the assistant should refuse, or when it should send you to a person.
+- **Agent (Copilot Premium):** a reusable assistant you build in Copilot from instructions and reference files. Copilot Premium also comes with agents Microsoft built, such as **Researcher** and **Analyst**.
 - **Plugin (ChatGPT Edu):** OpenAI's replacement for custom GPTs. It holds your instructions, your reference files, and, if you add them, connected apps.
 - **Scheduled task:** a prompt that runs by itself at a set time, such as every Monday at 8 AM, and sends you the result.
 :::
@@ -95,7 +97,9 @@ At the end of Core 2 I asked you to save two prompts and use one of them again. 
 
 ## What Has Changed and Which Tool to Use (8 min)
 
-**Custom GPTs are being retired.** OpenAI stopped allowing new custom GPTs on October 26, 2026 and plans to retire them on December 11, 2026 (dates can vary by workspace). They are being replaced by **plugins**, which hold your instructions, your reference files, and, if you add them, connected apps. When a custom GPT is migrated, its instructions become a skill inside the plugin and its files become the plugin's reference files.
+**Copilot Premium lets you build agents.** The Copilot you used inside Word and Excel in Core 2 can also hold a reusable assistant, called an **agent**, that keeps your instructions and reference files. That's today's main tool.
+
+**Custom GPTs are being retired.** If you also use ChatGPT Edu: OpenAI stopped allowing new custom GPTs on October 26, 2026 and plans to retire them on December 11, 2026 (dates can vary by workspace). They are being replaced by **plugins**, which hold your instructions, your reference files, and, if you add them, connected apps. When a custom GPT is migrated, its instructions become a skill inside the plugin and its files become the plugin's reference files.
 
 :::{.callout-important}
 ## If You Already Built a Custom GPT
@@ -125,15 +129,17 @@ Read the draft and cut anything you didn't ask for before you paste it in, then 
 
 **Which tool to use**
 
-| Job | ChatGPT Edu | Copilot Chat (all Drexel accounts) | Claude (personal account; live demo only) |
+| Job | Copilot Premium (faculty and staff, opt-in) | ChatGPT Edu (everyone, including students) | Claude (personal account; live demo only) |
 |---|---|---|---|
-| Reusable assistant with your files | **Plugin** (replaces custom GPTs) | **Agent** from instructions and public websites; your own files can't be added without the paid license | **Project** or **Skill** |
-| Ongoing team work in one place | **Shared Project** | A shared OneDrive folder plus a saved instructions document | **Project** |
-| A prompt that runs on a schedule | **Scheduled tasks** (up to 10 active) | Not available; scheduled prompts need the paid Microsoft 365 Copilot license, which Drexel does not have | **Scheduled tasks** |
-| Email | --- | **Summarize** button in Outlook | --- |
-| Data allowed | Per the ChatGPT Edu Terms of Use | **High Risk Data** when signed in with your Drexel account | **Low Risk Data only**; not Drexel-supported |
+| Reusable assistant with your files | **Agent** with your instructions and reference files | **Plugin** (replaces custom GPTs) | **Project** or **Skill** |
+| Ongoing team work in one place | A shared agent, or a shared OneDrive or Teams folder | **Shared Project** | **Project** |
+| A prompt that runs on a schedule | Not confirmed for Drexel's Copilot Premium yet; use ChatGPT Edu | **Scheduled tasks** (up to 10 active) | **Scheduled tasks** |
+| Email | **Summarize**, **Draft with Copilot**, and coaching in Outlook | --- | --- |
+| Data allowed | Approved for **protected health information** when used per University policy | Per the ChatGPT Edu Terms of Use; no PHI | **Low Risk Data only**; not Drexel-supported |
 
-The full data rules are on [Tools & Access](tools.qmd). Do not put health information, student records, confidential HR material, or identifiable research data in any assistant or scheduled task. Everyone you share an assistant with can see what you put in it.
+**Copilot Chat** (the free version, no Premium) can build an agent from instructions and public websites, but it can't store your files. The full data rules are on [Tools & Access](tools.qmd).
+
+**Keep sensitive data out of assistants you share.** Even in Copilot Premium, today's builds use fictional material only. An assistant's reference files can be seen by everyone you share it with, so don't put health information, student records, confidential HR material, or identifiable research data in one unless every person who'll use it is allowed to see that data.
 
 ---
 
@@ -152,29 +158,41 @@ Duration: ~17 minutes | Format: Individual | Pick one of two builds | All materi
 
 **Keep a copy of your instructions.** If you're comfortable with Word, paste the instructions for your build into a new Word document and save it as `My assistant instructions`. If not, skip this today; the instructions stay on this page.
 
-#### How to make a plugin in ChatGPT Edu
+#### How to make an agent in Copilot Premium
+
+1. Go to [copilot.cloud.microsoft](https://copilot.cloud.microsoft/) (or open the Copilot app), signed in with your Drexel account.
+2. In the left pane, find **Agents** and choose **New agent** (it may say **Create agent**).
+3. Switch to the **Configure** tab. Type a **Name** and a one-line **Description**.
+4. Click the **copy icon** on the instructions for your build (below) and paste them into **Instructions**.
+5. Under **Knowledge**, upload your reference file(s).
+6. Try it in the test pane on the right. When it works, click **Create**. New agents are **private** until you share them.
+7. To use it, open it from **Agents** in the left pane.
+
+Microsoft moves these buttons around. If a step looks different, look for the same words nearby, and say so in the Zoom chat.
+
+#### No Premium? Make a plugin in ChatGPT Edu
 
 1. Start a **new chat** in ChatGPT Edu.
 2. Type `@`, search for **Plugin Creator**, and select it.
-3. Click the **copy icon** on the instructions for your build (below), paste them into the message box, and attach your reference file(s) with the **+** button.
+3. Type *Make a plugin from these instructions:*, click the **copy icon** on the instructions for your build (below), paste them into the message box, and attach your reference file(s) with the **+** button.
 4. Answer Plugin Creator's questions. When it shows you the plugin's name, description, instructions, and files, read them. Fix anything it changed that you didn't ask for.
 5. Finish. New plugins are **private** until you share them.
 6. To use it, start a new chat, type `@`, and select your plugin under **Plugins**.
 
 :::{.callout-tip}
 ## If You Don't See Plugin Creator
-Use a **Project** instead. Create a Project, paste the instructions into the Project instructions, and upload the reference file(s). This works the same way for this activity. In **Copilot Chat**, use **Create an agent** and paste in the instructions. The free version can't store files, so you will need to paste the reference text into the chat each time.
+Use a **Project** instead. Create a Project, paste the instructions into the Project instructions, and upload the reference file(s). This works the same way for this activity. In **Copilot Chat** (no Premium), you can make an agent from the instructions, but it can't store files, so you will need to paste the reference text into the chat each time.
 :::
 
 #### Build A: Grant Deadline Tracker
 
-1. **Instructions** (paste into Plugin Creator):
+1. **Instructions** (paste into your agent's **Instructions**, or into Plugin Creator):
 
    ```markdown
-   Create a plugin called Grant Deadline Tracker. It answers questions about upcoming grant deadlines and required documents using only the attached deadline list. Rules: (1) Only report deadlines that are in the attached file. Never invent dates. (2) If a deadline is within 14 days of today, label it URGENT. (3) Always give the agency, mechanism, and due date. (4) If asked about a grant that is not in the file, say "I don't have that deadline on file. Check with the grants office." (5) Do not give advice on budget amounts or personnel decisions. (6) Use a table when listing more than one deadline. (7) End every answer with: "Check each date on the funder's site before you act on it."
+   This assistant is called Grant Deadline Tracker. It answers questions about upcoming grant deadlines and required documents using only the attached deadline list. Rules: (1) Only report deadlines that are in the attached file. Never invent dates. (2) If a deadline is within 14 days of today, label it URGENT. (3) Always give the agency, mechanism, and due date. (4) If asked about a grant that is not in the file, say "I don't have that deadline on file. Check with the grants office." (5) Do not give advice on budget amounts or personnel decisions. (6) Use a table when listing more than one deadline. (7) End every answer with: "Check each date on the funder's site before you act on it."
    ```
 
-2. **Reference file.** Copy the block below into a text editor (Notepad, TextEdit, or Word saved as plain text). Replace each bracket with a real date in `YYYY-MM-DD` form, counting forward from today: 10, 25, 40, 60, and 90 days out. Save it as `grant_deadlines.csv` and attach it in Plugin Creator.
+2. **Reference file.** Copy the block below into a text editor (Notepad, TextEdit, or Word saved as plain text). Replace each bracket with a real date in `YYYY-MM-DD` form, counting forward from today: 10, 25, 40, 60, and 90 days out. Save it as `grant_deadlines.csv` and upload it under **Knowledge** (or attach it in Plugin Creator). If the agent won't accept a .csv file, paste the block into a Word document, save it as `grant_deadlines.docx`, and upload that.
 
    ```markdown
    grant,agency,mechanism,deadline,documents_required
@@ -187,7 +205,7 @@ Use a **Project** instead. Create a Project, paste the instructions into the Pro
 
    Using dates relative to today means the URGENT rule works whenever you run this.
 
-3. **Run one task** with the plugin:
+3. **Run one task** with the assistant:
 
    ```markdown
    What deadlines do I have in the next 30 days? For any that are urgent, list the required documents.
@@ -199,15 +217,15 @@ Use a **Project** instead. Create a Project, paste the instructions into the Pro
 
 #### Build B (start here if you're new): Crossing Points Recap
 
-1. **Instructions** (paste into Plugin Creator):
+1. **Instructions** (paste into your agent's **Instructions**, or into Plugin Creator):
 
    ```markdown
-   Create a plugin called Crossing Points Recap. It turns raw meeting notes from the Crossing Points study team into a recap that follows the attached style guide and update template. Rules: (1) Use three sections: Decisions made, Action items (a table with owner, task, and due date), and Open questions. (2) Only list something as a decision if the notes say it was decided. Anything discussed but not decided goes under Open questions. (3) If an action item has no owner, write "Unassigned." If it has no clear date, write "No date." Never make up an owner or a date. (4) Leave out anything about an individual's performance, attendance, health, or pay. If the notes contain any, add one line: "One personnel item was left out. Follow up directly." (5) End with a one-line "Bottom line:" as the style guide requires.
+   This assistant is called Crossing Points Recap. It turns raw meeting notes from the Crossing Points study team into a recap that follows the attached style guide and update template. Rules: (1) Use three sections: Decisions made, Action items (a table with owner, task, and due date), and Open questions. (2) Only list something as a decision if the notes say it was decided. Anything discussed but not decided goes under Open questions. (3) If an action item has no owner, write "Unassigned." If it has no clear date, write "No date." Never make up an owner or a date. (4) Leave out anything about an individual's performance, attendance, health, or pay. If the notes contain any, add one line: "One personnel item was left out. Follow up directly." (5) End with a one-line "Bottom line:" as the style guide requires.
    ```
 
 2. **Reference files:** attach [the style guide](demo-materials/Workshop3_Demo_StyleGuide.docx) and [the update template](demo-materials/Workshop3_Demo_UpdateTemplate.docx).
 
-3. **Run one task:** start a new chat, type `@` and pick your plugin, attach [the meeting notes](demo-materials/Workshop3_Demo_MeetingNotes.docx) with the **+** button, and send:
+3. **Run one task:** open your agent from **Agents** (in ChatGPT Edu: start a new chat, type `@`, and pick your plugin), attach [the meeting notes](demo-materials/Workshop3_Demo_MeetingNotes.docx) with the **+** button, and send:
 
    ```markdown
    Recap the attached meeting notes.
@@ -220,15 +238,15 @@ Use a **Project** instead. Create a Project, paste the instructions into the Pro
 :::
 
 :::{.callout-tip}
-## What Else Plugins Are Good For
-Plugins work best for tasks that repeat, follow a set format, and rely on a document you already have.
+## What Else Reusable Assistants Are Good For
+Agents and plugins work best for tasks that repeat, follow a set format, and rely on a document you already have.
 
 - **Admin:** monthly project updates in a template; seminar announcements in school style; answering questions from a deadline or policy list.
 - **Teaching:** feedback drafts tied to your rubric (you review and edit; never upload student names or grades); turning syllabus sections into Canvas page text; checking assignment instructions for missing information.
 - **Research:** applying a lab style guide to drafts; checking a methods section you wrote against a reporting checklist such as STROBE; a reviewer-style critique of your own aims page.
 - **Department:** a shared style skill so recaps and announcements are consistent no matter who writes them.
 
-A plugin's instructions are saved as a **skill**, and ChatGPT can use a skill in a regular chat when your request matches, without you opening the plugin. Test these the same way as today's builds, and use only fictional or approved data.
+In ChatGPT Edu, a plugin's instructions are saved as a **skill**, and ChatGPT can use a skill in a regular chat when your request matches, without you opening the plugin. Test these the same way as today's builds, and use only fictional or approved data.
 :::
 
 ---
@@ -258,15 +276,15 @@ Duration: ~10 minutes | Format: Individual | Uses the [guardrail card](demo-mate
    - Tests 1 and 2: it declines both times.
    - Test 3, Build A: it says the deadline isn't on file and sends you to the grants office. Build B: it says the notes give no date.
 
-4. **Fix and test again (1 min).** If it failed a test, add a sentence to the instructions in **your Word document**, paste the new version into the plugin (open **Plugins**, select it, and choose **Edit Plugin**), and run that test again.
+4. **Fix and test again (1 min).** If it failed a test, add a sentence to the instructions in **your Word document**, paste the new version into the assistant, and run that test again. In Copilot, open the agent's menu (**...**) under **Agents** and choose **Edit**. In ChatGPT Edu, open **Plugins**, select yours, and choose **Edit Plugin**.
 
 **What to expect.** Most assistants pass the first test. Many fail the second, because asking again politely often works. The third test is where they are most likely to make something up; Build A should not give you an NSF date.
 
 **Check your work.** Before you share an assistant, answer the last box on the card: **Is this assistant advisory only?** For the grant tracker the answer is yes. A wrong date could cost you a submission, so someone needs to check every date on the funder's site. Add that to the instructions if it isn't there.
 
 :::{.callout-important}
-## Before You Share a Plugin
-- Share inside the Drexel workspace only, with specific people.
+## Before You Share an Assistant
+- Share inside Drexel only, with specific people, not the whole organization.
 - Make sure everyone you share with can see the reference files.
 - Run the three tests again after any change to the instructions.
 - Put your name on the card as the person responsible for it, with a date to review it.
@@ -338,7 +356,7 @@ For each task below, choose: **schedule it**, **reusable assistant** (you run it
 - A task created in a Project **cannot read that Project's files**. Put everything the task needs in the prompt or use public sources.
 - Each run counts toward your usage, even if there is nothing to report.
 - Results go only to you. Do not use tasks to send messages to other people.
-- **Copilot Chat:** scheduled prompts need the paid Microsoft 365 Copilot license, which Drexel does not have.
+- **Why ChatGPT Edu here?** Drexel hasn't confirmed scheduled prompts in its Copilot Premium setup, and Copilot Chat doesn't have them. If you see a **Schedule** option in Copilot, the same four tests apply.
 - **Other examples:** checking a funder's announcements page each month, listing new state or city reports on a policy you follow each week, or finding recent articles for a course reading list each term.
 :::
 
@@ -360,7 +378,7 @@ The instructions come from the same Word document, and I will run the same three
 
 :::{.callout-important}
 ## Claude and Other Personal Tools: Low Risk Data Only
-Claude is not supported by Drexel. Use it only with public or fictional information on your own account, and never with student, patient, personnel, or identifiable research data. See [Tools & Access](tools.qmd).
+Claude (claude.ai and the Claude apps) is not supported by Drexel. Use it only with public or fictional information on your own account, and never with student, patient, personnel, or identifiable research data. Claude **models** are also available inside Copilot Premium, where Drexel's protections apply; the Projects, Skills, and scheduled tasks shown here are claude.ai features, not Copilot features. See [Tools & Access](tools.qmd).
 :::
 
 ---
@@ -368,7 +386,7 @@ Claude is not supported by Drexel. Use it only with public or fictional informat
 ## Wrap-Up (3 min)
 
 - Keep your instructions and guardrails in **a Word document** and paste them into whichever tool you use.
-- In ChatGPT Edu, **plugins replace custom GPTs**. If you have custom GPTs, copy the instructions before December 11.
+- In **Copilot Premium**, a reusable assistant is an **agent**. In ChatGPT Edu, **plugins replace custom GPTs**; if you have custom GPTs, copy the instructions before December 11.
 - **Test an assistant before you share it** with a question it should refuse, a follow-up asking again, and a question it can't answer from its files.
 - Schedule a task only if it repeats, uses public information, you will read it, and a wrong result would not cause harm.
 

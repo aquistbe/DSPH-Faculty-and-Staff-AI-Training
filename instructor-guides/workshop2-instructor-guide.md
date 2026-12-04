@@ -3,15 +3,15 @@
 Workshop: Workflow Enhancement  
 Length: 60 minutes, on Zoom  
 Presentation target: about 15 minutes of slides; the rest is hands-on  
-Main tools: Copilot Chat (with enterprise data protection) and ChatGPT Edu  
-Participant assumption: they attended Core 1. They can sign in to ChatGPT Edu, type a request, and ask a follow-up. Most are still beginners.
+Main tools: Microsoft 365 Copilot Premium inside Word, Outlook, and Excel; ChatGPT Edu for students and anyone without Premium  
+Participant assumption: they attended Core 1. They can sign in to Copilot Premium or ChatGPT Edu, type a request, and ask a follow-up. Most are still beginners.
 
 **Two framing points for the whole session:**
 
 1. **Plan first.** People write a few bullets of their own (the point, the audience, the key facts) before asking AI for anything. AI drafts from that plan or refines what they wrote; it does not replace the plan.
 2. **Draft or refine.** An AI draft is fine for routine, low-stakes tasks where the person knows the content. When their expertise, judgment, or voice is the point, or the stakes are high, they write it and AI acts as an editor: tightening language, catching inconsistencies, and finding what's missing, as a list, not a rewrite.
 
-Drexel does not have the Microsoft 365 Copilot license, so there is no Copilot button inside Word, Excel, or PowerPoint. Everything works by pasting text or uploading a file to Copilot Chat or ChatGPT Edu, then copying the answer back. In Outlook, everyone has the **Summarize** button and the Copilot pane; "Draft with Copilot" and "Coaching" are not available.
+**Tool setup.** The session runs on **Microsoft 365 Copilot Premium** (opt-in for faculty and professional staff since December 2026): the Copilot pane inside Word, Excel, and Outlook, working on the file that's open. Students and anyone without Premium follow the **No Premium?** notes: upload the file to ChatGPT Edu (or Copilot Chat), use the same prompts, and copy the answer back. Expect a mixed room; say at the start that both paths reach the same result.
 
 ## Goals
 
@@ -19,7 +19,7 @@ Participants should leave able to:
 
 1. Pick a weekly task where AI can save time.
 2. Start from their own plan, then decide whether AI should draft or refine.
-3. Get a document, email, or spreadsheet into Copilot Chat or ChatGPT Edu.
+3. Use Copilot inside Word, Outlook, and Excel (or upload to ChatGPT Edu without Premium).
 4. Use AI as an editor: refine language, catch inconsistencies, find what's missing.
 5. Check the answer before using it (Verified? Disclosed? Yours?) and save one prompt as a recipe.
 
@@ -35,9 +35,11 @@ Fictional demo files are in `demo-materials/` and linked from the Core 2 page:
 Before the session:
 
 - **Zoom setup.** Share a single browser window, not your whole screen, so notifications and other tabs stay private. Make the browser text large (Ctrl/Cmd +). If you have a co-host, ask them to watch the chat and help people who are stuck.
-- **Paste into the chat at the start:** the Core 2 page link, the four demo-file links, and m365.cloud.microsoft/chat. Paste them again before each activity; late joiners can't see earlier chat messages unless chat history is on.
-- Sign in to Copilot Chat and ChatGPT Edu. Confirm the shield icon shows in Copilot Chat.
-- Upload each demo file to Copilot Chat once to confirm uploads work that day. If uploads fail, people can open the file and paste the text instead.
+- **Paste into the chat at the start:** the Core 2 page link and the four demo-file links. Paste them again before each activity; late joiners can't see earlier chat messages unless chat history is on.
+- Confirm **M365 Copilot (Premium)** shows under your name, and that the **Copilot** button appears on the Home tab in Word and Excel (desktop and web). Note whether Copilot needs the file saved to OneDrive; the page tells people to save there.
+- Run all three jobs once in the apps. In Excel, check that Copilot can add the column E formula and the chart, and note what the preview looks like before you accept. Check whether it uses `>` or `>=` (see Job C below).
+- Run the Job B reply with **Draft with Copilot** in Outlook on a thread in your own inbox (forward yourself the demo text).
+- Also sign in to ChatGPT Edu and upload one demo file, so you can show the No Premium path if asked.
 - Have Excel open with the attendance file for the Job C check.
 - Optional: set up three breakout rooms (Job A, B, C) for Activity 1. Most groups are small enough to work in the main room with cameras off and questions in chat.
 
@@ -79,7 +81,7 @@ Ask in the chat: "Name one task of yours for each column." Read a few aloud.
 
 ### Slides 8-9: Tools and Data
 
-Brief. Both tools take pasted text or an uploaded file. If someone asks about Copilot inside Word or Excel: Drexel doesn't have that license, and they don't need it. For data: same rule as Core 1. Drexel lists Copilot Chat (signed in) as approved for High Risk Data, but for this session keep to the simple rule.
+Brief. Copilot Premium works where the file already is; ChatGPT Edu needs an upload and a copy back. Ask in the chat: "Type P if you see the Copilot button in Word, N if not." That tells you how mixed the room is. For data: same rule as Core 1. Copilot Premium is approved for PHI per University policy, but today it's demo files only with Work IQ off.
 
 ### Slides 11-12: Before You Hit Send
 
@@ -87,10 +89,11 @@ Trace one draft through the three diamonds. Verified: check it against your plan
 
 ### Slide 14: Guided Start
 
-Do each step on your shared screen and pause. Ask for a 👍 reaction after the upload step; that's where people get stuck. Point out why summarizing is a safe first job: the content already exists, so every bullet can be checked against it. Common problems:
+Do each step on your shared screen and pause. Ask for a 👍 reaction after the Copilot pane opens; that's where people get stuck. Point out why summarizing is a safe first job: the content already exists, so every bullet can be checked against it. Common problems:
 
-- **No shield icon:** they're signed in with a personal Microsoft account. Sign out, then sign in with the Drexel account.
-- **Upload won't work:** open the file and paste the text.
+- **No Copilot button:** they're signed in with a personal Microsoft account, or their Premium license isn't active yet. Check the account at top right; otherwise switch them to ChatGPT Edu.
+- **Copilot greyed out:** the file is opened read-only or from Downloads. Save it to OneDrive and reopen.
+- **No Premium (students):** ChatGPT Edu, **+** to upload, same prompts.
 - **Can't find the file:** repost the link in the chat.
 
 ### Slides 15-18: Activity 1
@@ -101,7 +104,7 @@ Built-in teaching moments:
 
 - **Job A (find what's missing):** the study description has aims, methods, products, and partners, but no timeline, budget, sample size, team roles, or plan for privacy in street imagery. Ask people to post one gap the AI found in the chat, and whether it's real. This is AI as an editor: it lists gaps; the author decides what to add.
 - **Job B (reply from your outline):** the person supplies the two points; AI only turns them into sentences. Check whether the reply added anything they didn't say. Also: the accreditation crosswalk was flagged and put on the September agenda, with no owner. Ask: "Decision, action item, or open question?" Summaries often file it wrong.
-- **Job C:** 17 of 60 rows have cost per attendee over $12: Oct EOH, HMP, and Autism Institute; every unit in Dec except Epi & Biostat; Jan HMP, CHP, and Autism Institute; all six in June. Nov HMP is exactly $12.00 ($300 ÷ 25). A formula using `>` won't flag it; `>=` will. A good moment to show why you check the formula, not just the answer. For "what stands out?": attendance dips in December and January and is lowest in June in every unit; Epi & Biostat and UHC draw the most people.
+- **Job C:** if Copilot asks, accept its offer to format the data as a table. 17 of 60 rows have cost per attendee over $12: Oct EOH, HMP, and Autism Institute; every unit in Dec except Epi & Biostat; Jan HMP, CHP, and Autism Institute; all six in June. Nov HMP is exactly $12.00 ($300 ÷ 25). A formula using `>` won't flag it; `>=` will. A good moment to show why you read the formula Copilot proposes before accepting it, not just the answer. For "what stands out?": attendance dips in December and January and is lowest in June in every unit; Epi & Biostat and UHC draw the most people.
 
 ### Slide 19: Activity 2
 
@@ -121,14 +124,17 @@ Without your plan, AI fills the gaps with generic or made-up content, and you ha
 **When is it fine to let AI write the whole thing?**  
 Routine, low-stakes tasks where you know the content: reminders, recaps, announcements. Still from your outline, and still checked.
 
-**Why not Copilot inside Word?**  
-Drexel doesn't have the Microsoft 365 Copilot license. Uploading to Copilot Chat or ChatGPT Edu does the same jobs with one extra step: copying the answer back.
+**I don't have Copilot in Word. Am I missing out?**  
+Students can't get Premium; faculty and staff can opt in for free. Uploading to ChatGPT Edu does the same jobs with one extra step: copying the answer back.
+
+**Can I use it with patient data now?**  
+Drexel has approved Copilot Premium for PHI when used per University policy, but IRB protocols, data use agreements, and the minimum-necessary rule still apply. Not today, and not in ChatGPT Edu.
 
 **Which tool is better?**  
-For these tasks, either. ChatGPT Edu is the one we'll use for saved assistants in Core 3.
+For these tasks, Copilot Premium saves the copy-paste step and is approved for more sensitive data. ChatGPT Edu is better for long back-and-forth drafting and for scheduled tasks (Core 3).
 
 **Can I upload real work documents?**  
-If they contain nothing on the "never paste in" list, yes. When in doubt, make up the details.
+In Copilot Premium, yes, if they are documents your job lets you work with and they fit University policy. In ChatGPT Edu, only if they contain no PHI or other restricted data. When in doubt, make up the details.
 
 ## Optional References
 

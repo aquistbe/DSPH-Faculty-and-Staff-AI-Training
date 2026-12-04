@@ -44,6 +44,8 @@ website:
         text: "Learning Paths"
       - href: tools.qmd
         text: "Tools & Access"
+      - href: copilot-features.qmd
+        text: "Copilot Features"
       - href: resources.qmd
         text: Resources
     right:

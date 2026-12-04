@@ -1,0 +1,239 @@
+---
+title: "Copilot Premium: A Tour of the Features"
+---
+
+::: {.day-header}
+# Copilot Premium: A Tour of the Features
+::: {.day-subtitle}
+What each part of Copilot does, which one to reach for, and where to start for your role
+:::
+:::
+
+Copilot Premium has a lot of buttons: Chat, Researcher, Analyst, Notebooks, agents, Copilot inside Word and Excel. It's easy to feel you need to learn them all. You don't.
+
+**Most of these features use the same AI models.** What changes from one to the next is:
+
+- **What it can see:** only what you paste, your own email and files, a set of files you chose, or the web
+- **What it can do:** answer, edit a file, build a spreadsheet, or work through a long research task
+- **How long it works:** a quick reply, or several minutes of searching and checking
+
+So the question is not "which AI is smartest?" It's "which one already has the material I need, and can it do the kind of work I want?" Pick by the job. The [table below](#which-one-do-i-reach-for) is the short version.
+
+::: {.callout-note}
+## Labels change often
+Microsoft updates the Copilot interface every few weeks. Names on this page match Microsoft's documentation as of December 2026, but your screen may differ. For example, Microsoft has announced that **Notebooks** will be renamed **Workspaces**. If a name here doesn't match, look for the closest match; the features themselves rarely disappear.
+:::
+
+## Before you start
+
+- You need the Copilot Premium opt-in. See [Tools & Access](tools.qmd#microsoft-365-copilot-premium-opt-in-faculty-and-staff) for eligibility and the opt-in form.
+- Check you have it: sign in at [copilot.cloud.microsoft](https://copilot.cloud.microsoft/). **M365 Copilot (Premium)** should appear under your name.
+- **Don't see Copilot in Word or Excel?** Make sure you're signed in to the app with your Drexel account (on a Mac: the **Word** menu, or your initials at the top right of the window). Then quit and reopen the app. Word and Excel on the web at [microsoft365.com](https://www.microsoft365.com/) are a good fallback.
+- Students: Copilot Premium isn't available to you. The [ChatGPT Edu](tools.qmd#chatgpt-edu-second-tool-main-tool-for-students) equivalents are listed at the [end of this page](#students-the-chatgpt-edu-equivalents).
+
+## A walk through the screen
+
+Open [copilot.cloud.microsoft](https://copilot.cloud.microsoft/) (or the Copilot app). The screen has three parts.
+
+### 1. The left pane: where things live
+
+This is what the left pane showed for Drexel in December 2026. Yours may be in a slightly different order.
+
+| What you'll see | What it's for |
+|---|---|
+| **New chat** | A fresh conversation. Start a new one for each new task, so old details don't leak in. |
+| **Notebooks** (becoming **Workspaces**) | Project spaces. Put the files and notes for one project in one place, and Copilot answers from those. |
+| **Researcher** | Microsoft's research agent: several minutes of searching the web and your files, then a report with citations. |
+| **Analyst** | Microsoft's data agent: analyzes spreadsheets step by step and shows its work. |
+| **Planner** | An agent for Microsoft Planner: turns goals or meeting notes into a plan with tasks, owners, and dates. |
+| **Adobe Acrobat** | Adobe's agent for PDFs: summarize, ask questions of, and compare PDF files. Made by Adobe, not Microsoft (see [the store](#more-agents-plugins-the-store)). |
+| **Teach** | Tools for teaching: lesson plans, rubrics, quiz questions, and versions of a reading at different levels. See [Teach](#teach). |
+| **Automations** | Tasks that run on a schedule or when something happens, such as the ones you set up with [Workflows](#workflows). |
+| **New agent** | Build your own agent ([Core 3](workshop3.qmd)). Included with Copilot Premium. |
+| **More agents & plugins** | The store: dozens more agents, from Microsoft and from other companies. See [below](#more-agents-plugins-the-store). |
+| **Chat history** | Earlier chats. You can pin the agents and notebooks you use most to the top of the pane. |
+
+### 2. The prompt box: what Copilot can see and use
+
+- **Work / Web switch** (Work IQ). With **Work** on, Copilot can draw on your Drexel email, meetings, chats, and files. With it off, it answers from the web and its training only. Turn it off for general questions, so answers don't pull in unrelated messages.
+- **Attach** (the **+** or paperclip). Add a file from your computer or OneDrive. You can also type **/** to pick a file, person, or meeting by name.
+- **Model menu.** "Auto" lets Copilot choose. You can pick a GPT or Claude model yourself; see [Choosing a model](tools.qmd#microsoft-365-copilot-premium-opt-in-faculty-and-staff). Skip any model labeled **"with Data Retention."**
+- **@ (mention).** Type **@** to call an agent, such as @Researcher, inside a chat.
+
+### 3. Copilot inside your apps
+
+In **Word, Excel, PowerPoint, Outlook, and Teams**, look for the **Copilot** button on the ribbon or toolbar. It opens a side pane that works with the file or email you have open. This is often the easiest place to start, because you don't need to upload anything: Copilot already has the document in front of you.
+
+Files usually need to be saved in **OneDrive or SharePoint** for Copilot to work on them in Word and Excel.
+
+## Which one do I reach for?
+
+| I want to... | Reach for | Why |
+|---|---|---|
+| Draft, edit, or tighten a document I'm already working on | **Copilot in Word** | It sees the open document |
+| Reply to or catch up on an email thread | **Copilot in Outlook** | It sees the thread |
+| Know what happened in a meeting, or what I missed | **Copilot in Teams** (meeting recap) | It works from the transcript |
+| Find a file, email, or message I know exists | **Search** | Fastest way to locate things |
+| Answer a question that needs my email and files ("What did I promise this week?") | **Chat with Work on** | Work IQ looks across your Microsoft 365 content |
+| A quick general question, rewrite, or brainstorm | **Chat with Work off** | Keeps your own content out of the answer |
+| A careful research summary with sources | **Researcher** | Takes several minutes; searches and cites |
+| Analyze a spreadsheet and show the steps | **Analyst** or **Copilot in Excel** | Runs the analysis and shows its work |
+| Keep coming back to the same set of files for a project | **Notebooks / Workspaces** | Copilot answers from just those files |
+| Do the same kind of task again and again, the same way | **An agent** | Instructions written once, reused ([Core 3](workshop3.qmd)) |
+| Turn notes into slides | **Copilot in PowerPoint** | Builds a draft deck from a document or outline |
+
+When in doubt: **start in the app where the work already lives.** Move to Chat, Researcher, or an agent only when that isn't enough.
+
+## The features, one at a time
+
+Each card says what the feature is, gives one prompt to try, and names what to watch for. Features marked **(preview)** may not be turned on at Drexel yet.
+
+### Chat (with Work IQ)
+
+**What it is:** the main conversation window. With Work on, it can draw on your Drexel email, calendar, chats, and files, but only those you can already open.
+
+**Try:** *"Summarize the emails I've received about the [project name] this month. List decisions made and anything still waiting on me."*
+
+**Watch for:** answers can quote messages you didn't mean to include. Read before you forward or paste anywhere.
+
+### Search
+
+**What it is:** a search across your Microsoft 365 content that understands plain questions.
+
+**Try:** *"the budget spreadsheet Maria sent before the October site visit"*
+
+**Watch for:** it only finds what you have permission to open, and it may miss files stored outside OneDrive or SharePoint.
+
+### Copilot in Word, Excel, PowerPoint, Outlook
+
+**What it is:** Copilot in a side pane, working with the open file or email. Some versions offer an **agent mode** that makes several changes in a row, such as building a new sheet or restructuring a document **(preview)**.
+
+**Try (Word):** *"Rewrite this section for a community audience at an 8th-grade reading level. Keep every number."*
+
+**Watch for:** check numbers and names after every edit. Use **Undo** or version history if a change goes too far.
+
+### Teams meeting recap
+
+**What it is:** a summary of a Teams meeting, with decisions and action items, built from the transcript. During a meeting you can ask "What did I miss?"
+
+**Try (after a meeting):** *"List the action items with owners and due dates. Flag any that weren't assigned."*
+
+**Watch for:** the meeting needs transcription on. Tell attendees when you're recording or transcribing, and don't rely on the recap for anything sensitive without checking it.
+
+### Researcher
+
+**What it is:** an agent that spends several minutes searching the web and your files, then writes a report with citations.
+
+**Try:** *"What community health worker programs have reduced emergency department visits in US cities? Include study designs and sample sizes, and cite every claim."*
+
+**Watch for:** open and check the cited sources. It can still misread a study or cite something that doesn't say what it claims. See [Verifying AI Output](tracks/verifying-output.qmd).
+
+### Analyst
+
+**What it is:** an agent that analyzes data files step by step. It writes and runs code and shows you what it did.
+
+**Try:** upload a de-identified spreadsheet, then: *"Describe each column, flag missing or odd values, and make one chart of the main trend. Show the steps you took."*
+
+**Watch for:** read the steps, not just the answer. Check one or two numbers yourself.
+
+### Notebooks (becoming Workspaces)
+
+**What it is:** a project space. You add files, notes, and links, and Copilot answers from those, not from everything you own.
+
+**Try:** make a notebook for one grant or one course, add the key documents, and ask: *"What deadlines and deliverables are in these files? Put them in a table."*
+
+**Watch for:** anyone you share the notebook with can see what's in it.
+
+### Agents
+
+**What it is:** a reusable assistant with its own instructions and files. Build one once and use it every time the task comes back. Researcher and Analyst are agents Microsoft built; you can build your own with **New agent** in the left pane.
+
+**Try:** the build in [Core 3: Set It Up Once](workshop3.qmd).
+
+**Watch for:** agents can be shared. Don't give an agent files that everyone you share it with shouldn't see.
+
+### Workflows
+
+**What it is:** an agent (in **More agents & plugins**) that sets up an automation from a plain description, such as a weekly summary of a mailbox folder or a reminder when a form gets a new response. It builds on **Power Automate**, so you don't have to learn Power Automate yourself.
+
+**Try:** *"Every Friday at 3 pm, send me a summary of unanswered emails in my Grants folder."*
+
+**Watch for:** automations run without you watching. Start with ones that only send things to you, not to other people.
+
+### Teach
+
+**What it is:** a part of Copilot built for educators. It helps draft lesson plans, rubrics, quiz and discussion questions, and versions of a text at different reading levels.
+
+**Try:** *"Draft a rubric for a 1,500-word policy brief in an MPH course on urban health. Four criteria, four levels, with plain descriptions of each level."*
+
+**Watch for:** it drafts; you decide. Check that rubrics and questions match your learning objectives and your [course AI policy](tracks/course-ai-policy.qmd). Don't upload student work with names or grades unless Drexel's rules for student records allow it.
+
+### Create
+
+**What it is:** makes images, posters, banners, and short videos.
+
+**Watch for:** check text in images carefully, and follow Drexel's branding rules for anything public. See [Design & Visual Communication](tracks/design-visual-communication.qmd).
+
+## More agents & plugins: the store
+
+**More agents & plugins** opens a store with many more agents. You don't need most of them. These are the ones most worth a look:
+
+| Agent | What it does | Good for |
+|---|---|---|
+| **Prompt Coach** | Helps you write a better prompt: suggests what to add and why | **Anyone new to this.** Start here if you're not sure what to type |
+| **Workflows** | Sets up an automation from a plain description | Recurring admin tasks: weekly digests, reminders, routing form replies |
+| **App Builder** | Builds a simple app (a tracker, sign-up, or request form) from a description | Replacing a shared spreadsheet that everyone edits differently |
+| **SharePoint List agent** | Creates and fills in SharePoint lists by chat | Inventories, contact lists, event or request tracking |
+| **Planner** | Plans and tasks in Microsoft Planner | Project and grant timelines, event planning |
+| **Learning** | Suggests training on a topic, from Microsoft and LinkedIn Learning | Building a skill at your own pace |
+| **Priority Matrix** | Sorts tasks into urgent / important | Personal task triage. Made by another company (Appfluence) |
+| **Workforce Insights** | Reports on how teams spend time in meetings and email | Mostly for managers; likely needs extra setup to show anything useful |
+
+### What you may hear about but not see
+
+- **Cowork.** Microsoft's agent for long, multi-step tasks across your files and apps. It isn't turned on at Drexel as of December 2026. If it appears later, this page will be updated.
+- **Copilot Studio.** Microsoft's tool for building more advanced agents. It runs on **Copilot Credits**, which are billed by use, not included in Copilot Premium. Use **New agent** instead: it covers what most people need and is included. Check with the [IT Help Desk](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/Service/10737/IT-Help-Desk/Request) before building anything in Copilot Studio.
+
+I haven't tested each agent at Drexel; the descriptions come from the store listings and Microsoft's documentation. Try them on low-risk work first.
+
+::: {.callout-warning}
+## Check who made an agent before giving it Drexel data
+Each store listing shows who made the agent. **Microsoft's own agents** (Researcher, Analyst, Planner, Workflows, Prompt Coach, and others) run under Drexel's Copilot data protections. **Agents made by other companies** (such as Adobe Acrobat or Priority Matrix) may send your content to that company's service, under that company's terms. Drexel's PHI approval for Copilot Premium doesn't automatically cover them. Read the listing's privacy details and use these with low-risk data unless Drexel has said otherwise.
+:::
+
+## Where to start, by role
+
+You don't need every feature. If you're new to prompting, add **Prompt Coach** to any of these. Start with these three, then add others when a task calls for them. The full sequence for each role is on [Learning Paths](paths.qmd).
+
+| Role | Start with these three | Why |
+|---|---|---|
+| **Admin & operations staff** | Copilot in Outlook · Chat with Work on · Workflows | Email, "what's waiting on me," and the same tasks every week |
+| **Research staff & coordinators** | Teams meeting recap · Analyst · Planner | Meeting follow-ups, data checks, study timelines and tasks |
+| **Teaching faculty** | Teach · Copilot in PowerPoint · Agents | Course materials, lecture slides, a reusable course assistant |
+| **Research faculty (PI / Co-I)** | Researcher · Notebooks · Chat with Work on | Literature scans, one space per grant, keeping up with a busy inbox |
+| **Practice & community-facing roles** | Copilot in Word · Researcher · Create | Plain-language materials, quick evidence summaries, flyers |
+| **Mentoring & advising** | Teams meeting recap · Notebooks · Copilot in Outlook | Notes from advising meetings, one space per student or group, follow-up emails |
+
+## Students: the ChatGPT Edu equivalents
+
+Students have ChatGPT Edu, not Copilot Premium. Most features have a close match:
+
+| Copilot Premium | ChatGPT Edu |
+|---|---|
+| Chat | Chat |
+| Researcher | Deep research |
+| Analyst | Upload a file and ask for analysis (it runs code and shows it) |
+| Notebooks / Workspaces | Projects |
+| Agents | Custom GPTs |
+| Workflows | Scheduled tasks |
+| Copilot inside Word and Excel | No direct match; paste or upload instead |
+| Work IQ | No match: ChatGPT Edu can't see your Drexel email or files unless you upload them |
+
+## For technical users: is there a command line?
+
+If you already use Claude Code, Codex, or the ChatGPT desktop app, Copilot's features will look familiar: each one is the same kind of model with different access and instructions. Copilot Premium doesn't come with its own command-line tool. Two related things exist:
+
+- **Work IQ CLI and MCP server (preview).** Microsoft's [Work IQ command-line tool](https://github.com/microsoft/work-iq) lets an AI coding tool query your Microsoft 365 data. It needs **administrator consent** for the Drexel tenant, so it won't work unless Drexel IT approves it. Don't try to work around that.
+- **GitHub Copilot CLI** is a different product with a different license. It is not part of Copilot Premium.
+
+For everyone else: you don't need any of this. The app and the side panes in Word, Excel, and Outlook do the same jobs.

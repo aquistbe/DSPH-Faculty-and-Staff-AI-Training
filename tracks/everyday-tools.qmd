@@ -10,7 +10,7 @@ Self-paced track · 3 topics · novice
 
 AI features already built into the tools you use every day at Drexel: Outlook, Zoom, and Acrobat. You don't need a new account or a new app. Each topic shows what the feature does, how to check its output, and when to leave it off. Every page assumes you've done **[Core 1](../workshop1.qmd)** (prompting and the Drexel data rules).
 
-These tools carry different Drexel data classifications. Copilot Chat signed in with your Drexel account is approved for High Risk Data. Zoom AI Companion is High Risk only when the meeting is not recorded or transcribed. Acrobat AI Assistant is Moderate Risk. Each page explains what that means for real work.
+These tools carry different Drexel data classifications. Copilot Premium (opt-in, faculty and staff) is approved for protected health information when used per University policy, and Copilot Chat signed in with your Drexel account for High Risk Data. Zoom AI Companion is High Risk only when the meeting is not recorded or transcribed. Acrobat AI Assistant is Moderate Risk. Each page explains what that means for real work.
 
 ## Difficulty levels
 
@@ -22,7 +22,7 @@ These tools carry different Drexel data classifications. Copilot Chat signed in 
 
 | # | Topic | Level | You'll be able to… |
 |---|-------|-------|--------------------|
-| 1 | [Copilot for Email in Outlook](copilot-email.qmd) | [Novice]{.level-badge .level-novice} | Summarize threads, draft replies, and check tone with Copilot Chat in Outlook |
+| 1 | [Copilot for Email in Outlook](copilot-email.qmd) | [Novice]{.level-badge .level-novice} | Summarize threads, draft replies, and check tone with Copilot in Outlook (Premium, or Copilot Chat) |
 | 2 | [Zoom AI Companion for Meetings](zoom-ai-companion.qmd) | [Novice]{.level-badge .level-novice} | Summarize meetings, catch up mid-meeting, and know when to leave it off |
 | 3 | [Acrobat AI Assistant for Long Documents](acrobat-ai-assistant.qmd) | [Novice]{.level-badge .level-novice} | Question long PDFs and check every answer against the cited passage |
 

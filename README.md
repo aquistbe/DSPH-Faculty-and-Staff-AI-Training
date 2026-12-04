@@ -15,7 +15,7 @@ Short, hands-on, one-hour workshops. Each is a brief overview followed by activi
 | 3 | Collaboration on Projects | July 14, 2026 |
 | 4 | Documents & Visuals (Adobe) | Fall 2026 (TBD) |
 
-The series repeats in fall. Focus is on Drexel-provided tools: **ChatGPT Edu** (using GPT-5.5 when available), **Microsoft Copilot Chat with Enterprise Data Protection**, **Microsoft 365 Copilot**, **Zoom AI Companion**, and **Adobe AI tools**, with Drexel data-classification guidance throughout.
+The series repeats in fall. Focus is on Drexel-provided tools: **Microsoft 365 Copilot Premium** (main tool; opt-in, faculty and staff), **ChatGPT Edu** (second tool; main tool for students), **Microsoft Copilot Chat with Enterprise Data Protection**, **Zoom AI Companion**, and **Adobe AI tools**, with Drexel data-classification guidance throughout.
 
 ## How it's built
 

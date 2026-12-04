@@ -117,17 +117,17 @@ const cw = 8.6, gap = 0.55;
 
 // 1 Title
 titleSlide('AI WORKSHOPS FOR DSPH', 'Workflow Enhancement',
-  'Start from your own plan, then let ChatGPT Edu or Copilot Chat draft or refine',
+  'Start from your own plan, then let Copilot draft or refine, right inside Word, Outlook, and Excel',
   'Alex Quistberg, PhD, MPH', 'Associate Research Professor · Department of Environmental & Occupational Health',
   'Core 2 · Fall 2026 · on Zoom',
-  'On Zoom. Paste the Core 2 page link, the demo-file links, and m365.cloud.microsoft/chat in the chat now. Two ideas run through the hour: plan first, then decide whether AI drafts or refines.', true);
+  'On Zoom. Paste the Core 2 page link and the demo-file links in the chat now. The session runs on Copilot Premium inside Word, Outlook, and Excel; students and anyone without Premium follow the No Premium? notes in ChatGPT Edu. Two ideas run through the hour: plan first, then decide whether AI drafts or refines.', true);
 
 // 2 Goals
 let s = content("WHAT YOU'LL LEAVE WITH", "Today's Goals", 'Five goals. The real ones: a plan before any AI, and knowing when to let AI draft versus refine.');
 numbered(s, [
   'Pick a weekly task where AI can save you time.',
   'Start from your own plan, then decide: should AI draft it, or refine what you wrote?',
-  'Get a document, email, or spreadsheet into Copilot Chat or ChatGPT Edu.',
+  'Use Copilot inside Word, Outlook, and Excel (or upload to ChatGPT Edu).',
   "Use AI as an editor: tighten language, catch inconsistencies, find what's missing.",
   'Check the answer before you use it, and save one prompt you can reuse.'], 3.3, 0.95, 21);
 
@@ -145,17 +145,17 @@ imageSlide(6, 'The center of the session. AI drafts from your outline: routine, 
 imageSlide(7, 'Each prompt asks for a list, not a rewrite. You stay the author; AI is the second reader. Inconsistencies are the sleeper hit: dates that do not match, a name spelled two ways, a number that changes between sections.');
 
 // 8 Tools
-s = content('WHICH TOOL TO OPEN', 'Two Tools, Same Steps', 'Brief. Both take pasted text or an uploaded file. If asked about Copilot inside Word or Excel: Drexel does not have that license, and you do not need it. In Outlook, the Summarize button works for everyone.');
+s = content('WHICH TOOL TO OPEN', 'Copilot Where the Work Lives', 'Brief. Copilot Premium works on the file that is already open; ChatGPT Edu needs an upload and a copy back. Ask in the chat: "Type P if you see the Copilot button in Word, N if not." That tells you how mixed the room is. Students cannot get Premium; they use ChatGPT Edu with the same prompts.');
 cardRow(s, [
-  ['Copilot Chat', 'm365.cloud.microsoft/chat, signed in with your Drexel account. Good for quick summaries and edits of Drexel documents and email.', C.navy],
-  ['ChatGPT Edu', 'The Drexel workspace you used in Core 1. Good for longer drafting, going back and forth, and (in Core 3) saved assistants.', C.teal],
-  ['Same Steps in Both', 'Paste the text, or upload the file with the + button. Ask. Check. Copy the answer back into your document.', C.gold]], 2.95, 3.9);
-callout(s, "No Copilot inside Word or Excel at Drexel. You don't need it: upload the file or paste the text, then copy the answer back.", 7.3);
+  ['Copilot Premium', 'The Copilot button inside Word, Excel, PowerPoint, and Outlook. It works on the file or email you have open. Faculty and staff who opted in.', C.navy],
+  ['No Premium? ChatGPT Edu', 'Students and anyone without Premium: upload the file or paste the text, then copy the answer back. Same prompts.', C.teal],
+  ['Same Data Rule', 'Demo files or non-sensitive material today. Leave Work IQ off so Copilot uses only the file in front of you.', C.gold]], 2.95, 3.9);
+callout(s, 'Copilot Premium is free for faculty and professional staff. Opt in through the Drexel Service Desk.', 7.3);
 
 // 9 Data rule
-s = content('TOOLS & DATA', 'Same Data Rule as Core 1', 'Same rule as Core 1. Drexel lists Copilot Chat (signed in) as approved for High Risk Data, but for this session keep the simple rule.');
+s = content('TOOLS & DATA', 'Same Data Rule as Core 1', 'Same rule as Core 1. Copilot Premium is approved for PHI when used per University policy; ChatGPT Edu is not. IRB protocols, data use agreements, and the minimum-necessary rule still apply. Today it is demo files only, with Work IQ off.');
 column(s, X, 2.95, cw, 4.9, 'Fine to use', C.teal, ['Your own drafts, notes, and announcements', 'Committee and project email without sensitive details', 'Public documents and published papers', 'Made-up versions of anything sensitive']);
-column(s, X + cw + gap, 2.95, cw, 4.9, 'Never paste in', C.crimson, ['Health information about a person', 'Student records or Social Security numbers', 'Identifiable research data', 'When in doubt, leave it out or make the details up']);
+column(s, X + cw + gap, 2.95, cw, 4.9, 'Only in an approved tool', C.crimson, ['Health information, student records, SSNs, identifiable research data', 'Copilot Premium is approved for PHI; ChatGPT Edu is not', 'Today: demo files only, Work IQ off', 'When in doubt, leave it out or make the details up']);
 
 // 10 Section
 section('02', 'Check Before You Use It', 'Three quick questions before anything leaves your hands.');
@@ -174,30 +174,30 @@ txt(s, 'Treat every AI-supplied figure as unverified until you’ve confirmed it
 s.addNotes('Applies to numbers as much as citations. If you cannot trace it to a source you opened, it does not go in.');
 
 // 13 Section
-section('03', 'Hands-On', 'Upload a file together, then pick one everyday job, then your own task. Demo file links are in the Zoom chat.');
+section('03', 'Hands-On', 'Copilot in Word together, then pick one everyday job, then your own task. Demo file links are in the Zoom chat.');
 
 // 14 Guided start
-s = content('GUIDED START · ~5 MIN · FOLLOW ALONG', 'Upload a File to Copilot Chat', 'Do each step on your shared screen and pause. Ask for a thumbs-up reaction after the upload step. Summarizing is a safe first job: the content already exists, so every bullet can be checked. No shield icon: personal Microsoft account. Upload fails: paste the text. Cannot find the file: repost the link.');
+s = content('GUIDED START · ~5 MIN · FOLLOW ALONG', 'Copilot in Word', 'Do each step on your shared screen and pause. Ask for a thumbs-up reaction once the Copilot pane opens. Summarizing is a safe first job: the content already exists, so every bullet can be checked. No Copilot button: personal Microsoft account, or the Premium license is not active yet; switch them to ChatGPT Edu. Copilot greyed out: save the file to OneDrive and reopen. Cannot find the file: repost the link.');
 numbered(s, [
   'Download Workshop2_Demo_StudyDescription.docx (link in the Zoom chat).',
-  'Go to m365.cloud.microsoft/chat and sign in with your Drexel account. Look for the shield icon.',
-  'Click + next to the message box and upload the file (or paste the text).',
+  'Open it in Word, signed in with your Drexel account. Save it to OneDrive if asked.',
+  'Click Copilot on the Home tab. The pane opens on the right.',
   'Type: “Summarize this document in 5 bullet points for a project status update.”',
   'Follow up: “Now make it 3 bullets for a busy dean.”'], 2.95, 0.95, 21);
-txt(s, 'React with a thumbs-up in Zoom when you have an answer. The same steps work in ChatGPT Edu.', { x: X, y: 7.8, w: 16, h: 0.4, fontSize: 17, italic: true, color: C.gray });
+txt(s, 'React with a thumbs-up in Zoom when you have an answer. No Premium? Upload the file to ChatGPT Edu and use the same prompts.', { x: X, y: 7.8, w: 16, h: 0.4, fontSize: 17, italic: true, color: C.gray });
 
 // 15 Activity 1 overview
 s = content('ACTIVITY 1 · ~19 MIN', 'Three Everyday Jobs: Pick One', 'Ask people to type A, B, or C in the chat. Leave the slide for the most common choice on screen; switch if the chat asks.');
-txt(s, 'Use Copilot Chat or ChatGPT Edu, on your own screen. Upload the demo file or use your own non-sensitive material. Questions go in the Zoom chat.', { x: X, y: 2.85, w: 17, h: 1.1, fontSize: 23, lineSpacingMultiple: 1.2 });
+txt(s, 'Use Copilot in the app where the work lives (no Premium? upload to ChatGPT Edu). Demo file or your own non-sensitive material. Questions go in the Zoom chat.', { x: X, y: 2.85, w: 17, h: 1.1, fontSize: 23, lineSpacingMultiple: 1.2 });
 cardRow(s, [
-  ['Job A · A Document', "Summarize a study description, rewrite a paragraph for a community board, then find what's missing.", C.navy],
-  ['Job B · An Email Thread', 'Find the decisions and open questions, make an action-item table, then draft a reply from your outline.', C.teal],
-  ['Job C · A Spreadsheet', 'Find what stands out, get an Excel formula to flag rows, pick a chart.', C.gold]], 4.3, 3.3);
+  ['Job A · Word', "Summarize a study description, rewrite a paragraph for a community board, then find what's missing.", C.navy],
+  ['Job B · Email Thread', 'Find the decisions and open questions, make an action-item table, then draft a reply from your outline.', C.teal],
+  ['Job C · Excel', 'Find what stands out, have Copilot add a column that flags rows, make a chart.', C.gold]], 4.3, 3.3);
 
 // 16-19 Worked examples and Activity 2
 imageSlide(16, 'Find what is missing: the description has aims, methods, products, and partners, but no timeline, budget, sample size, team roles, or plan for privacy in street imagery. Ask people to post one gap in the chat and whether it is real. AI lists gaps; the author decides what to add.');
-imageSlide(17, 'The person supplies the two points; AI only turns them into sentences. Did the reply add anything they did not say? The accreditation crosswalk was put on the September agenda with no owner: decision, action item, or open question?');
-imageSlide(18, '17 of 60 rows are over $12 per attendee: Oct EOH, HMP, and Autism Institute; all of Dec except Epi & Biostat; Jan HMP, CHP, and Autism Institute; all six in June. Nov HMP is exactly $12.00 ($300 ÷ 25): a formula with > will not flag it, >= will. Check the formula, not just the answer.');
+imageSlide(17, 'The person supplies the two points; AI only turns them into sentences. Did the reply add anything they did not say? The accreditation crosswalk was put on the September agenda with no owner: decision, action item, or open question? For their own email, point to Summarize and Draft with Copilot in Outlook.');
+imageSlide(18, '17 of 60 rows are over $12 per attendee: Oct EOH, HMP, and Autism Institute; all of Dec except Epi & Biostat; Jan HMP, CHP, and Autism Institute; all six in June. Nov HMP is exactly $12.00 ($300 ÷ 25): a formula with > will not flag it, >= will. Have people read the formula Copilot proposes before they accept it, not just the answer. If Copilot asks, accept its offer to format the data as a table.');
 imageSlide(19, 'Hold people to step 1: a plan before AI. Ask them to type "plan done" in the chat before opening AI. Routine task: recipe 1. Expertise or high stakes: write it, then recipe 2. Everyone saves at least one recipe before leaving.');
 
 // 20 Wrap-up
@@ -208,7 +208,7 @@ txt(s, "In the Zoom chat: one thing you'll try this week.", { x: X, y: 8.6, w: 1
 
 // 21 Closing
 titleSlide('THANK YOU', 'Questions & Discussion',
-  'Next: Core 3 — Reusable Assistants. Turn your saved recipes into shared Projects and custom GPTs.',
+  'Next: Core 3 — Set It Up Once. Turn a saved recipe into a reusable assistant, test it, and schedule what repeats.',
   'Alex Quistberg, PhD, MPH', 'daq26@drexel.edu', 'Department of Environmental & Occupational Health', null, false);
 
 pres.writeFile({ fileName: process.argv[2] }).then(f => console.log('wrote', f));

@@ -1,4 +1,6 @@
 // Rebuild Core 1 PowerPoint to match slides/workshop1.html (1280x720 px -> 20x11.25 in, 1 px = 1/64 in)
+// Usage: node build_w1_pptx.js out.pptx <imgdir>   (imgdir holds sN.png: 2x screenshots of HTML slides 8-13,
+//        made with: _tools/shoot_slides.sh slides/workshop1.html <imgdir> 8 9 10 11 12 13)
 const pptxgen = require('pptxgenjs');
 const pres = new pptxgen();
 pres.defineLayout({ name: 'DSPH', width: 20, height: 11.25 });
@@ -69,6 +71,15 @@ function section(n, head, desc, notes) {
   txt(s, desc, { x: X, y: 6.0, w: 14.5, h: 1.0, fontSize: 23, color: C.sub });
   if (notes) s.addNotes(notes);
 }
+const path = require('path');
+const IMG = process.argv[3];
+if (!IMG) { console.error('Usage: node build_w1_pptx.js out.pptx <imgdir>'); process.exit(1); }
+function imageSlide(n, notes) {
+  const s = pres.addSlide();
+  s.background = { color: C.white };
+  s.addImage({ path: path.join(IMG, 's' + n + '.png'), x: 0, y: 0, w: 20, h: 11.25 });
+  if (notes) s.addNotes(notes);
+}
 function brandcard(s) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: X, y: 0.94, w: 4.9, h: 1.1, rectRadius: 0.12, fill: { color: C.white }, line: { type: 'none' } });
   txt(s, 'Drexel University', { x: X + 0.34, y: 1.08, w: 4.4, h: 0.42, fontFace: SERIF, fontSize: 20, bold: true, color: C.navy });
@@ -94,15 +105,15 @@ titleSlide('AI WORKSHOPS FOR DSPH', 'Foundations & Capabilities',
   'What generative AI is, which Drexel tools to use, and how to ask for what you need. No experience needed.',
   'Alex Quistberg, PhD, MPH', 'Associate Research Professor · Department of Environmental & Occupational Health',
   'Core 1 · Fall 2026 · on Zoom',
-  'No experience needed. If you have never opened ChatGPT, you are in the right room. By the end of the hour, everyone will have used ChatGPT Edu for a real task.', true);
+  'No experience needed. If you have never opened Copilot or ChatGPT, you are in the right room. By the end of the hour, everyone will have used Copilot Premium (or ChatGPT Edu, for students and anyone without Premium) for a real task.', true);
 
 // 2 Goals
 let s = content("WHAT YOU'LL LEAVE WITH", "Today's Goals",
   'Four goals for the hour. The point is one safe, useful habit started, not every feature.');
 numbered(s, [
-  'Say in one sentence what tools like ChatGPT do, and what they get wrong.',
-  'Know which Drexel tools to use and what never goes into them.',
-  'Sign in to ChatGPT Edu, type a request, and ask a follow-up.',
+  'Say in one sentence what tools like Copilot and ChatGPT do, and what they get wrong.',
+  'Know which Drexel tools to use and what goes only into an approved one.',
+  'Sign in to Copilot Premium (or ChatGPT Edu), type a request, and ask a follow-up.',
   'Use four simple questions (PTCF) to get a better answer.'], 3.3, 0.95, 22);
 
 // 3 Section
@@ -111,7 +122,7 @@ section('01', 'What AI Is', 'What these tools do, which ones to use, and the one
 // 4 Mental model
 s = content('THE MENTAL MODEL', 'AI Drafts, You Decide',
   'These tools write by predicting what words come next. That makes them good at drafts and summaries. It also means they can sound sure of themselves and still be wrong. You are the quality check. Do not explain model architecture, training, or tokens. If asked, give a one-sentence answer and offer to talk afterward.');
-txt(s, 'ChatGPT and Copilot write text by predicting what words should come next, based on patterns in a huge amount of writing.',
+txt(s, 'Copilot and ChatGPT write text by predicting what words should come next, based on patterns in a huge amount of writing.',
   { x: X, y: 2.95, w: 16.3, h: 1.3, fontSize: 24, lineSpacingMultiple: 1.25 });
 bullets(s, [
   'Good at drafting, summarizing, rewriting, and explaining.',
@@ -130,21 +141,33 @@ column(s, X + cw + gap, 2.95 + ch + 0.45, cw, ch, 'Hallucination', C.crimson, ['
 
 // 6 Tools
 s = content('TOOLS & DATA', 'Which Tool, and the One Data Rule',
-  'For Drexel work, use ChatGPT Edu or Copilot Chat, signed in with your Drexel account. Personal accounts and other tools are for public information only. The rule: no health information about a person, no student records, no Social Security numbers, no identifiable research data. When in doubt, make the details up. Point to the Tools & Access page for the full list; do not walk through every tool and data classification here.');
+  "For Drexel work, our main tool is Microsoft 365 Copilot Premium: free for faculty and professional staff who opt in. Students and anyone without Premium use ChatGPT Edu. Personal accounts and other tools are for public information only. The rule: sensitive information goes only into a tool approved for it. Copilot Premium is approved for PHI when used per University policy; ChatGPT Edu is not. Research data also needs the PI's OK and the IRB protocol. Today, fictional material only. Point to the Tools & Access page for the full list; do not walk through every tool and data classification here.");
 column(s, X, 2.95, cw, 4.6, 'Which tool to use', C.teal, [
-  [B('ChatGPT Edu'), T(', signed in with your Drexel account')],
-  [B('Copilot Chat'), T(', signed in with your Drexel account')],
+  [B('Copilot Premium'), T(': main tool; faculty and staff opt in')],
+  [B('ChatGPT Edu'), T(': second tool; students’ main tool')],
   'Personal ChatGPT, Claude, Gemini: public or low-risk information only']);
-column(s, X + cw + gap, 2.95, cw, 4.6, 'Never paste in', C.crimson, [
-  'Health information about a person',
-  'Student records or Social Security numbers',
-  'Identifiable research data',
-  'When in doubt, leave it out or make the details up']);
+column(s, X + cw + gap, 2.95, cw, 4.6, 'Only in an approved tool', C.crimson, [
+  'Health information, student records, SSNs, identifiable research data',
+  'Copilot Premium is approved for PHI; ChatGPT Edu is not',
+  'Research data also needs your PI’s OK and the IRB protocol',
+  'Today: fictional or non-sensitive material only']);
 
 // 7 Section
-section('02', 'How AI Gets Things Wrong', 'And who is responsible when it does.');
+section('02', 'What It Can Do', 'Six real tasks from public health work: analyze data, review a draft, build slides, sort an inbox, find sources, form student groups, and one look past the chat box.',
+  'Transition: before you try it, here is what it can do on work like ours. About 8 minutes; one live demo.');
 
-// 8 Cards
+// 8-13 Use cases (screenshots of the HTML slides)
+imageSlide(8, "LIVE (~3 min). Open Copilot's Analyst agent, upload demo-materials/Workshop1_Demo_RivertonPedCrashes.csv, and paste the prompt on the slide. While it works: 'It is writing and running analysis code.' Point to the flagged problems (6 missing speed limits, 3 rows with hour = 99). If it misses them, ask: 'Are there any missing or impossible values?' The chart on the slide came from ChatGPT Edu; yours will look different. If Analyst or the network fails, use ChatGPT Edu or this slide; it shows a real result from the same file.");
+imageSlide(9, "~1 min. 'This is my draft, not the AI's. I ask it to act like a study section reviewer and to not rewrite anything.' The critique is real model output, trimmed. NIH will not review applications substantially developed by AI (NOT-OD-25-132). Use it to critique, not to write.");
+imageSlide(10, "~1 min. The mini-slides are an example. Copilot in PowerPoint (Premium) can build a deck from a Word file or a prompt. It also works for updating last year's deck with new numbers.");
+imageSlide(11, "~1.5 min. Email triage is the easy win for staff; in Outlook, Copilot Premium works on the thread itself. Citations: a model was asked for 5 LPI studies, gave 2, and declined to invent the rest. Fayish & Gross 2010 (10.3141/2198-03) is correct. Van Houten et al. 2000: it gave 10.3141/1734-11, which resolves to a motorcycle helmet paper; correct is 10.3141/1734-13. 'Even a careful answer had a wrong citation.'");
+imageSlide(12, "~1 min. 'Even in an approved tool, I don't upload names. I swap names for IDs in Excel, upload only what matters for grouping, and match the names back myself.' Point to 'check each rule' in the prompt and tell them to count anyway. Roster is fabricated (demo-materials/Workshop1_Demo_AnonymizedRoster.csv); the groups shown meet all three rules.");
+imageSlide(13, "~1 min. This section was built by an agentic tool working in my OneDrive folder. Stress the label: not Drexel-supported, low-risk data only. Everyone starts with Copilot Premium today; its Researcher and Analyst agents are a first step in this direction.");
+
+// 14 Section
+section('03', 'How AI Gets Things Wrong', 'And who is responsible when it does.');
+
+// 15 Cards
 s = content('THREE THINGS TO REMEMBER', 'Wrong, Biased, and Yours',
   "It can invent facts and citations. Check anything that matters. It learned from writing that reflects society's inequities, so it can repeat stereotypes. In public health our work affects real communities. If your name is on it, you own it. 'The AI wrote it' is never the answer. Core 4 covers verification and disclosure in depth; the Bias & Equity Audit track covers bias.");
 const cards = [
@@ -160,25 +183,27 @@ cards.forEach(([h, p, col], i) => {
   txt(s, p, { x: x + 0.4, y: 4.2, w: kw - 0.8, h: 3.0, fontSize: 19, color: C.gray, lineSpacingMultiple: 1.25 });
 });
 
-// 9 Section
-section('03', 'Hands-On', 'A guided tour, three first requests, and a simple recipe for better answers.');
+// 16 Section
+section('04', 'Hands-On', 'A guided tour, three first requests, and a simple recipe for better answers.');
 
-// 10 Guided tour
-s = content('GUIDED TOUR · ~10 MIN · FOLLOW ALONG', 'ChatGPT Edu, Step by Step',
-  'Do each step on your shared screen and pause. Ask people to react with a thumbs-up in Zoom when they have finished a step. Steps 4 and 6 teach the most important idea: a chat remembers earlier messages, and a new chat starts fresh. Backup if sign-in fails: Copilot Chat with a Drexel account. Ask people who are stuck to say so in the chat.');
+// 17 Guided tour
+s = content('GUIDED TOUR · ~10 MIN · FOLLOW ALONG', 'Copilot Premium, Step by Step',
+  'Do each step on your shared screen and pause. Ask people to react with a thumbs-up in Zoom when they have finished a step. Steps 4 and 6 teach the most important idea: a chat remembers earlier messages, and a new chat starts fresh. No Premium (all students, and staff whose opt-in is not active yet): the same steps in ChatGPT Edu, or Copilot Chat as a last resort. Ask people who are stuck to say so in the chat.');
 numbered(s, [
-  'Sign in with your Drexel account. Check you are in the Drexel workspace.',
+  'Go to copilot.cloud.microsoft and sign in. Check for M365 Copilot (Premium) under your name.',
   'Find the message box at the bottom of the screen.',
   'Type: “In two sentences, what can you help a public health staff member with?”',
   'Follow up in the same chat: “Give me three examples.”',
   'Copy the answer with the copy icon.',
   'Click “New chat.” It does not remember the old one.',
-  'Find past chats in the list on the left.'], 2.95, 0.95, 21);
+  'Find past chats on the left. Leave Work IQ off today.'], 2.95, 0.95, 21);
+txt(s, 'React with a thumbs-up in Zoom after each step. No Premium? Same steps in ChatGPT Edu. Stuck? Say so in the chat.',
+  { x: X, y: 9.6, w: 17.75, h: 0.45, fontSize: 17, italic: true, color: C.gray });
 
-// 11 Activity 1
-s = content('ACTIVITY 1 · ~15 MIN', 'Your First Three Requests',
+// 18 Activity 1
+s = content('ACTIVITY 1 · ~11 MIN', 'Your First Three Requests',
   'Participants copy the three prompts from the Core 1 workshop page, then try one follow-up. The goal is one successful answer per person. Prioritize people who have not gotten any response yet. If someone wants to use sensitive work content, have them make up a version with the same structure.');
-txt(s, 'Copy each prompt from the workshop page into ChatGPT Edu, one at a time. There are no wrong answers.',
+txt(s, 'Copy each prompt from the workshop page into Copilot (or ChatGPT Edu), one at a time. There are no wrong answers.',
   { x: X, y: 2.95, w: 16.3, h: 1.0, fontSize: 24, lineSpacingMultiple: 1.25 });
 bullets(s, [
   [B('Summarize: '), T('a short paragraph on pedestrian deaths, in 3 bullet points.')],
@@ -187,8 +212,8 @@ bullets(s, [
   [B('Then follow up: '), T('“Make it shorter,” “More formal,” or “Add a sentence about ___.”')]],
   { x: X, y: 4.75, w: 16.3, h: 4.0 });
 
-// 12 Activity 2
-s = content('ACTIVITY 2 · ~15 MIN', 'Four Questions Before You Type',
+// 19 Activity 2
+s = content('ACTIVITY 2 · ~11 MIN', 'Four Questions Before You Type',
   "Run the short prompt and the full prompt on your shared screen so everyone sees the difference. Then ask everyone to write a PTCF prompt for a real email or short document they need this week, using made-up names and details. You don't need all four parts every time; adding even one or two helps. Ask people to paste their prompt in the Zoom chat, and read two or three aloud.");
 column(s, X, 2.95, cw, 4.9, 'PTCF', C.teal, [
   [B('Persona: '), T('who should it act as?')],
@@ -199,17 +224,17 @@ column(s, X + cw + gap, 2.95, cw, 4.9, 'Try both', C.crimson, [
   [B('Short: '), T('“Write an email about a meeting.”')],
   [B('Full: '), T('“You are an experienced department administrator. Write an email announcing a staff meeting Tuesday at 10 in Room 204 about the new travel policy. Under 100 words, warm tone, date and time first.”')]]);
 
-// 13 Wrap-up
+// 20 Wrap-up
 s = content('WRAP-UP', 'What to Take Away',
-  'One task to try before Core 2. Point to the feedback form at the bottom of the workshop page.');
+  'One task to try before Core 2. Remind faculty and staff to opt in to Copilot Premium now so it is active for Core 2; the link is on the workshop page. Point to the feedback form at the bottom of the workshop page.');
 txt(s, 'AI writes drafts. You check them and decide.', { x: X, y: 2.95, w: 16.3, h: 0.8, fontSize: 24 });
 bullets(s, [
-  'For Drexel work, use ChatGPT Edu or Copilot and follow the data rule.',
+  'For Drexel work, use Copilot Premium (or ChatGPT Edu) and follow the data rule.',
   'Before you type, ask the four questions: Persona, Task, Context, Format.',
-  'Before Core 2: do one weekly task (an email, a summary, notes) with ChatGPT Edu, and bring it.'],
+  'Before Core 2: do one weekly task (an email, a summary, notes) with Copilot or ChatGPT Edu, and bring it. Faculty and staff: opt in to Copilot Premium now.'],
   { x: X, y: 4.1, w: 16.3, h: 3.5 });
 
-// 14 Closing
+// 21 Closing
 titleSlide('THANK YOU', 'Questions & Discussion',
   'Next: Core 2 — Workflow Enhancement. Start from your own plan, then let AI draft or refine.',
   'Alex Quistberg, PhD, MPH', 'daq26@drexel.edu', 'Department of Environmental & Occupational Health', null, false);

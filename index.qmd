@@ -46,8 +46,8 @@ Four one-hour sessions that everyone is welcome at, run **every fall and repeate
 | # | Session | What You'll Do |
 |---|---------|----------------|
 | [Core 1](workshop1.qmd) | **Foundations & Capabilities** | What generative AI is, which Drexel-approved tools to use, and prompting that gets useful results |
-| [Core 2](workshop2.qmd) | **Workflow Enhancement** | Make AI part of your weekly routine: summarize, rewrite, and make tables with ChatGPT Edu and Copilot Chat, and save the prompts that work |
-| [Core 3](workshop3.qmd) | **Set It Up Once** | Turn a prompt that works into a reusable assistant (ChatGPT Edu plugin or Project), test its guardrails, and choose tasks worth scheduling |
+| [Core 2](workshop2.qmd) | **Workflow Enhancement** | Make AI part of your weekly routine: summarize, rewrite, and make tables with Copilot inside Word, Outlook, and Excel, and save the prompts that work |
+| [Core 3](workshop3.qmd) | **Set It Up Once** | Turn a prompt that works into a reusable assistant (a Copilot agent or a ChatGPT Edu plugin), test its guardrails, and choose tasks worth scheduling |
 | [Core 4](workshop5.qmd) | **Verify, Disclose, Decide** | A hands-on hour on verification, funder and journal policy, disclosure, and the judgment calls in between |
 
 Slides and materials for each session are linked at the top of its page.
@@ -116,7 +116,7 @@ Ethics and governance aren't a bolt-on module---they run through the whole serie
 :::
 
 ::: {.quick-link-card}
-[**Tools & Access**<br>ChatGPT Edu, Copilot, Adobe, more](tools.qmd){.card-day}
+[**Tools & Access**<br>Copilot Premium, ChatGPT Edu, Adobe, more](tools.qmd){.card-day}
 :::
 
 ::: {.quick-link-card}
@@ -132,7 +132,7 @@ The four core sessions are **one shared foundation for the whole school**. The a
 - **Administrative staff** --- drafting, reformatting, summarizing, and the recurring documents that eat your week.
 - **Research staff and coordinators** --- recaps, protocols, reports, and the data work that surrounds an analysis. For coding and analysis specifically, the [Data & Analysis](tracks/data-analysis.qmd) and [Technical & Agentic](tracks/technical-agentic.qmd) tracks go deep, and a research-staff elective is planned.
 - **Faculty** --- writing, literature, methods, teaching materials, and the disclosure expectations attached to each.
-- **Graduate students** --- ChatGPT Edu became available to Drexel students in August 2026, and the norms around coursework, theses, and publication are shifting fast. The core sessions cover the tools and the rules; the [Learning Paths](paths.qmd) page has a graduate-student sequence for coursework and for thesis/dissertation work. Your course AI policies still come from your instructors---these sessions help you read and follow them, not replace them.
+- **Graduate students** --- ChatGPT Edu became available to Drexel students in August 2026. Copilot Premium, our main tool, is for faculty and staff only, so each activity has a **No Premium?** note showing how to do it in ChatGPT Edu, and the norms around coursework, theses, and publication are shifting fast. The core sessions cover the tools and the rules; the [Learning Paths](paths.qmd) page has a graduate-student sequence for coursework and for thesis/dissertation work. Your course AI policies still come from your instructors---these sessions help you read and follow them, not replace them.
 
 ## Schedule {#schedule}
 
@@ -158,8 +158,8 @@ The series continues in **winter quarter** --- the core sessions repeat and the 
 
 ## Before You Come {.checklist}
 
-- Confirm your access to **ChatGPT Edu** (available to Drexel faculty, professional staff, and students --- [access details](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceDet?ID=10760); see [Tools & Access](tools.qmd))
-- Confirm you can sign in to **Microsoft Copilot Chat** with your Drexel account (everyone)
+- **Faculty and professional staff:** [opt in to **Microsoft 365 Copilot Premium**](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request) a few days ahead, so the license is active. It's free, and it's the main tool in the sessions. Once it's on, **M365 Copilot (Premium)** shows under your name when you sign in to Copilot ([getting started](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20300/Get-Started-with-Microsoft-Copilot-Premium)).
+- **Students, and anyone without Premium:** confirm your access to **ChatGPT Edu** ([access details](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceDet?ID=10760)). Every activity has a **No Premium?** note for it. See [Tools & Access](tools.qmd).
 - Join from a computer, not a phone, so you can keep Zoom and your browser side by side
 - Bring a real (non-sensitive) work task you'd like help with---an email to draft, a document to summarize, a report section or assignment to outline
 - Read the one-page [data privacy rules](#data-privacy) below
@@ -169,9 +169,9 @@ The series continues in **winter quarter** --- the core sessions repeat and the 
 
 Drexel-approved tools are not all equal on data:
 
+- **Microsoft 365 Copilot Premium** (our main tool; Copilot inside Word, Excel, PowerPoint, Outlook, and Teams) is free for **faculty and professional staff** who [opt in](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request). Drexel has approved it for **protected health information** when used per University policy. Prompts and your Drexel content are not used to train AI models. Students and web-only or email-only accounts aren't eligible.
 - **ChatGPT Edu** is licensed by Drexel and governed by Drexel's ChatGPT Edu Terms of Use. Your prompts are not used to train OpenAI models. Use **the current default model** in the Drexel workspace unless a session tells you otherwise. Do **not** enter sensitive information that Drexel must protect by law, contract, or policy, including PHI.
 - **Microsoft Copilot Chat** with Enterprise Data Protection is listed by Drexel as usable with **High Risk Data** when signed in with a Drexel account, and **Low Risk Data** otherwise.
-- **Microsoft 365 Copilot** (the paid Copilot inside Word, Excel, PowerPoint, and Teams) is not currently provided by Drexel. Use Copilot Chat and paste or upload your content instead.
 - **Zoom AI Companion** is listed by Drexel as usable with **High Risk Data** when a meeting is not recorded or transcribed, and **Low Risk Data** when it is recorded or transcribed. Notify participants when it is active.
 - **Adobe Acrobat AI Assistant, PDF Spaces, Creative Cloud, and Express** are listed by Drexel as usable with **Moderate Risk Data**.
 - **Research study data is stricter than the tiers**: none of it goes into commercial/consumer AI tools (PII and HIPAA data absolutely never), and even de-identified, aggregate, or public study data needs the **PI's approval** and must respect the IRB protocol, any data use agreement, and the data source's terms of use. See the Research Data callout on [Tools & Access](tools.qmd).

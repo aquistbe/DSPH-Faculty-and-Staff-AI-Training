@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Copilot Premium: A Tour of the Features – AI Workshops for DSPH</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-91bc41451db174b83854b5db29ae4328.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script data-goatcounter="https://aquistbe.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">AI Workshops for DSPH</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-core-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Core Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-core-sessions">    
+        <li>
+    <a class="dropdown-item" href="./workshop1.html">
+ <span class="dropdown-text">Core 1 · Foundations &amp; Capabilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./workshop2.html">
+ <span class="dropdown-text">Core 2 · Workflow Enhancement</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./workshop3.html">
+ <span class="dropdown-text">Core 3 · Set It Up Once</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./workshop5.html">
+ <span class="dropdown-text">Core 4 · Verify, Disclose, Decide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-electives" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Electives</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-electives">    
+        <li>
+    <a class="dropdown-item" href="./workshop4.html">
+ <span class="dropdown-text">Documents &amp; Visuals (Adobe)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./workshop6.html">
+ <span class="dropdown-text">AI for Curriculum Development</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./how-i-use-ai.html">
+ <span class="dropdown-text">How I Use AI: Building This Course</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./tracks.html"> 
+<span class="menu-text">Self-Paced Tracks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./paths.html"> 
+<span class="menu-text">Learning Paths</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./tools.html"> 
+<span class="menu-text">Tools &amp; Access</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./copilot-features.html" aria-current="page"> 
+<span class="menu-text">Copilot Features</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./resources.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:daq26@drexel.edu"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#copilot-premium-a-tour-of-the-features" id="toc-copilot-premium-a-tour-of-the-features" class="nav-link active" data-scroll-target="#copilot-premium-a-tour-of-the-features">Copilot Premium: A Tour of the Features</a></li>
+  <li><a href="#before-you-start" id="toc-before-you-start" class="nav-link" data-scroll-target="#before-you-start">Before you start</a></li>
+  <li><a href="#a-walk-through-the-screen" id="toc-a-walk-through-the-screen" class="nav-link" data-scroll-target="#a-walk-through-the-screen">A walk through the screen</a>
+  <ul class="collapse">
+  <li><a href="#the-left-pane-where-things-live" id="toc-the-left-pane-where-things-live" class="nav-link" data-scroll-target="#the-left-pane-where-things-live">1. The left pane: where things live</a></li>
+  <li><a href="#the-prompt-box-what-copilot-can-see-and-use" id="toc-the-prompt-box-what-copilot-can-see-and-use" class="nav-link" data-scroll-target="#the-prompt-box-what-copilot-can-see-and-use">2. The prompt box: what Copilot can see and use</a></li>
+  <li><a href="#copilot-inside-your-apps" id="toc-copilot-inside-your-apps" class="nav-link" data-scroll-target="#copilot-inside-your-apps">3. Copilot inside your apps</a></li>
+  </ul></li>
+  <li><a href="#which-one-do-i-reach-for" id="toc-which-one-do-i-reach-for" class="nav-link" data-scroll-target="#which-one-do-i-reach-for">Which one do I reach for?</a></li>
+  <li><a href="#the-features-one-at-a-time" id="toc-the-features-one-at-a-time" class="nav-link" data-scroll-target="#the-features-one-at-a-time">The features, one at a time</a>
+  <ul class="collapse">
+  <li><a href="#chat-with-work-iq" id="toc-chat-with-work-iq" class="nav-link" data-scroll-target="#chat-with-work-iq">Chat (with Work IQ)</a></li>
+  <li><a href="#search" id="toc-search" class="nav-link" data-scroll-target="#search">Search</a></li>
+  <li><a href="#copilot-in-word-excel-powerpoint-outlook" id="toc-copilot-in-word-excel-powerpoint-outlook" class="nav-link" data-scroll-target="#copilot-in-word-excel-powerpoint-outlook">Copilot in Word, Excel, PowerPoint, Outlook</a></li>
+  <li><a href="#teams-meeting-recap" id="toc-teams-meeting-recap" class="nav-link" data-scroll-target="#teams-meeting-recap">Teams meeting recap</a></li>
+  <li><a href="#researcher" id="toc-researcher" class="nav-link" data-scroll-target="#researcher">Researcher</a></li>
+  <li><a href="#analyst" id="toc-analyst" class="nav-link" data-scroll-target="#analyst">Analyst</a></li>
+  <li><a href="#notebooks-becoming-workspaces" id="toc-notebooks-becoming-workspaces" class="nav-link" data-scroll-target="#notebooks-becoming-workspaces">Notebooks (becoming Workspaces)</a></li>
+  <li><a href="#agents" id="toc-agents" class="nav-link" data-scroll-target="#agents">Agents</a></li>
+  <li><a href="#workflows" id="toc-workflows" class="nav-link" data-scroll-target="#workflows">Workflows</a></li>
+  <li><a href="#teach" id="toc-teach" class="nav-link" data-scroll-target="#teach">Teach</a></li>
+  <li><a href="#create" id="toc-create" class="nav-link" data-scroll-target="#create">Create</a></li>
+  </ul></li>
+  <li><a href="#more-agents-plugins-the-store" id="toc-more-agents-plugins-the-store" class="nav-link" data-scroll-target="#more-agents-plugins-the-store">More agents &amp; plugins: the store</a>
+  <ul class="collapse">
+  <li><a href="#what-you-may-hear-about-but-not-see" id="toc-what-you-may-hear-about-but-not-see" class="nav-link" data-scroll-target="#what-you-may-hear-about-but-not-see">What you may hear about but not see</a></li>
+  </ul></li>
+  <li><a href="#where-to-start-by-role" id="toc-where-to-start-by-role" class="nav-link" data-scroll-target="#where-to-start-by-role">Where to start, by role</a></li>
+  <li><a href="#students-the-chatgpt-edu-equivalents" id="toc-students-the-chatgpt-edu-equivalents" class="nav-link" data-scroll-target="#students-the-chatgpt-edu-equivalents">Students: the ChatGPT Edu equivalents</a></li>
+  <li><a href="#for-technical-users-is-there-a-command-line" id="toc-for-technical-users-is-there-a-command-line" class="nav-link" data-scroll-target="#for-technical-users-is-there-a-command-line">For technical users: is there a command line?</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Copilot Premium: A Tour of the Features</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="copilot-premium-a-tour-of-the-features" class="level1 day-header">
+<h1>Copilot Premium: A Tour of the Features</h1>
+<div class="day-subtitle">
+<p>What each part of Copilot does, which one to reach for, and where to start for your role</p>
+</div>
+</section>
+<p>Copilot Premium has a lot of buttons: Chat, Researcher, Analyst, Notebooks, agents, Copilot inside Word and Excel. It’s easy to feel you need to learn them all. You don’t.</p>
+<p><strong>Most of these features use the same AI models.</strong> What changes from one to the next is:</p>
+<ul>
+<li><strong>What it can see:</strong> only what you paste, your own email and files, a set of files you chose, or the web</li>
+<li><strong>What it can do:</strong> answer, edit a file, build a spreadsheet, or work through a long research task</li>
+<li><strong>How long it works:</strong> a quick reply, or several minutes of searching and checking</li>
+</ul>
+<p>So the question is not “which AI is smartest?” It’s “which one already has the material I need, and can it do the kind of work I want?” Pick by the job. The <a href="#which-one-do-i-reach-for">table below</a> is the short version.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Labels change often
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Microsoft updates the Copilot interface every few weeks. Names on this page match Microsoft’s documentation as of December 2026, but your screen may differ. For example, Microsoft has announced that <strong>Notebooks</strong> will be renamed <strong>Workspaces</strong>. If a name here doesn’t match, look for the closest match; the features themselves rarely disappear.</p>
+</div>
+</div>
+<section id="before-you-start" class="level2">
+<h2 class="anchored" data-anchor-id="before-you-start">Before you start</h2>
+<ul>
+<li>You need the Copilot Premium opt-in. See <a href="./tools.html#microsoft-365-copilot-premium-opt-in-faculty-and-staff">Tools &amp; Access</a> for eligibility and the opt-in form.</li>
+<li>Check you have it: sign in at <a href="https://copilot.cloud.microsoft/">copilot.cloud.microsoft</a>. <strong>M365 Copilot (Premium)</strong> should appear under your name.</li>
+<li><strong>Don’t see Copilot in Word or Excel?</strong> Make sure you’re signed in to the app with your Drexel account (on a Mac: the <strong>Word</strong> menu, or your initials at the top right of the window). Then quit and reopen the app. Word and Excel on the web at <a href="https://www.microsoft365.com/">microsoft365.com</a> are a good fallback.</li>
+<li>Students: Copilot Premium isn’t available to you. The <a href="./tools.html#chatgpt-edu-second-tool-main-tool-for-students">ChatGPT Edu</a> equivalents are listed at the <a href="#students-the-chatgpt-edu-equivalents">end of this page</a>.</li>
+</ul>
+</section>
+<section id="a-walk-through-the-screen" class="level2">
+<h2 class="anchored" data-anchor-id="a-walk-through-the-screen">A walk through the screen</h2>
+<p>Open <a href="https://copilot.cloud.microsoft/">copilot.cloud.microsoft</a> (or the Copilot app). The screen has three parts.</p>
+<section id="the-left-pane-where-things-live" class="level3">
+<h3 class="anchored" data-anchor-id="the-left-pane-where-things-live">1. The left pane: where things live</h3>
+<p>This is what the left pane showed for Drexel in December 2026. Yours may be in a slightly different order.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What you’ll see</th>
+<th>What it’s for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>New chat</strong></td>
+<td>A fresh conversation. Start a new one for each new task, so old details don’t leak in.</td>
+</tr>
+<tr class="even">
+<td><strong>Notebooks</strong> (becoming <strong>Workspaces</strong>)</td>
+<td>Project spaces. Put the files and notes for one project in one place, and Copilot answers from those.</td>
+</tr>
+<tr class="odd">
+<td><strong>Researcher</strong></td>
+<td>Microsoft’s research agent: several minutes of searching the web and your files, then a report with citations.</td>
+</tr>
+<tr class="even">
+<td><strong>Analyst</strong></td>
+<td>Microsoft’s data agent: analyzes spreadsheets step by step and shows its work.</td>
+</tr>
+<tr class="odd">
+<td><strong>Planner</strong></td>
+<td>An agent for Microsoft Planner: turns goals or meeting notes into a plan with tasks, owners, and dates.</td>
+</tr>
+<tr class="even">
+<td><strong>Adobe Acrobat</strong></td>
+<td>Adobe’s agent for PDFs: summarize, ask questions of, and compare PDF files. Made by Adobe, not Microsoft (see <a href="#more-agents-plugins-the-store">the store</a>).</td>
+</tr>
+<tr class="odd">
+<td><strong>Teach</strong></td>
+<td>Tools for teaching: lesson plans, rubrics, quiz questions, and versions of a reading at different levels. See <a href="#teach">Teach</a>.</td>
+</tr>
+<tr class="even">
+<td><strong>Automations</strong></td>
+<td>Tasks that run on a schedule or when something happens, such as the ones you set up with <a href="#workflows">Workflows</a>.</td>
+</tr>
+<tr class="odd">
+<td><strong>New agent</strong></td>
+<td>Build your own agent (<a href="./workshop3.html">Core 3</a>). Included with Copilot Premium.</td>
+</tr>
+<tr class="even">
+<td><strong>More agents &amp; plugins</strong></td>
+<td>The store: dozens more agents, from Microsoft and from other companies. See <a href="#more-agents-plugins-the-store">below</a>.</td>
+</tr>
+<tr class="odd">
+<td><strong>Chat history</strong></td>
+<td>Earlier chats. You can pin the agents and notebooks you use most to the top of the pane.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-prompt-box-what-copilot-can-see-and-use" class="level3">
+<h3 class="anchored" data-anchor-id="the-prompt-box-what-copilot-can-see-and-use">2. The prompt box: what Copilot can see and use</h3>
+<ul>
+<li><strong>Work / Web switch</strong> (Work IQ). With <strong>Work</strong> on, Copilot can draw on your Drexel email, meetings, chats, and files. With it off, it answers from the web and its training only. Turn it off for general questions, so answers don’t pull in unrelated messages.</li>
+<li><strong>Attach</strong> (the <strong>+</strong> or paperclip). Add a file from your computer or OneDrive. You can also type <strong>/</strong> to pick a file, person, or meeting by name.</li>
+<li><strong>Model menu.</strong> “Auto” lets Copilot choose. You can pick a GPT or Claude model yourself; see <a href="./tools.html#microsoft-365-copilot-premium-opt-in-faculty-and-staff">Choosing a model</a>. Skip any model labeled <strong>“with Data Retention.”</strong></li>
+<li><strong>@ (mention).</strong> Type **<span class="citation" data-cites="*">@*</span>* to call an agent, such as <span class="citation" data-cites="Researcher">@Researcher</span>, inside a chat.</li>
+</ul>
+</section>
+<section id="copilot-inside-your-apps" class="level3">
+<h3 class="anchored" data-anchor-id="copilot-inside-your-apps">3. Copilot inside your apps</h3>
+<p>In <strong>Word, Excel, PowerPoint, Outlook, and Teams</strong>, look for the <strong>Copilot</strong> button on the ribbon or toolbar. It opens a side pane that works with the file or email you have open. This is often the easiest place to start, because you don’t need to upload anything: Copilot already has the document in front of you.</p>
+<p>Files usually need to be saved in <strong>OneDrive or SharePoint</strong> for Copilot to work on them in Word and Excel.</p>
+</section>
+</section>
+<section id="which-one-do-i-reach-for" class="level2">
+<h2 class="anchored" data-anchor-id="which-one-do-i-reach-for">Which one do I reach for?</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>I want to…</th>
+<th>Reach for</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Draft, edit, or tighten a document I’m already working on</td>
+<td><strong>Copilot in Word</strong></td>
+<td>It sees the open document</td>
+</tr>
+<tr class="even">
+<td>Reply to or catch up on an email thread</td>
+<td><strong>Copilot in Outlook</strong></td>
+<td>It sees the thread</td>
+</tr>
+<tr class="odd">
+<td>Know what happened in a meeting, or what I missed</td>
+<td><strong>Copilot in Teams</strong> (meeting recap)</td>
+<td>It works from the transcript</td>
+</tr>
+<tr class="even">
+<td>Find a file, email, or message I know exists</td>
+<td><strong>Search</strong></td>
+<td>Fastest way to locate things</td>
+</tr>
+<tr class="odd">
+<td>Answer a question that needs my email and files (“What did I promise this week?”)</td>
+<td><strong>Chat with Work on</strong></td>
+<td>Work IQ looks across your Microsoft 365 content</td>
+</tr>
+<tr class="even">
+<td>A quick general question, rewrite, or brainstorm</td>
+<td><strong>Chat with Work off</strong></td>
+<td>Keeps your own content out of the answer</td>
+</tr>
+<tr class="odd">
+<td>A careful research summary with sources</td>
+<td><strong>Researcher</strong></td>
+<td>Takes several minutes; searches and cites</td>
+</tr>
+<tr class="even">
+<td>Analyze a spreadsheet and show the steps</td>
+<td><strong>Analyst</strong> or <strong>Copilot in Excel</strong></td>
+<td>Runs the analysis and shows its work</td>
+</tr>
+<tr class="odd">
+<td>Keep coming back to the same set of files for a project</td>
+<td><strong>Notebooks / Workspaces</strong></td>
+<td>Copilot answers from just those files</td>
+</tr>
+<tr class="even">
+<td>Do the same kind of task again and again, the same way</td>
+<td><strong>An agent</strong></td>
+<td>Instructions written once, reused (<a href="./workshop3.html">Core 3</a>)</td>
+</tr>
+<tr class="odd">
+<td>Turn notes into slides</td>
+<td><strong>Copilot in PowerPoint</strong></td>
+<td>Builds a draft deck from a document or outline</td>
+</tr>
+</tbody>
+</table>
+<p>When in doubt: <strong>start in the app where the work already lives.</strong> Move to Chat, Researcher, or an agent only when that isn’t enough.</p>
+</section>
+<section id="the-features-one-at-a-time" class="level2">
+<h2 class="anchored" data-anchor-id="the-features-one-at-a-time">The features, one at a time</h2>
+<p>Each card says what the feature is, gives one prompt to try, and names what to watch for. Features marked <strong>(preview)</strong> may not be turned on at Drexel yet.</p>
+<section id="chat-with-work-iq" class="level3">
+<h3 class="anchored" data-anchor-id="chat-with-work-iq">Chat (with Work IQ)</h3>
+<p><strong>What it is:</strong> the main conversation window. With Work on, it can draw on your Drexel email, calendar, chats, and files, but only those you can already open.</p>
+<p><strong>Try:</strong> <em>“Summarize the emails I’ve received about the [project name] this month. List decisions made and anything still waiting on me.”</em></p>
+<p><strong>Watch for:</strong> answers can quote messages you didn’t mean to include. Read before you forward or paste anywhere.</p>
+</section>
+<section id="search" class="level3">
+<h3 class="anchored" data-anchor-id="search">Search</h3>
+<p><strong>What it is:</strong> a search across your Microsoft 365 content that understands plain questions.</p>
+<p><strong>Try:</strong> <em>“the budget spreadsheet Maria sent before the October site visit”</em></p>
+<p><strong>Watch for:</strong> it only finds what you have permission to open, and it may miss files stored outside OneDrive or SharePoint.</p>
+</section>
+<section id="copilot-in-word-excel-powerpoint-outlook" class="level3">
+<h3 class="anchored" data-anchor-id="copilot-in-word-excel-powerpoint-outlook">Copilot in Word, Excel, PowerPoint, Outlook</h3>
+<p><strong>What it is:</strong> Copilot in a side pane, working with the open file or email. Some versions offer an <strong>agent mode</strong> that makes several changes in a row, such as building a new sheet or restructuring a document <strong>(preview)</strong>.</p>
+<p><strong>Try (Word):</strong> <em>“Rewrite this section for a community audience at an 8th-grade reading level. Keep every number.”</em></p>
+<p><strong>Watch for:</strong> check numbers and names after every edit. Use <strong>Undo</strong> or version history if a change goes too far.</p>
+</section>
+<section id="teams-meeting-recap" class="level3">
+<h3 class="anchored" data-anchor-id="teams-meeting-recap">Teams meeting recap</h3>
+<p><strong>What it is:</strong> a summary of a Teams meeting, with decisions and action items, built from the transcript. During a meeting you can ask “What did I miss?”</p>
+<p><strong>Try (after a meeting):</strong> <em>“List the action items with owners and due dates. Flag any that weren’t assigned.”</em></p>
+<p><strong>Watch for:</strong> the meeting needs transcription on. Tell attendees when you’re recording or transcribing, and don’t rely on the recap for anything sensitive without checking it.</p>
+</section>
+<section id="researcher" class="level3">
+<h3 class="anchored" data-anchor-id="researcher">Researcher</h3>
+<p><strong>What it is:</strong> an agent that spends several minutes searching the web and your files, then writes a report with citations.</p>
+<p><strong>Try:</strong> <em>“What community health worker programs have reduced emergency department visits in US cities? Include study designs and sample sizes, and cite every claim.”</em></p>
+<p><strong>Watch for:</strong> open and check the cited sources. It can still misread a study or cite something that doesn’t say what it claims. See <a href="./tracks/verifying-output.html">Verifying AI Output</a>.</p>
+</section>
+<section id="analyst" class="level3">
+<h3 class="anchored" data-anchor-id="analyst">Analyst</h3>
+<p><strong>What it is:</strong> an agent that analyzes data files step by step. It writes and runs code and shows you what it did.</p>
+<p><strong>Try:</strong> upload a de-identified spreadsheet, then: <em>“Describe each column, flag missing or odd values, and make one chart of the main trend. Show the steps you took.”</em></p>
+<p><strong>Watch for:</strong> read the steps, not just the answer. Check one or two numbers yourself.</p>
+</section>
+<section id="notebooks-becoming-workspaces" class="level3">
+<h3 class="anchored" data-anchor-id="notebooks-becoming-workspaces">Notebooks (becoming Workspaces)</h3>
+<p><strong>What it is:</strong> a project space. You add files, notes, and links, and Copilot answers from those, not from everything you own.</p>
+<p><strong>Try:</strong> make a notebook for one grant or one course, add the key documents, and ask: <em>“What deadlines and deliverables are in these files? Put them in a table.”</em></p>
+<p><strong>Watch for:</strong> anyone you share the notebook with can see what’s in it.</p>
+</section>
+<section id="agents" class="level3">
+<h3 class="anchored" data-anchor-id="agents">Agents</h3>
+<p><strong>What it is:</strong> a reusable assistant with its own instructions and files. Build one once and use it every time the task comes back. Researcher and Analyst are agents Microsoft built; you can build your own with <strong>New agent</strong> in the left pane.</p>
+<p><strong>Try:</strong> the build in <a href="./workshop3.html">Core 3: Set It Up Once</a>.</p>
+<p><strong>Watch for:</strong> agents can be shared. Don’t give an agent files that everyone you share it with shouldn’t see.</p>
+</section>
+<section id="workflows" class="level3">
+<h3 class="anchored" data-anchor-id="workflows">Workflows</h3>
+<p><strong>What it is:</strong> an agent (in <strong>More agents &amp; plugins</strong>) that sets up an automation from a plain description, such as a weekly summary of a mailbox folder or a reminder when a form gets a new response. It builds on <strong>Power Automate</strong>, so you don’t have to learn Power Automate yourself.</p>
+<p><strong>Try:</strong> <em>“Every Friday at 3 pm, send me a summary of unanswered emails in my Grants folder.”</em></p>
+<p><strong>Watch for:</strong> automations run without you watching. Start with ones that only send things to you, not to other people.</p>
+</section>
+<section id="teach" class="level3">
+<h3 class="anchored" data-anchor-id="teach">Teach</h3>
+<p><strong>What it is:</strong> a part of Copilot built for educators. It helps draft lesson plans, rubrics, quiz and discussion questions, and versions of a text at different reading levels.</p>
+<p><strong>Try:</strong> <em>“Draft a rubric for a 1,500-word policy brief in an MPH course on urban health. Four criteria, four levels, with plain descriptions of each level.”</em></p>
+<p><strong>Watch for:</strong> it drafts; you decide. Check that rubrics and questions match your learning objectives and your <a href="./tracks/course-ai-policy.html">course AI policy</a>. Don’t upload student work with names or grades unless Drexel’s rules for student records allow it.</p>
+</section>
+<section id="create" class="level3">
+<h3 class="anchored" data-anchor-id="create">Create</h3>
+<p><strong>What it is:</strong> makes images, posters, banners, and short videos.</p>
+<p><strong>Watch for:</strong> check text in images carefully, and follow Drexel’s branding rules for anything public. See <a href="./tracks/design-visual-communication.html">Design &amp; Visual Communication</a>.</p>
+</section>
+</section>
+<section id="more-agents-plugins-the-store" class="level2">
+<h2 class="anchored" data-anchor-id="more-agents-plugins-the-store">More agents &amp; plugins: the store</h2>
+<p><strong>More agents &amp; plugins</strong> opens a store with many more agents. You don’t need most of them. These are the ones most worth a look:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Agent</th>
+<th>What it does</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Prompt Coach</strong></td>
+<td>Helps you write a better prompt: suggests what to add and why</td>
+<td><strong>Anyone new to this.</strong> Start here if you’re not sure what to type</td>
+</tr>
+<tr class="even">
+<td><strong>Workflows</strong></td>
+<td>Sets up an automation from a plain description</td>
+<td>Recurring admin tasks: weekly digests, reminders, routing form replies</td>
+</tr>
+<tr class="odd">
+<td><strong>App Builder</strong></td>
+<td>Builds a simple app (a tracker, sign-up, or request form) from a description</td>
+<td>Replacing a shared spreadsheet that everyone edits differently</td>
+</tr>
+<tr class="even">
+<td><strong>SharePoint List agent</strong></td>
+<td>Creates and fills in SharePoint lists by chat</td>
+<td>Inventories, contact lists, event or request tracking</td>
+</tr>
+<tr class="odd">
+<td><strong>Planner</strong></td>
+<td>Plans and tasks in Microsoft Planner</td>
+<td>Project and grant timelines, event planning</td>
+</tr>
+<tr class="even">
+<td><strong>Learning</strong></td>
+<td>Suggests training on a topic, from Microsoft and LinkedIn Learning</td>
+<td>Building a skill at your own pace</td>
+</tr>
+<tr class="odd">
+<td><strong>Priority Matrix</strong></td>
+<td>Sorts tasks into urgent / important</td>
+<td>Personal task triage. Made by another company (Appfluence)</td>
+</tr>
+<tr class="even">
+<td><strong>Workforce Insights</strong></td>
+<td>Reports on how teams spend time in meetings and email</td>
+<td>Mostly for managers; likely needs extra setup to show anything useful</td>
+</tr>
+</tbody>
+</table>
+<section id="what-you-may-hear-about-but-not-see" class="level3">
+<h3 class="anchored" data-anchor-id="what-you-may-hear-about-but-not-see">What you may hear about but not see</h3>
+<ul>
+<li><strong>Cowork.</strong> Microsoft’s agent for long, multi-step tasks across your files and apps. It isn’t turned on at Drexel as of December 2026. If it appears later, this page will be updated.</li>
+<li><strong>Copilot Studio.</strong> Microsoft’s tool for building more advanced agents. It runs on <strong>Copilot Credits</strong>, which are billed by use, not included in Copilot Premium. Use <strong>New agent</strong> instead: it covers what most people need and is included. Check with the <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/Service/10737/IT-Help-Desk/Request">IT Help Desk</a> before building anything in Copilot Studio.</li>
+</ul>
+<p>I haven’t tested each agent at Drexel; the descriptions come from the store listings and Microsoft’s documentation. Try them on low-risk work first.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Check who made an agent before giving it Drexel data
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Each store listing shows who made the agent. <strong>Microsoft’s own agents</strong> (Researcher, Analyst, Planner, Workflows, Prompt Coach, and others) run under Drexel’s Copilot data protections. <strong>Agents made by other companies</strong> (such as Adobe Acrobat or Priority Matrix) may send your content to that company’s service, under that company’s terms. Drexel’s PHI approval for Copilot Premium doesn’t automatically cover them. Read the listing’s privacy details and use these with low-risk data unless Drexel has said otherwise.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="where-to-start-by-role" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-start-by-role">Where to start, by role</h2>
+<p>You don’t need every feature. If you’re new to prompting, add <strong>Prompt Coach</strong> to any of these. Start with these three, then add others when a task calls for them. The full sequence for each role is on <a href="./paths.html">Learning Paths</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Role</th>
+<th>Start with these three</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Admin &amp; operations staff</strong></td>
+<td>Copilot in Outlook · Chat with Work on · Workflows</td>
+<td>Email, “what’s waiting on me,” and the same tasks every week</td>
+</tr>
+<tr class="even">
+<td><strong>Research staff &amp; coordinators</strong></td>
+<td>Teams meeting recap · Analyst · Planner</td>
+<td>Meeting follow-ups, data checks, study timelines and tasks</td>
+</tr>
+<tr class="odd">
+<td><strong>Teaching faculty</strong></td>
+<td>Teach · Copilot in PowerPoint · Agents</td>
+<td>Course materials, lecture slides, a reusable course assistant</td>
+</tr>
+<tr class="even">
+<td><strong>Research faculty (PI / Co-I)</strong></td>
+<td>Researcher · Notebooks · Chat with Work on</td>
+<td>Literature scans, one space per grant, keeping up with a busy inbox</td>
+</tr>
+<tr class="odd">
+<td><strong>Practice &amp; community-facing roles</strong></td>
+<td>Copilot in Word · Researcher · Create</td>
+<td>Plain-language materials, quick evidence summaries, flyers</td>
+</tr>
+<tr class="even">
+<td><strong>Mentoring &amp; advising</strong></td>
+<td>Teams meeting recap · Notebooks · Copilot in Outlook</td>
+<td>Notes from advising meetings, one space per student or group, follow-up emails</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="students-the-chatgpt-edu-equivalents" class="level2">
+<h2 class="anchored" data-anchor-id="students-the-chatgpt-edu-equivalents">Students: the ChatGPT Edu equivalents</h2>
+<p>Students have ChatGPT Edu, not Copilot Premium. Most features have a close match:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Copilot Premium</th>
+<th>ChatGPT Edu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chat</td>
+<td>Chat</td>
+</tr>
+<tr class="even">
+<td>Researcher</td>
+<td>Deep research</td>
+</tr>
+<tr class="odd">
+<td>Analyst</td>
+<td>Upload a file and ask for analysis (it runs code and shows it)</td>
+</tr>
+<tr class="even">
+<td>Notebooks / Workspaces</td>
+<td>Projects</td>
+</tr>
+<tr class="odd">
+<td>Agents</td>
+<td>Custom GPTs</td>
+</tr>
+<tr class="even">
+<td>Workflows</td>
+<td>Scheduled tasks</td>
+</tr>
+<tr class="odd">
+<td>Copilot inside Word and Excel</td>
+<td>No direct match; paste or upload instead</td>
+</tr>
+<tr class="even">
+<td>Work IQ</td>
+<td>No match: ChatGPT Edu can’t see your Drexel email or files unless you upload them</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="for-technical-users-is-there-a-command-line" class="level2">
+<h2 class="anchored" data-anchor-id="for-technical-users-is-there-a-command-line">For technical users: is there a command line?</h2>
+<p>If you already use Claude Code, Codex, or the ChatGPT desktop app, Copilot’s features will look familiar: each one is the same kind of model with different access and instructions. Copilot Premium doesn’t come with its own command-line tool. Two related things exist:</p>
+<ul>
+<li><strong>Work IQ CLI and MCP server (preview).</strong> Microsoft’s <a href="https://github.com/microsoft/work-iq">Work IQ command-line tool</a> lets an AI coding tool query your Microsoft 365 data. It needs <strong>administrator consent</strong> for the Drexel tenant, so it won’t work unless Drexel IT approves it. Don’t try to work around that.</li>
+<li><strong>GitHub Copilot CLI</strong> is a different product with a different license. It is not part of Copilot Premium.</li>
+</ul>
+<p>For everyone else: you don’t need any of this. The app and the side panes in Word, Excel, and Outlook do the same jobs.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Self-paced track styles + readiness-quiz engine (included after body) -->
+<style>
+/* Difficulty badges */
+.level-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;padding:.15em .6em;border-radius:1em;vertical-align:middle}
+.level-novice{background:#e3f3e8;color:#1d6b3b;border:1px solid #9fd3b2}
+.level-moderate{background:#fdf0d6;color:#8a5a00;border:1px solid #f0cf86}
+.level-advanced{background:#e7ecf5;color:#07294d;border:1px solid #9fb3cc}
+.topic-badges{margin:.2rem 0 .4rem;color:#5a6571;font-size:.95rem}
+.topic-meta{color:#5a6571;font-size:.95rem;margin-bottom:1rem}
+.track-back{display:inline-block;margin:.2rem 0 1rem;font-size:.95rem}
+
+/* Track / topic tables */
+.topic-list td:first-child{white-space:nowrap}
+
+/* Collapsible activities (native <details>, no JS needed) */
+details.activity{border:1px solid #d2dae8;border-left:4px solid #006699;border-radius:6px;
+  margin:.8rem 0;background:#f7f9fb;padding:0 1.15rem}
+details.activity > summary{cursor:pointer;font-weight:700;color:#07294d;padding:.7rem 0;
+  list-style:none;font-size:1.02rem;outline:none}
+details.activity > summary::-webkit-details-marker{display:none}
+details.activity > summary::before{content:"\25B8\00a0";color:#006699;font-weight:700}
+details.activity[open] > summary::before{content:"\25BE\00a0"}
+details.activity[open]{padding-bottom:.7rem}
+details.activity[open] > summary{border-bottom:1px solid #e3e9f2;margin-bottom:.5rem}
+details.activity > summary:hover{color:#006699}
+details.activity > *:not(summary):first-of-type{margin-top:.4rem}
+
+/* Readiness quiz */
+.readiness-quiz{border:1px solid #d2dae8;border-radius:8px;padding:1.1rem 1.25rem;margin:1rem 0;
+  background:#f7f9fb}
+.rq-q{margin:0 0 1rem;padding:.6rem .8rem;border-radius:6px;border:1px solid transparent}
+.rq-qtext{font-weight:600;margin:0 0 .5rem}
+.rq-opt{display:block;margin:.25rem 0;cursor:pointer;line-height:1.4}
+.rq-opt input{margin-right:.5rem}
+.rq-fb{margin-top:.45rem;font-size:.9rem;display:none}
+.rq-fb.rq-fb-ok,.rq-fb.rq-fb-no,.rq-fb.rq-fb-none{display:block}
+.rq-fb-ok{color:#1d6b3b}
+.rq-fb-no{color:#a12a2a}
+.rq-fb-none{color:#8a5a00}
+.rq-correct{background:#f0f9f3;border-color:#bfe3cd}
+.rq-wrong{background:#fcf1f1;border-color:#eccccc}
+.rq-btn{background:#07294d;color:#fff;border:none;border-radius:6px;padding:.5rem 1.1rem;
+  font-weight:600;cursor:pointer}
+.rq-btn:hover{background:#0a3a6b}
+.rq-score{margin-top:.8rem;font-weight:600;color:#07294d}
+</style>
+<script>
+(function(){
+  function init(){
+    var boxes=document.querySelectorAll('.readiness-quiz');
+    boxes.forEach(function(box,bi){
+      var dataEl=box.querySelector('script.quiz-data');
+      if(!dataEl) return;
+      var data; try{data=JSON.parse(dataEl.textContent);}catch(e){return;}
+      var qs=(data&&data.questions)||[];
+      if(!qs.length) return;
+      var wrap=document.createElement('div');
+      qs.forEach(function(q,qi){
+        var qd=document.createElement('div'); qd.className='rq-q';
+        var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
+        (q.options||[]).forEach(function(opt,oi){
+          var lab=document.createElement('label'); lab.className='rq-opt';
+          var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+        });
+        var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
+        wrap.appendChild(qd);
+      });
+      var btn=document.createElement('button'); btn.type='button'; btn.className='rq-btn'; btn.textContent='Check my answers';
+      var score=document.createElement('div'); score.className='rq-score';
+      btn.addEventListener('click',function(){
+        var correct=0;
+        qs.forEach(function(q,qi){
+          var qd=wrap.children[qi]; var sel=qd.querySelector('input:checked'); var fb=qd.querySelector('.rq-fb');
+          qd.classList.remove('rq-correct','rq-wrong');
+          if(!sel){ fb.textContent='Select an answer.'; fb.className='rq-fb rq-fb-none'; return; }
+          if(parseInt(sel.value,10)===q.answer){ correct++; qd.classList.add('rq-correct'); fb.textContent='Correct. '+(q.explain||''); fb.className='rq-fb rq-fb-ok'; }
+          else { qd.classList.add('rq-wrong'); fb.textContent='Not quite. '+(q.explain||''); fb.className='rq-fb rq-fb-no'; }
+        });
+        var pct=Math.round(correct/qs.length*100);
+        var verdict=pct>=80?"You're ready — dive in.":(pct>=50?"Close — skim the readings first, then start Activity 1.":"Start with the readings and Activity 1, then retry.");
+        score.textContent='You scored '+correct+'/'+qs.length+' ('+pct+'%). '+verdict;
+        try{
+          if(window.goatcounter&&window.goatcounter.count){
+            var slug=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
+            window.goatcounter.count({path:'quiz/'+slug+'/'+correct+'of'+qs.length,title:'Readiness quiz: '+slug,event:true});
+          }
+        }catch(e){}
+      });
+      box.innerHTML=''; box.appendChild(wrap); box.appendChild(btn); box.appendChild(score);
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>AI Workshops for DSPH | Dornsife School of Public Health | Drexel University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Developed with the assistance of Claude (Anthropic); reviewed and owned by the author. Built with Quarto.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

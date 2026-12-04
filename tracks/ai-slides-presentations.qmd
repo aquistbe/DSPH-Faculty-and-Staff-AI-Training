@@ -25,7 +25,7 @@ AI slide tools are good at structure and layout: turning an outline into slides,
 
 | Tool | Drexel data rule | Best for | Notes |
 |---|---|---|---|
-| **Copilot Chat** (Drexel account) | High Risk Data when signed in with your Drexel account | Outlines, slide text, and speaker notes for internal decks | Writes the content; you paste it into PowerPoint. Copilot inside PowerPoint needs the paid Microsoft 365 Copilot license, which Drexel does not provide. |
+| **Copilot Chat** (Drexel account) | High Risk Data when signed in with your Drexel account | Outlines, slide text, and speaker notes for internal decks | Writes the content; you paste it into PowerPoint. Copilot inside PowerPoint needs **Copilot Premium**, an opt-in for faculty and staff. |
 | **PowerPoint Designer** | Part of Drexel's Microsoft 365 | Layouts for slides you've already written | Not Copilot, and available to everyone. Suggests layouts, not content. |
 | **Adobe Express** | Moderate Risk Data | Public-facing talks, event and outreach presentations | Strong templates and images; approved by Drexel. |
 | **Claude Design** (and similar tools such as Gamma) | **Low Risk Data only**; not Drexel-supported | Talks on published or public material | Often the most polished design. Never use it for internal, student, or unpublished research content. |
