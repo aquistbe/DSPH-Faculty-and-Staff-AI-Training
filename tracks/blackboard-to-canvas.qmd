@@ -186,7 +186,7 @@ All four activities use one of your own Blackboard courses and a Canvas sandbox.
 2. **Set two variables** in Terminal (Mac) before running anything:
 
    ```bash
-   export CANVAS_BASE_URL="https://canvas.drexel.edu"
+   export CANVAS_BASE_URL="https://drexel.instructure.com"
    export CANVAS_TOKEN="paste-your-token-here"
    ```
 
@@ -194,7 +194,7 @@ All four activities use one of your own Blackboard courses and a Canvas sandbox.
 
 3. **Download the three scripts** into one folder. They use only standard Python, so there is nothing to install. Each has instructions at the top.
    - [canvas_inventory.py](../demo-materials/canvas-migration/canvas_inventory.py) — **read-only**. Lists modules, pages, assignments, quizzes, discussions, files, and import issues, and flags Blackboard links, empty pages, duplicates, items outside any module, and assignments with no due date.
-   - [canvas_build_modules.py](../demo-materials/canvas-migration/canvas_build_modules.py) — builds modules from a plan file. **Dry run unless you add `--apply`.** Creates new, unpublished modules; never deletes anything.
+   - [canvas_build_modules.py](../demo-materials/canvas-migration/canvas_build_modules.py) — builds modules from a plan file. **Dry run unless you add `--apply`.** Adds items to existing modules with the same name (such as the DSPH template weeks), or creates new, unpublished modules. Never deletes anything.
    - [canvas_pages.py](../demo-materials/canvas-migration/canvas_pages.py) — downloads every page to edit, then uploads only the pages you changed. **Dry run unless you add `--apply`.** Saves the current version to `backup/` before replacing it.
    - [module_plan_example.csv](../demo-materials/canvas-migration/module_plan_example.csv) — the plan format.
 
@@ -208,26 +208,29 @@ All four activities use one of your own Blackboard courses and a Canvas sandbox.
 
    Open `inventory.md`. The **Flags** section is your cleanup list. Check file names for anything that identifies a student before you share it with an AI tool.
 
-2. **Plan.** Paste `inventory.md` and your syllabus schedule into Copilot, ChatGPT Edu, or Claude:
+2. **Plan.** DSPH courses come with the template's weekly modules already in place. Paste three things into Copilot, ChatGPT Edu, or Claude: `inventory.md`, your syllabus schedule, and the list of DSPH module names (from the **Modules** section of `inventory.md`):
 
    ```markdown
-   Here is an inventory of a Canvas course imported from Blackboard, and my syllabus schedule. Write a module plan as CSV with the columns module,type,ref,title,indent.
+   Here is an inventory of my Canvas course, my syllabus schedule, and the names of the DSPH template modules. The course already has the DSPH module structure. The content imported from Blackboard is either in no module or in modules the import created. Write a module plan as CSV with the columns module,type,ref,title,indent that puts each imported item into the DSPH module where it belongs.
+   - module must be one of the DSPH module names, copied exactly. Do not create new modules.
    - type is one of Page, Assignment, Quiz, Discussion, File, SubHeader, ExternalUrl.
    - ref is the exact "ref" value shown in the inventory (the page_url for pages, the numeric id for everything else). For ExternalUrl, ref is the web address. For SubHeader, leave ref blank and put the text in title.
-   - Start with a "Start Here" module, then one module per week from the schedule.
-   - Use only items that are in the inventory. After the CSV, list items you left out and why.
+   - Use the syllabus schedule to decide which week each item belongs to. Leave out items that are already in a DSPH module.
+   - Use only items that are in the inventory. After the CSV, list items you couldn't place, and why.
    ```
 
-   Save the CSV as `module_plan.csv`. Read it: does every row point at a real item in the right week?
+   Save the CSV as `module_plan.csv`. Read it: does every row point at a real item in the right week, and does every module name match a DSPH module exactly?
 
-3. **Dry run, then build.**
+   *Course without the DSPH template?* Change the first bullet to "Start with a 'Start Here' module, then one module per week from the schedule," don't paste module names, and leave `--existing-only` off the commands below.
+
+3. **Dry run, then add the items.**
 
    ```bash
-   python3 canvas_build_modules.py 123456 module_plan.csv           # shows what it would do
-   python3 canvas_build_modules.py 123456 module_plan.csv --apply   # creates the modules
+   python3 canvas_build_modules.py 123456 module_plan.csv --existing-only           # shows what it would do
+   python3 canvas_build_modules.py 123456 module_plan.csv --existing-only --apply   # adds the items
    ```
 
-   The script checks every row against the course first and stops if anything doesn't match. New modules are unpublished. Review them in Canvas, delete the old imported modules you no longer need, then publish.
+   The script checks every row against the course first. With `--existing-only`, it stops and changes nothing if a module name doesn't match an existing module exactly. Items go at the end of each DSPH module, and items already in that module are skipped. Review the modules in Canvas, delete the leftover modules the import created, then publish.
 
 4. **Pages in bulk.**
 

@@ -3,8 +3,16 @@
 canvas_build_modules.py -- build Canvas modules from a plan you have reviewed.
 
 DRY RUN BY DEFAULT. Without --apply, this prints what it would do and changes
-nothing. With --apply, it creates new modules (unpublished) and adds items to
-them. It never deletes or edits existing modules or content.
+nothing. With --apply, it adds items to modules.
+
+Existing modules (for example the DSPH course template's weekly modules):
+if a module name in the plan matches an existing module exactly, items are
+added to the END of that module. Items already in that module are skipped.
+If a name doesn't match, a new UNPUBLISHED module is created, unless you add
+--existing-only, which stops instead so a typo can't create a stray module.
+
+It never deletes, renames, reorders, or edits existing modules or content.
+An item can sit in two modules in Canvas; remove the old one by hand.
 
 The plan is a CSV file with these columns:
 
@@ -23,12 +31,14 @@ Rows for the same module must be together. Modules are created in the order
 they first appear.
 
 Setup (Mac Terminal; on Windows PowerShell use $env:NAME="value"):
-    export CANVAS_BASE_URL="https://canvas.drexel.edu"
+    export CANVAS_BASE_URL="https://drexel.instructure.com"
     export CANVAS_TOKEN="paste-your-token-here"
 
 Run:
     python3 canvas_build_modules.py COURSE_ID module_plan.csv            # dry run
     python3 canvas_build_modules.py COURSE_ID module_plan.csv --apply    # make changes
+
+    Add --existing-only to use only modules that already exist in the course.
 
 Always run it in a sandbox course first.
 
@@ -68,12 +78,15 @@ def get_all(base, token, path):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--apply"]
+    flags = {"--apply", "--existing-only"}
+    args = [a for a in sys.argv[1:] if a not in flags]
     apply = "--apply" in sys.argv
+    existing_only = "--existing-only" in sys.argv
     if len(args) != 2:
-        sys.exit("Usage: python3 canvas_build_modules.py COURSE_ID module_plan.csv [--apply]")
+        sys.exit("Usage: python3 canvas_build_modules.py COURSE_ID module_plan.csv [--existing-only] [--apply]")
     course, plan_file = args
-    base = os.environ.get("CANVAS_BASE_URL", "").rstrip("/")
+    # Accept a pasted course address too: keep only https://school.instructure.com
+    base = re.sub(r"/(courses|api)(/.*)?$", "", os.environ.get("CANVAS_BASE_URL", "").strip().rstrip("/"))
     token = os.environ.get("CANVAS_TOKEN", "")
     if not base or not token:
         sys.exit("Set CANVAS_BASE_URL and CANVAS_TOKEN first (see the top of this file).")
@@ -92,7 +105,13 @@ def main():
         "Discussion": {str(d["id"]): d["title"] for d in get_all(base, token, f"{c}/discussion_topics")},
         "File": {str(f["id"]): f["display_name"] for f in get_all(base, token, f"{c}/files")},
     }
-    existing_modules = {m["name"] for m in get_all(base, token, f"{c}/modules")}
+    existing_modules = {}
+    duplicate_names = set()
+    for m in get_all(base, token, f"{c}/modules"):
+        if m["name"] in existing_modules:
+            duplicate_names.add(m["name"])
+        else:
+            existing_modules[m["name"]] = m["id"]
 
     problems = []
     for n, r in enumerate(rows, start=2):  # row 1 is the header
@@ -107,6 +126,10 @@ def main():
             problems.append(f"row {n}: ExternalUrl needs a full web address in ref")
         if not r.get("module"):
             problems.append(f"row {n}: no module name")
+        elif r["module"] in duplicate_names:
+            problems.append(f"row {n}: more than one module is named '{r['module']}'; rename one in Canvas first")
+        elif existing_only and r["module"] not in existing_modules:
+            problems.append(f"row {n}: no existing module is named '{r['module']}' (names must match exactly)")
     if problems:
         print("\nFix these rows before running again. Nothing was changed.")
         for p in problems:
@@ -123,18 +146,28 @@ def main():
 
     print(f"\n{'APPLYING' if apply else 'DRY RUN (nothing will change)'}: "
           f"{len(order)} modules, {len(rows)} items\n")
+    created = 0
     for name in order:
-        note = "  (a module with this name already exists; a second one will be created)" \
-            if name in existing_modules else ""
-        print(f"Module: {name}{note}")
-        module_id = None
-        if apply:
-            mod, _ = request(base, token, "POST", f"{c}/modules", {"module[name]": name})
-            module_id = mod["id"]
-            # Keep new modules hidden from students until you review them.
-            request(base, token, "PUT", f"{c}/modules/{module_id}", {"module[published]": "false"})
+        module_id = existing_modules.get(name)
+        already = set()
+        if module_id:
+            print(f"Module: {name}  (existing module; items go at the end)")
+            for it in get_all(base, token, f"{c}/modules/{module_id}/items"):
+                key = it.get("page_url") or it.get("content_id") or it.get("external_url") or it.get("title")
+                already.add((it.get("type"), str(key)))
+        else:
+            print(f"Module: {name}  (NEW module, will be unpublished)")
+            if apply:
+                mod, _ = request(base, token, "POST", f"{c}/modules", {"module[name]": name})
+                module_id = mod["id"]
+                created += 1
+                # Keep new modules hidden from students until you review them.
+                request(base, token, "PUT", f"{c}/modules/{module_id}", {"module[published]": "false"})
         for r in items[name]:
             t, ref = r["type"], r.get("ref", "")
+            if (t, ref if t != "SubHeader" else r.get("title", "")) in already:
+                print(f"   = {t}: {r.get('title') or known.get(t, {}).get(ref, ref)} (already in this module; skipped)")
+                continue
             fields = {"module_item[type]": t}
             if r.get("title"):
                 fields["module_item[title]"] = r["title"]
@@ -154,7 +187,9 @@ def main():
                     print(f"     ! Canvas refused this item ({e.code}). Check it by hand.")
     print("\nDone." if apply else "\nDry run finished. Run again with --apply to make these changes.")
     if apply:
-        print("New modules are UNPUBLISHED. Review them in Canvas, then publish.")
+        if created:
+            print(f"{created} new module(s) are UNPUBLISHED. Review them in Canvas, then publish.")
+        print("Items added to existing modules keep their own published/unpublished setting. Check them in Student View.")
 
 
 if __name__ == "__main__":

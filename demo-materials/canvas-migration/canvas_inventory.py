@@ -16,7 +16,7 @@ read grades, submissions, or rosters. Check file names before you paste the
 inventory into an AI tool: an uploaded file can be named after a student.
 
 Setup (Mac Terminal; on Windows PowerShell use $env:NAME="value"):
-    export CANVAS_BASE_URL="https://canvas.drexel.edu"
+    export CANVAS_BASE_URL="https://drexel.instructure.com"
     export CANVAS_TOKEN="paste-your-token-here"
 
 Run:
@@ -90,7 +90,8 @@ def main():
     if len(sys.argv) != 2:
         sys.exit("Usage: python3 canvas_inventory.py COURSE_ID")
     course = sys.argv[1]
-    base = os.environ.get("CANVAS_BASE_URL", "").rstrip("/")
+    # Accept a pasted course address too: keep only https://school.instructure.com
+    base = re.sub(r"/(courses|api)(/.*)?$", "", os.environ.get("CANVAS_BASE_URL", "").strip().rstrip("/"))
     token = os.environ.get("CANVAS_TOKEN", "")
     if not base or not token:
         sys.exit("Set CANVAS_BASE_URL and CANVAS_TOKEN first (see the top of this file).")

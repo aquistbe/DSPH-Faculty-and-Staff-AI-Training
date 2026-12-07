@@ -18,7 +18,7 @@ or Claude, ask for a cleaned-up version, and save the result over the file. Chec
 each page has no student names, grades, or feedback before you paste it.
 
 Setup (Mac Terminal; on Windows PowerShell use $env:NAME="value"):
-    export CANVAS_BASE_URL="https://canvas.drexel.edu"
+    export CANVAS_BASE_URL="https://drexel.instructure.com"
     export CANVAS_TOKEN="paste-your-token-here"
 
 Always try it in a sandbox course first.
@@ -63,7 +63,8 @@ def main():
     if len(args) != 2 or args[0] not in ("export", "update"):
         sys.exit(__doc__)
     mode, course = args
-    base = os.environ.get("CANVAS_BASE_URL", "").rstrip("/")
+    # Accept a pasted course address too: keep only https://school.instructure.com
+    base = re.sub(r"/(courses|api)(/.*)?$", "", os.environ.get("CANVAS_BASE_URL", "").strip().rstrip("/"))
     token = os.environ.get("CANVAS_TOKEN", "")
     if not base or not token:
         sys.exit("Set CANVAS_BASE_URL and CANVAS_TOKEN first (see the top of this file).")

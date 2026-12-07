@@ -116,6 +116,17 @@ Here is an inventory of a Canvas course imported from Blackboard, and my syllabu
 - Use only items that are in the inventory. After the CSV, list items you left out and why.
 ```
 
+**Prompt 3, DSPH-template version** (use when the course already has the DSPH modules; paste the DSPH module names underneath too, and add `--existing-only` to both build commands)
+
+```
+Here is an inventory of my Canvas course, my syllabus schedule, and the names of the DSPH template modules. The course already has the DSPH module structure. The content imported from Blackboard is either in no module or in modules the import created. Write a module plan as CSV with the columns module,type,ref,title,indent that puts each imported item into the DSPH module where it belongs.
+- module must be one of the DSPH module names, copied exactly. Do not create new modules.
+- type is one of Page, Assignment, Quiz, Discussion, File, SubHeader, ExternalUrl.
+- ref is the exact "ref" value shown in the inventory (the page_url for pages, the numeric id for everything else). For ExternalUrl, ref is the web address. For SubHeader, leave ref blank and put the text in title.
+- Use the syllabus schedule to decide which week each item belongs to. Leave out items that are already in a DSPH module.
+- Use only items that are in the inventory. After the CSV, list items you couldn't place, and why.
+```
+
 **API commands, in order**
 
 ```
