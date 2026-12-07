@@ -14,3 +14,7 @@ next_session.md
 
 # Node packages for the deck build scripts
 node_modules/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
