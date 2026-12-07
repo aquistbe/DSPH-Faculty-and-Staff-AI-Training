@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Getting Started with AI Agent Harnesses – AI Workshops for DSPH</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-91bc41451db174b83854b5db29ae4328.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="robots" content="noindex, nofollow">
+<script data-goatcounter="https://aquistbe.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">AI Workshops for DSPH</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-core-sessions" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Core Sessions</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-core-sessions">    
+        <li>
+    <a class="dropdown-item" href="../workshop1.html">
+ <span class="dropdown-text">Core 1 · Foundations &amp; Capabilities</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../workshop2.html">
+ <span class="dropdown-text">Core 2 · Workflow Enhancement</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../workshop3.html">
+ <span class="dropdown-text">Core 3 · Set It Up Once</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../workshop5.html">
+ <span class="dropdown-text">Core 4 · Verify, Disclose, Decide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-electives" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Electives</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-electives">    
+        <li>
+    <a class="dropdown-item" href="../workshop4.html">
+ <span class="dropdown-text">Documents &amp; Visuals (Adobe)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../workshop6.html">
+ <span class="dropdown-text">AI for Curriculum Development</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../how-i-use-ai.html">
+ <span class="dropdown-text">How I Use AI: Building This Course</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../tracks.html"> 
+<span class="menu-text">Self-Paced Tracks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../paths.html"> 
+<span class="menu-text">Learning Paths</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../tools.html"> 
+<span class="menu-text">Tools &amp; Access</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../copilot-features.html"> 
+<span class="menu-text">Copilot Features</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../resources.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:daq26@drexel.edu"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-youll-be-able-to-do" id="toc-what-youll-be-able-to-do" class="nav-link active" data-scroll-target="#what-youll-be-able-to-do">What you’ll be able to do</a></li>
+  <li><a href="#overview-what-is-a-harness" id="toc-overview-what-is-a-harness" class="nav-link" data-scroll-target="#overview-what-is-a-harness">Overview: what is a harness?</a></li>
+  <li><a href="#choose-a-harness" id="toc-choose-a-harness" class="nav-link" data-scroll-target="#choose-a-harness">Choose a harness</a></li>
+  <li><a href="#step-0-the-terminal-in-five-minutes" id="toc-step-0-the-terminal-in-five-minutes" class="nav-link" data-scroll-target="#step-0-the-terminal-in-five-minutes">Step 0: The terminal, in five minutes</a></li>
+  <li><a href="#step-1-install" id="toc-step-1-install" class="nav-link" data-scroll-target="#step-1-install">Step 1: Install</a></li>
+  <li><a href="#step-2-sign-in" id="toc-step-2-sign-in" class="nav-link" data-scroll-target="#step-2-sign-in">Step 2: Sign in</a></li>
+  <li><a href="#step-3-your-first-session-look-dont-touch" id="toc-step-3-your-first-session-look-dont-touch" class="nav-link" data-scroll-target="#step-3-your-first-session-look-dont-touch">Step 3: Your first session: look, don’t touch</a></li>
+  <li><a href="#step-4-permissions-decide-what-it-can-do-without-asking" id="toc-step-4-permissions-decide-what-it-can-do-without-asking" class="nav-link" data-scroll-target="#step-4-permissions-decide-what-it-can-do-without-asking">Step 4: Permissions: decide what it can do without asking</a></li>
+  <li><a href="#step-5-context-what-the-agent-knows-when-it-starts" id="toc-step-5-context-what-the-agent-knows-when-it-starts" class="nav-link" data-scroll-target="#step-5-context-what-the-agent-knows-when-it-starts">Step 5: Context: what the agent knows when it starts</a>
+  <ul class="collapse">
+  <li><a href="#a.-the-project-instruction-file" id="toc-a.-the-project-instruction-file" class="nav-link" data-scroll-target="#a.-the-project-instruction-file">5a. The project instruction file</a></li>
+  <li><a href="#b.-the-folder-documents-it-can-read" id="toc-b.-the-folder-documents-it-can-read" class="nav-link" data-scroll-target="#b.-the-folder-documents-it-can-read">5b. The folder: documents it can read</a></li>
+  <li><a href="#c.-the-conversation-the-context-window" id="toc-c.-the-conversation-the-context-window" class="nav-link" data-scroll-target="#c.-the-conversation-the-context-window">5c. The conversation: the context window</a></li>
+  </ul></li>
+  <li><a href="#step-6-working-with-it-effectively" id="toc-step-6-working-with-it-effectively" class="nav-link" data-scroll-target="#step-6-working-with-it-effectively">Step 6: Working with it effectively</a></li>
+  <li><a href="#step-7-run-a-harness-on-a-local-open-model" id="toc-step-7-run-a-harness-on-a-local-open-model" class="nav-link" data-scroll-target="#step-7-run-a-harness-on-a-local-open-model">Step 7: Run a harness on a local open model</a></li>
+  <li><a href="#practice-activities" id="toc-practice-activities" class="nav-link" data-scroll-target="#practice-activities">Practice activities</a></li>
+  <li><a href="#quick-reference" id="toc-quick-reference" class="nav-link" data-scroll-target="#quick-reference">Quick reference</a></li>
+  <li><a href="#troubleshooting" id="toc-troubleshooting" class="nav-link" data-scroll-target="#troubleshooting">Troubleshooting</a></li>
+  <li><a href="#check-your-readiness" id="toc-check-your-readiness" class="nav-link" data-scroll-target="#check-your-readiness">Check your readiness</a></li>
+  <li><a href="#recommended-readings" id="toc-recommended-readings" class="nav-link" data-scroll-target="#recommended-readings">Recommended readings</a></li>
+  <li><a href="#useful-resources" id="toc-useful-resources" class="nav-link" data-scroll-target="#useful-resources">Useful resources</a></li>
+  <li><a href="#navigate" id="toc-navigate" class="nav-link" data-scroll-target="#navigate">Navigate</a></li>
+  <li><a href="#give-feedback-on-this-page" id="toc-give-feedback-on-this-page" class="nav-link" data-scroll-target="#give-feedback-on-this-page">Give Feedback on This Page</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Getting Started with AI Agent Harnesses</h1>
+<p class="subtitle lead">Claude Code, OpenAI Codex, and Google Antigravity, plus running them on a local open model with Ollama</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="topic-badges">
+<p><span class="level-badge level-novice">Novice</span> · <strong>Technical &amp; Agentic</strong> track · start here · ~60 min setup and hands-on + quiz</p>
+</div>
+<p><a href="../tracks/technical-agentic.html" class="track-back">← Back to the Technical &amp; Agentic track</a></p>
+<p><em>Set up a tool that can read your files, run commands, and check its own work, and learn to steer it.</em></p>
+<section id="what-youll-be-able-to-do" class="level2">
+<h2 class="anchored" data-anchor-id="what-youll-be-able-to-do">What you’ll be able to do</h2>
+<ul>
+<li>Explain what a “harness” adds to a chat model, and choose between Claude Code, Codex, and Antigravity</li>
+<li>Install one, sign in, and run a first session in a project folder, without putting Drexel data at risk</li>
+<li>Set permission and approval modes so the agent asks before it changes anything</li>
+<li>Give the agent lasting context: a project instruction file (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>GEMINI.md</code>), a tidy folder, and reference documents it can read</li>
+<li>Work with the agent effectively: plan first, keep tasks small, review every change, and manage the context window</li>
+<li>Point a harness at an open model running on your own computer (Gemma, Qwen, gpt-oss through Ollama), and know what you give up</li>
+</ul>
+<p>Several other topics in this track assume you’ve already done this setup: <a href="../tracks/creating-skills.html">Creating &amp; Using Skills</a>, <a href="../tracks/context-engineering.html">Context Engineering</a>, <a href="../tracks/building-agents.html">Building AI Agents</a>, and the <a href="../tracks/coding-with-ai.html">Coding with AI</a> topic in the Data &amp; Analysis track. Do this page first.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Data rules come first
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>None of these tools is Drexel-supported for most people. Codex in Drexel’s ChatGPT Edu workspace is the exception, and it’s turned on for only a few people so far. <strong>Low Risk Data only:</strong> public data, fabricated data, and your own course or project materials that contain no student, personnel, patient, or participant information. A harness reads <strong>every file in the folder you start it in</strong> and sometimes the folders above it, so the folder is the boundary. Never start one in your home folder, your Desktop, or a OneDrive folder that holds real data. Check Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a> and <a href="../tools.html">Tools &amp; Access</a> before using anything else.</p>
+</div>
+</div>
+</section>
+<section id="overview-what-is-a-harness" class="level2">
+<h2 class="anchored" data-anchor-id="overview-what-is-a-harness">Overview: what is a harness?</h2>
+<p>In a chat window, the model can only read what you paste and can only write text back. A <strong>harness</strong> wraps the same kind of model in a loop with tools. It can:</p>
+<ul>
+<li><strong>read</strong> files in a folder you choose,</li>
+<li><strong>write and edit</strong> files,</li>
+<li><strong>run commands</strong> (an R or Python script, a link checker, <code>git</code>),</li>
+<li><strong>look at the result</strong> and try again, and</li>
+<li><strong>ask you first</strong> before doing anything you haven’t allowed.</li>
+</ul>
+<p>That loop is why an agent can fix a script that crashes. It runs the script, reads the real error, edits the code, and runs it again. A chat model can only guess from what you pasted.</p>
+<p>A harness has four parts, and each section below covers one of them:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it is</th>
+<th>Where you control it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Model</strong></td>
+<td>The AI that does the reasoning (Claude, GPT, Gemini, or an open model)</td>
+<td>Your account and plan, or <code>/model</code></td>
+</tr>
+<tr class="even">
+<td><strong>Tools</strong></td>
+<td>Reading files, editing, running commands, searching the web</td>
+<td>Permission and approval modes</td>
+</tr>
+<tr class="odd">
+<td><strong>Context</strong></td>
+<td>Everything the model can see: your prompt, the instruction file, files it opened, the conversation so far</td>
+<td>The instruction file, the folder, <code>/clear</code> and <code>/compact</code></td>
+</tr>
+<tr class="even">
+<td><strong>Loop</strong></td>
+<td>Plan → act → check → repeat until done or until it needs you</td>
+<td>Plan mode, how you size tasks, what you tell it “done” means</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The model is not the harness.</strong> Claude Code can run open models through Ollama, Codex can too, and Antigravity offers Claude models alongside Gemini. Which data you’re allowed to use depends on the product and account you sign in with, not on the model’s name. The <a href="../tools.html">Tools &amp; Access</a> page makes the same point about Copilot.</p>
+</section>
+<section id="choose-a-harness" class="level2">
+<h2 class="anchored" data-anchor-id="choose-a-harness">Choose a harness</h2>
+<p>You only need one. Choose by the account you already have, then by whether you prefer a terminal or a desktop app.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Claude Code</strong> (Anthropic)</th>
+<th><strong>Codex</strong> (OpenAI)</th>
+<th><strong>Antigravity</strong> (Google)</th>
+<th><strong>Any of these + Ollama</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Ways to use it</strong></td>
+<td>Terminal (<code>claude</code>), desktop app, VS Code and JetBrains extensions, web (claude.ai/code)</td>
+<td>Terminal (<code>codex</code>), ChatGPT desktop app, IDE extension</td>
+<td>Desktop app, Antigravity IDE, terminal (<code>agy</code>), editor extensions</td>
+<td>Ollama on your computer, plus a harness from the first three columns</td>
+</tr>
+<tr class="even">
+<td><strong>Account</strong></td>
+<td>Paid Claude plan (Pro or higher) or Anthropic API credits. <strong>The free plan doesn’t include it.</strong></td>
+<td>ChatGPT sign-in (OpenAI lists Codex in Free, Plus, Pro, Business, <strong>Edu</strong>, Enterprise) or an API key</td>
+<td><strong>Personal</strong> Google account. Google Workspace plans don’t include Antigravity plans.</td>
+<td>None for local models</td>
+</tr>
+<tr class="odd">
+<td><strong>Cost</strong></td>
+<td>Paid plan, typically bought by you or your PI</td>
+<td>Included in your ChatGPT plan, with usage limits</td>
+<td>No-cost tier with a weekly quota. Paid Google AI plans get more quota and more models.</td>
+<td>Free. You supply the hardware.</td>
+</tr>
+<tr class="even">
+<td><strong>Context file</strong></td>
+<td><code>CLAUDE.md</code> (reads <code>AGENTS.md</code> if there’s no <code>CLAUDE.md</code>)</td>
+<td><code>AGENTS.md</code></td>
+<td><code>AGENTS.md</code> or <code>GEMINI.md</code>, plus <code>.agents/rules/</code></td>
+<td>Whatever the harness reads</td>
+</tr>
+<tr class="odd">
+<td><strong>Drexel data status</strong></td>
+<td>Not Drexel-supported: <strong>Low Risk only</strong></td>
+<td>Through Drexel’s <strong>ChatGPT Edu</strong>: governed by the Edu terms, but Drexel has turned Codex on for <strong>only a few people</strong> so far, so most people won’t see it. Any other sign-in: <strong>Low Risk only</strong>.</td>
+<td>Not Drexel-supported: <strong>Low Risk only</strong></td>
+<td>Nothing leaves your computer, but <strong>local doesn’t mean approved</strong>. Check the classification.</td>
+</tr>
+<tr class="even">
+<td><strong>Good fit if…</strong></td>
+<td>You want the most mature terminal agent and can pay for a plan</td>
+<td>You have ChatGPT already, especially through Drexel</td>
+<td>You want a free start and prefer a visual app</td>
+<td>Cost, privacy, or offline work matters more than quality</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A plain recommendation.</strong> Codex is turned on for only a few people in Drexel’s ChatGPT Edu workspace right now. If it appears in yours, start there, under the data level Drexel lists. If it doesn’t, that’s expected: you can’t turn it on yourself, and a personal ChatGPT account means Low Risk Data only. If you’ll pay for one tool, Claude Code is the one most of this track’s activities use. If you want to try the idea at no cost with a visual app, use Antigravity with a personal Google account and public data only.</p>
+<p>Plans, quotas, and model names in this table change every few months. Prices are left out on purpose. Check the provider’s page before buying anything.</p>
+</section>
+<section id="step-0-the-terminal-in-five-minutes" class="level2">
+<h2 class="anchored" data-anchor-id="step-0-the-terminal-in-five-minutes">Step 0: The terminal, in five minutes</h2>
+<p>Skip this if you already use a terminal. If you’d rather not use one, all three tools also have a desktop app with the same agent inside it, so you can skip to <a href="#step-2-sign-in">Step 2</a> after installing the app. The ideas in Steps 3–6 are the same.</p>
+<p><strong>Make a project folder first.</strong> Put the project folder somewhere that holds only what this project needs, for example <code>Documents/ai-projects/crash-summary</code>. The agent can read everything in it.</p>
+<p><strong>Open a terminal in that folder:</strong></p>
+<ul>
+<li><strong>Mac:</strong> open <strong>Terminal</strong> (press ⌘-Space and type “Terminal”). Type <code>cd</code> (with a space after it), drag the folder from Finder into the window, and press Return.</li>
+<li><strong>Windows 11:</strong> in File Explorer, open the folder, right-click an empty area, and choose <strong>Open in Terminal</strong>. This opens PowerShell in that folder.</li>
+</ul>
+<p><strong>Five commands cover most of what you need:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Mac / Linux</th>
+<th>Windows PowerShell</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pwd</code></td>
+<td><code>pwd</code></td>
+<td>Show which folder you’re in</td>
+</tr>
+<tr class="even">
+<td><code>ls</code></td>
+<td><code>ls</code> or <code>dir</code></td>
+<td>List files in the folder</td>
+</tr>
+<tr class="odd">
+<td><code>cd foldername</code></td>
+<td><code>cd foldername</code></td>
+<td>Move into a folder</td>
+</tr>
+<tr class="even">
+<td><code>cd ..</code></td>
+<td><code>cd ..</code></td>
+<td>Move up one folder</td>
+</tr>
+<tr class="odd">
+<td><code>mkdir name</code></td>
+<td><code>mkdir name</code></td>
+<td>Make a new folder</td>
+</tr>
+</tbody>
+</table>
+<p>Folder names with spaces need quotes: <code>cd "AI for UH Course"</code>. Press <strong>↑</strong> to bring back the last command. <strong>Ctrl-C</strong> stops whatever is running.</p>
+<p><strong>Optional but strongly recommended: Git, your undo button.</strong> Git keeps snapshots of your folder, so you can undo anything the agent changes. Run this once in the project folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Before the agent touched anything"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Before each task, commit again. If you don’t like what the agent did, <code>git diff</code> shows exactly what changed, and <code>git restore .</code> puts the files back. Macs prompt you to install Git the first time you run it. On Windows, install <a href="https://git-scm.com/download/win">Git for Windows</a>, which Claude Code also recommends.</p>
+</section>
+<section id="step-1-install" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-install">Step 1: Install</h2>
+<p>Run the commands in your terminal. Each tool checks that it installed with a <code>--version</code> command. If a command fails, compare it with the official page linked under each tool, because install commands change.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Claude Code</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Codex</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Antigravity</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Ollama (local models)</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Recommended native installer (updates itself):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mac, Linux, or WSL</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://claude.ai/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows PowerShell</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">irm</span> https<span class="op">://</span>claude<span class="op">.</span><span class="fu">ai</span><span class="op">/</span>install<span class="op">.</span><span class="fu">ps1</span> <span class="op">|</span> <span class="fu">iex</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Alternatives: <code>brew install --cask claude-code</code> (Mac), <code>winget install Anthropic.ClaudeCode</code> (Windows). Neither updates itself.</p>
+<p>Check: <code>claude --version</code>. If something looks wrong, <code>claude doctor</code> runs a diagnostic.</p>
+<p>Needs macOS 13+, Windows 10 (1809)+, or a recent Linux, plus 4 GB RAM and internet. On Windows, also install Git for Windows (Step 0).</p>
+<p>Prefer an app? Download the Claude <strong>desktop app</strong> from <a href="https://claude.com/download">claude.com/download</a> and use its Code tab, or install the <strong>Claude Code extension</strong> in VS Code.</p>
+<p>Official guide: <a href="https://code.claude.com/docs/en/setup">code.claude.com/docs/en/setup</a></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mac or Linux</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://chatgpt.com/codex/install.sh <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows PowerShell (then open a new PowerShell window)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>powershell <span class="op">-</span>ExecutionPolicy ByPass <span class="op">-</span>c <span class="st">"irm https://chatgpt.com/codex/install.ps1 | iex"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Alternatives: <code>brew install --cask codex</code> (Mac) or <code>npm install -g @openai/codex</code> (needs Node.js).</p>
+<p>Check: <code>codex --version</code>.</p>
+<p>Prefer an app? The <strong>ChatGPT desktop app</strong> (Mac, Windows, Linux) includes Codex, and there’s a Codex extension for VS Code.</p>
+<p>Official guide: <a href="https://developers.openai.com/codex/cli">Codex CLI docs</a></p>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p><strong>Desktop app or IDE (easiest):</strong> download the installer from <a href="https://antigravity.google/download">antigravity.google/download</a> and run it. Works on macOS 13+, Windows 10/11, and Linux.</p>
+<p><strong>Terminal version (<code>agy</code>):</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mac or Linux</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://antigravity.google/cli/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode powershell code-with-copy"><code class="sourceCode powershell"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Windows PowerShell</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">irm</span> https<span class="op">://</span>antigravity<span class="op">.</span><span class="fu">google</span><span class="op">/</span><span class="fu">cli</span><span class="op">/</span>install<span class="op">.</span><span class="fu">ps1</span> <span class="op">|</span> <span class="fu">iex</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check: <code>agy --version</code>.</p>
+<p>Google’s older terminal tool, <strong>Gemini CLI</strong>, is now aimed at Gemini Code Assist business customers. Individuals are pointed to the Antigravity CLI instead.</p>
+<p>Official guide: <a href="https://antigravity.google/docs/getting-started/">antigravity.google/docs</a></p>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<p>Download the app for Mac or Windows from <a href="https://ollama.com/download">ollama.com/download</a>. On Linux:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://ollama.com/install.sh <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Check: <code>ollama --version</code>. <a href="#step-7-run-a-harness-on-a-local-open-model">Step 7</a> explains how to connect it to a harness.</p>
+</div>
+</div>
+</div>
+<p><strong>A note on <code>curl … | bash</code> and <code>irm … | iex</code>.</strong> These lines download a script and run it right away. That’s standard for these tools, but only run them from the official address. Never run one copied from a forum, a chat, or an email. That same habit protects you from fake install pages.</p>
+</section>
+<section id="step-2-sign-in" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-sign-in">Step 2: Sign in</h2>
+<p>Start the tool <strong>from inside your project folder</strong> and follow the browser prompt:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Start it</th>
+<th>Sign-in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claude Code</td>
+<td><code>claude</code></td>
+<td>Choose your Claude.ai account (Pro, Max, Team, Enterprise) or an Anthropic Console account with API credits. Change accounts later with <code>/login</code>.</td>
+</tr>
+<tr class="even">
+<td>Codex</td>
+<td><code>codex</code></td>
+<td>Choose <strong>Sign in with ChatGPT</strong>. If Codex is turned on for your Drexel ChatGPT Edu account (only a few people have it so far), Edu’s data terms apply. Otherwise, a personal ChatGPT sign-in means Low Risk Data only. An API key also works, billed per use, with some features missing.</td>
+</tr>
+<tr class="odd">
+<td>Antigravity</td>
+<td>Open the app, or run <code>agy</code></td>
+<td>Sign in with a <strong>personal</strong> Google account. Drexel accounts are Microsoft-based, so they won’t work here.</td>
+</tr>
+</tbody>
+</table>
+<p>The first time it starts in a new folder, each tool asks whether you <strong>trust</strong> that folder. Say yes only for folders you created for this purpose.</p>
+</section>
+<section id="step-3-your-first-session-look-dont-touch" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-your-first-session-look-dont-touch">Step 3: Your first session: look, don’t touch</h2>
+<p>Your first session should change nothing. You’re checking that the tool works and seeing how it reads a folder.</p>
+<ol type="1">
+<li><p>Put a few <strong>public</strong> files in your project folder. The activities below use Philadelphia’s public crash data.</p></li>
+<li><p>Start the tool in that folder and ask:</p>
+<blockquote class="blockquote">
+<p>Look around this folder and tell me what’s here: what each file is, how the data is structured, and anything that looks incomplete or odd. Don’t change or create any files.</p>
+</blockquote></li>
+<li><p>Watch what it does. It lists files, opens them, maybe runs a command to count rows. Each of those is a <strong>tool call</strong>, and depending on your mode it may ask before running one.</p></li>
+<li><p>Ask a follow-up that needs it to read more closely:</p>
+<blockquote class="blockquote">
+<p>Which columns would I need to count pedestrian crashes by year? Show me the exact column names and a few example values.</p>
+</blockquote></li>
+<li><p>Leave: type <code>/exit</code> in Claude Code, or press <strong>Ctrl-C</strong> (twice if needed) in any of them.</p></li>
+</ol>
+<p>Typing <code>/</code> in any of the three tools lists its commands. That’s the quickest way to learn a tool.</p>
+</section>
+<section id="step-4-permissions-decide-what-it-can-do-without-asking" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-permissions-decide-what-it-can-do-without-asking">Step 4: Permissions: decide what it can do without asking</h2>
+<p>This setting matters most for safety. Every harness has a range of modes, from “ask me before everything” to “do whatever you want.” <strong>Start cautious.</strong> Give the agent more freedom only after you’ve watched it work, and only in a folder where a mistake costs nothing.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What it means</th>
+<th>Claude Code</th>
+<th>Codex</th>
+<th>Antigravity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Plan only.</strong> Reads and proposes, changes nothing.</td>
+<td><strong>Plan mode</strong></td>
+<td>(ask it to plan; see Step 6)</td>
+<td><strong>Plan</strong> (CLI)</td>
+</tr>
+<tr class="even">
+<td><strong>Ask before edits and commands.</strong> The safest working mode.</td>
+<td><strong>Default</strong> (asks for permission)</td>
+<td><strong>Ask for approval</strong> (recommended start)</td>
+<td><strong>Request Review</strong> (app) / <strong>default</strong> (CLI)</td>
+</tr>
+<tr class="odd">
+<td><strong>Edits OK, ask before commands</strong></td>
+<td><strong>Accept edits</strong></td>
+<td>(custom)</td>
+<td><strong>accept-edits</strong> (CLI)</td>
+</tr>
+<tr class="even">
+<td><strong>Mostly automatic.</strong> Low-risk actions run without asking; risky ones are checked or blocked.</td>
+<td><strong>Auto</strong></td>
+<td><strong>Approve for me</strong></td>
+<td><strong>Default</strong> or <strong>Auto</strong> (app, sandboxed) / <strong>auto</strong> (CLI)</td>
+</tr>
+<tr class="odd">
+<td><strong>No limits.</strong> Don’t use these.</td>
+<td><code>bypassPermissions</code></td>
+<td><strong>Full access</strong></td>
+<td><strong>Turbo</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to switch:</strong></p>
+<ul>
+<li><strong>Claude Code:</strong> press <strong>Shift+Tab</strong> to cycle modes, and the current mode shows under the input box. <code>/permissions</code> lists what’s always allowed or denied. Recent versions start in <strong>Auto</strong> mode, so if you want to be asked about everything while you learn, cycle to the default mode, or start with <code>claude --permission-mode plan</code>.</li>
+<li><strong>Codex:</strong> type <code>/permissions</code> and choose. <strong>Ask for approval</strong> is OpenAI’s recommended start: Codex can edit inside your project folder and asks before anything else.</li>
+<li><strong>Antigravity:</strong> in the app, choose a permission preset in settings. <strong>Default</strong> runs commands inside a sandbox and asks before anything outside it. In the CLI, press <strong>Shift+Tab</strong> to cycle <code>auto → plan → default → accept-edits</code>.</li>
+</ul>
+<p><strong>When it asks, read the request.</strong> Approving without reading defeats the point. Look at <em>which</em> file it wants to change and <em>what</em> command it wants to run. “Yes, and don’t ask again for this command” is fine for something harmless like running your own script. Don’t give a blanket yes to anything that deletes, moves files outside the folder, installs software, or touches the internet.</p>
+<p><strong>Never give an agent passwords, API keys, or access tokens</strong>, and keep them out of the project folder. If a task truly needs a token (for example, the Canvas API in a practice course), put it in an environment variable on your own computer, as <a href="../tracks/course-setup-canvas.html">Setting Up Your Course with AI</a> shows.</p>
+</section>
+<section id="step-5-context-what-the-agent-knows-when-it-starts" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-context-what-the-agent-knows-when-it-starts">Step 5: Context: what the agent knows when it starts</h2>
+<p>A fresh session knows nothing about you, your project, or your rules. It learns from three places, which you control: an <strong>instruction file</strong>, the <strong>folder</strong>, and the <strong>conversation</strong>. The ideas here are the same as in <a href="../tracks/context-engineering.html">Context Engineering</a>. The difference is that a harness lets you store them in files.</p>
+<section id="a.-the-project-instruction-file" class="level3">
+<h3 class="anchored" data-anchor-id="a.-the-project-instruction-file">5a. The project instruction file</h3>
+<p>Each harness reads a plain-text Markdown file at the start of <strong>every</strong> session in that folder:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>File it reads</th>
+<th>Make a first draft with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Claude Code</td>
+<td><code>CLAUDE.md</code> in the project folder (or <code>.claude/CLAUDE.md</code>). If there’s no <code>CLAUDE.md</code>, it reads <code>AGENTS.md</code>. Personal rules for all projects go in <code>~/.claude/CLAUDE.md</code>.</td>
+<td><code>/init</code></td>
+</tr>
+<tr class="even">
+<td>Codex</td>
+<td><code>AGENTS.md</code>, from the project root down to the folder you started in. Personal rules: <code>~/.codex/AGENTS.md</code></td>
+<td><code>/init</code></td>
+</tr>
+<tr class="odd">
+<td>Antigravity</td>
+<td><code>AGENTS.md</code> or <code>GEMINI.md</code> (also <code>.agents/rules/*.md</code>). Personal rules: <code>~/.gemini/AGENTS.md</code></td>
+<td>Write it yourself, or ask the agent to</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Using more than one tool? Write one <code>AGENTS.md</code>.</strong> All three read it. If you also want Claude-only notes, create a <code>CLAUDE.md</code> with the line <code>@AGENTS.md</code> at the top. That imports the shared file, and you add Claude-specific lines below it.</p>
+<p><strong>What goes in it.</strong> Short, specific, durable facts. Not a manual. Anthropic suggests keeping it under about 200 lines, and the shorter it is, the more reliably each line is followed. A good starting template for a public health project:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Project: Pedestrian crash summary (Philadelphia, public data)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## What this is</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>Descriptive summary of pedestrian crashes 2020–2024 for a city council brief.</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>Audience: non-technical. Output: one table + one chart + a 150-word summary.</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data rules</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Public data only. Never add, request, or fetch identifiable data.</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>data/raw/ is READ-ONLY. Never edit, overwrite, or delete files there.</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  Write cleaned data to data/clean/.</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## Folder layout</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>data/raw/       original downloads (crashes.csv)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>data/clean/     anything derived</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>docs/           codebook.md, reference documents</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>scripts/        R scripts, numbered in run order</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>outputs/        tables, figures, drafts</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## How we work</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use R (tidyverse). Each script must run top to bottom on its own.</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Before writing code, say which columns and filters you'll use and why.</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>After any analysis change, re-run the script and report the counts.</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Flag any count that changes by more than 5% from the previous run.</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>If a variable's meaning is unclear, check docs/codebook.md, then ask me.</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  Don't guess.</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## Definitions</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>"Pedestrian crash" = PED_COUNT &gt; 0.</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Years are crash years (CRASH_YEAR), not report years.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Tips:</strong></p>
+<ul>
+<li><strong>Write rules as instructions, not descriptions.</strong> “Never edit data/raw/” works better than “data/raw contains raw data.”</li>
+<li><strong>Put definitions here.</strong> Your outcome definitions, inclusion criteria, and abbreviations are exactly what the model would otherwise guess.</li>
+<li><strong>Add a rule each time you correct it twice.</strong> If you’ve corrected the same thing in two sessions, that correction belongs in the file.</li>
+<li><strong><code>/init</code> gives you a first draft,</strong> not a finished file. Edit it down.</li>
+<li><strong>Rules in the file aren’t guarantees.</strong> The model usually follows them but can miss one. For anything that truly mustn’t happen (overwriting raw data), also rely on permission mode, Git, and file permissions. <a href="../tracks/building-agents.html">Building AI Agents</a> covers enforcing guardrails in code.</li>
+</ul>
+</section>
+<section id="b.-the-folder-documents-it-can-read" class="level3">
+<h3 class="anchored" data-anchor-id="b.-the-folder-documents-it-can-read">5b. The folder: documents it can read</h3>
+<p>The agent reads files only when it decides they’re relevant or you point it to them. Make the right files easy to find:</p>
+<ul>
+<li><strong>Put reference documents inside the project folder,</strong> for example a codebook, the protocol’s analysis section, a style guide, or the funder’s formatting rules. Keep them in <code>docs/</code> and mention that folder in the instruction file.</li>
+<li><strong>Plain text beats PDFs and Word files.</strong> Agents read <code>.md</code>, <code>.txt</code>, <code>.csv</code>, and code files directly and reliably. They can often read PDFs and <code>.docx</code> too, but tables and formatting get garbled. For a document you’ll use more than once, convert it once to Markdown and check the result. You can ask the agent to do the conversion, then spot-check the tables.</li>
+<li><strong>Point at files by name.</strong> In Claude Code and Codex, type <code>@</code> and start typing a file name to attach it to your prompt (<code>@docs/codebook.md</code>). In any tool you can just write the path.</li>
+<li><strong>Give it a README.</strong> One short <code>docs/README.md</code> describing what each file is saves the agent from opening everything to find out, which also saves context.</li>
+<li><strong>Leave out anything it shouldn’t see.</strong> Everything in the folder can be read, so leave out drafts with sensitive content, old versions that contradict the current one, and anything above Low Risk. Being in the folder is enough for it to be read.</li>
+</ul>
+</section>
+<section id="c.-the-conversation-the-context-window" class="level3">
+<h3 class="anchored" data-anchor-id="c.-the-conversation-the-context-window">5c. The conversation: the context window</h3>
+<p>Everything in the session counts toward a fixed <strong>context window</strong>: your messages, the instruction file, every file it opened, every command’s output. As it fills, the model gets slower, costs more, and starts losing track of early details. Most failures in long sessions are context problems.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>To…</th>
+<th>Claude Code</th>
+<th>Codex</th>
+<th>Antigravity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>See how full it is</td>
+<td><code>/context</code></td>
+<td><code>/status</code></td>
+<td>shown in the app</td>
+</tr>
+<tr class="even">
+<td>Start fresh, same folder</td>
+<td><code>/clear</code></td>
+<td>start a new session</td>
+<td>new conversation</td>
+</tr>
+<tr class="odd">
+<td>Summarize and continue</td>
+<td><code>/compact</code> (add focus: <code>/compact keep the variable definitions</code>)</td>
+<td>type <code>/</code> to find it</td>
+<td>handled automatically</td>
+</tr>
+<tr class="even">
+<td>Pick up a past session</td>
+<td><code>/resume</code></td>
+<td>type <code>/</code> to find it</td>
+<td>conversation history in the app</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Habits that help:</strong></p>
+<ul>
+<li><strong>One task per session.</strong> When you finish a task and move to an unrelated one, <code>/clear</code> (or start a new session). The instruction file reloads automatically, so you lose nothing that matters.</li>
+<li><strong>Write a handoff note before clearing.</strong> For multi-session work, ask: <em>“Write what we did, what’s left, and any decisions we made to <code>docs/progress.md</code>.”</em> Next session: <em>“Read <code>docs/progress.md</code> and continue.”</em></li>
+<li><strong>Don’t let it read huge files whole.</strong> Ask for <code>head</code>, a row count, or a summary instead of opening a 500 MB CSV.</li>
+<li><strong>If it starts repeating mistakes or forgetting rules, clear and restart</strong> rather than arguing with it.</li>
+</ul>
+</section>
+</section>
+<section id="step-6-working-with-it-effectively" class="level2">
+<h2 class="anchored" data-anchor-id="step-6-working-with-it-effectively">Step 6: Working with it effectively</h2>
+<p>The habits that make harness work go well look a lot like good supervision of a new research assistant.</p>
+<p><strong>1. Plan before it acts.</strong> For anything bigger than a one-line change, have it plan first. In Claude Code use <strong>Plan mode</strong> (Shift+Tab). In any tool, say:</p>
+<blockquote class="blockquote">
+<p>Before you change anything, write a short plan: which files you’ll read, what you’ll create or change, and how you’ll check the result. Wait for my OK.</p>
+</blockquote>
+<p>Read the plan carefully. This is where wrong assumptions are cheapest to catch (“I’ll treat missing values as zero”).</p>
+<p><strong>2. State what “done” means and how to check it.</strong> The agent’s strength is that it can verify. Tell it how:</p>
+<blockquote class="blockquote">
+<p>Done means: the script runs from a clean start with no errors, the 2020–2024 totals match the per-year rows, and you report the pedestrian count for each year.</p>
+</blockquote>
+<p><strong>3. Keep tasks small.</strong> “Clean the data, run the models, and write the results” invites errors that hide inside each other. Do one step, review it, commit it, then do the next.</p>
+<p><strong>4. Review every change.</strong> Read the diff it shows you before approving. In the terminal, run <code>git diff</code> (Claude Code lets you run a shell command from inside the session by starting a line with <code>!</code>, e.g.&nbsp;<code>! git diff</code>). Then commit what you accept: <code>git add -A &amp;&amp; git commit -m "Clean step done"</code>.</p>
+<p><strong>5. Interrupt early.</strong> If it heads the wrong way, press <strong>Esc</strong> (Claude Code) or <strong>Ctrl-C</strong> and redirect it. Don’t wait for it to finish a wrong path. Claude Code also keeps checkpoints: press <strong>Esc twice</strong> on an empty prompt to rewind code and conversation to an earlier point. Git is still your main undo, because it works in every tool.</p>
+<p><strong>6. Make it show its evidence.</strong> Ask <em>“Show me the exact rows that changed”</em> or <em>“Run it again and paste the output.”</em> Don’t accept <em>“I’ve fixed it.”</em> The <a href="../tracks/verifying-output.html">Verifying AI Output</a> topic goes deeper.</p>
+<p><strong>7. Ask it to explain.</strong> <em>“Explain what this script does, line by line, as if to a public health master’s student.”</em> If you can’t explain the result to a colleague, you can’t sign off on it.</p>
+<p><strong>Prompt patterns that work well in a harness:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Orient</td>
+<td>“Read <code>docs/README.md</code> and the scripts folder. Summarize the pipeline in 5 bullets before we start.”</td>
+</tr>
+<tr class="even">
+<td>Constrain</td>
+<td>“Only edit <code>scripts/02_clean.R</code>. Don’t touch anything in data/raw/.”</td>
+</tr>
+<tr class="odd">
+<td>Verify</td>
+<td>“After the change, re-run the script and show the row counts before and after.”</td>
+</tr>
+<tr class="even">
+<td>Ask, don’t guess</td>
+<td>“If any column’s meaning is unclear, stop and ask me instead of assuming.”</td>
+</tr>
+<tr class="odd">
+<td>Compare</td>
+<td>“Do it two ways (complete-case and imputed) and show me how the estimates differ.”</td>
+</tr>
+<tr class="even">
+<td>Hand off</td>
+<td>“Summarize what we did and what’s left in <code>docs/progress.md</code>.”</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Things to avoid:</strong></p>
+<ul>
+<li>Starting a session in your home folder, Desktop, or a synced folder with real data</li>
+<li>Choosing “don’t ask again” for commands you haven’t read</li>
+<li>Letting it install packages, call web APIs, or push to GitHub without you watching</li>
+<li>Accepting numbers you haven’t checked against the source</li>
+<li>Running one long session for an entire project</li>
+</ul>
+</section>
+<section id="step-7-run-a-harness-on-a-local-open-model" class="level2">
+<h2 class="anchored" data-anchor-id="step-7-run-a-harness-on-a-local-open-model">Step 7: Run a harness on a local open model</h2>
+<p>You can run the same harness against an open model on your own computer, using <strong>Ollama</strong>. Ollama downloads and runs open models such as Google’s <strong>Gemma</strong>, Alibaba’s <strong>Qwen</strong>, and OpenAI’s <strong>gpt-oss</strong>. Reasons to do this: it costs nothing per use, the prompts stay on your machine, and it works offline. The tradeoff is that local models are noticeably weaker at agent work, which takes many careful tool calls in a row, and they’re slower on a typical laptop.</p>
+<p><strong>What you need.</strong> Ollama suggests at least <strong>8 GB of free graphics memory, or a Mac with Apple silicon and enough unified memory.</strong> Agent work needs much more than chat because of the long context. Ollama’s guidance for coding agents is a context length of <strong>at least 64,000 tokens</strong>. By default, Ollama uses only 4,000 tokens on machines with less than 24 GB of graphics memory, so you must raise it:</p>
+<ul>
+<li><strong>In the Ollama app:</strong> Settings → move the context-length slider to 64k or more.</li>
+<li><strong>From the terminal:</strong> <code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve</code></li>
+</ul>
+<p>Run <code>ollama ps</code> while a model is loaded. The PROCESSOR column shows whether it’s running on your GPU (fast) or spilling onto the CPU (slow).</p>
+<p><strong>Connect it.</strong> Ollama can start a harness already pointed at a local model, and install the harness if needed:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> launch claude     <span class="co"># Claude Code, using a local model</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> launch codex      <span class="co"># Codex, using a local model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Or start Codex directly with an open model: <code>codex --oss -m gpt-oss:120b</code>. Pick a model size your machine can hold. Larger models need far more memory. Ollama’s <a href="https://docs.ollama.com/integrations/claude-code">Claude Code</a> and <a href="https://docs.ollama.com/integrations/codex">Codex</a> pages list current recommended models. Model names change often (for example <code>gemma4</code>, <code>qwen3.5</code>, <code>gpt-oss</code>), so check the <a href="https://ollama.com/library">Ollama library</a> for current names and sizes.</p>
+<p><strong>Watch for “cloud” models.</strong> Ollama also offers hosted models whose names end in <code>:cloud</code>. Those run on Ollama’s servers, not your computer, so your prompts leave your machine. Use them only for Low Risk data.</p>
+<p><strong>Set expectations.</strong> Run the same small task on a local model and on a cloud model (Activity 4). Local models often lose track in multi-step tasks, misuse tools, or claim to have done something they didn’t. They’re useful for simple, well-specified tasks on data that shouldn’t leave your computer, but <strong>check with Drexel before treating “local” as approval for sensitive data.</strong> For more on local models, including choosing between local and cloud, see <a href="../tracks/local-models-ollama.html">Local Models via Ollama</a>.</p>
+</section>
+<section id="practice-activities" class="level2">
+<h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
+<p>All activities use public data: Philadelphia’s <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 (CSV)</a>. Use any harness. The steps name Claude Code’s commands, and the tables above give the others.</p>
+<details class="activity"><summary>Activity 1 · Novice — Install, sign in, and look around (no changes)</summary>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Code, Codex, or Antigravity</p>
+<p><strong>Goal.</strong> Get a harness running and see how it reads a folder, without letting it change anything.</p>
+<p><strong>Setup.</strong> Make a folder named <code>crash-summary</code> with a <code>data/raw/</code> folder inside it. Save the crash CSV there as <code>crashes.csv</code>. Install your chosen tool (Step 1) and, if you can, run <code>git init</code> and make a first commit (Step 0).</p>
+<p><strong>Steps.</strong></p>
+<ol type="1">
+<li><p>Open a terminal in <code>crash-summary</code> and start the tool (<code>claude</code>, <code>codex</code>, or <code>agy</code>, or open the folder in the Antigravity app). Sign in and trust the folder.</p></li>
+<li><p>Switch to the most cautious mode: <strong>Plan mode</strong> in Claude Code, <strong>Plan</strong> in the Antigravity CLI, or in Codex start with <em>“Don’t change any files in this session.”</em></p></li>
+<li><p>Ask the orientation prompt from Step 3. Then:</p>
+<blockquote class="blockquote">
+<p>How many rows are there, and which years does the file cover? Tell me how you checked.</p>
+</blockquote></li>
+<li><p>Watch each tool call. Note what it read and what commands it wanted to run.</p></li>
+<li><p>Type <code>/</code> and scan the command list. Find the commands for context usage and for clearing.</p></li>
+</ol>
+<p><strong>Expected result.</strong> A description of the file and its columns, a row count, and a year range, with no new or changed files.</p>
+<p><strong>Check your work.</strong> Run <code>git status</code> (or look in the folder). Nothing should have changed. Open the CSV yourself and check the year range it reported.</p>
+<p><strong>Common pitfalls.</strong> Starting the tool in the wrong folder (check with <code>pwd</code>). Approving a command without reading it. On Windows, if <code>claude</code> isn’t found after installing, open a new terminal window.</p>
+<p><strong>Stretch (optional).</strong> Ask the same question in a second harness and compare how each one went about answering it.</p>
+</details>
+<details class="activity"><summary>Activity 2 · Novice — Write an instruction file and watch it work</summary>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Code, Codex, or Antigravity</p>
+<p><strong>Goal.</strong> See the difference that a project instruction file makes, and make one file that works in every harness.</p>
+<p><strong>Setup.</strong> The <code>crash-summary</code> folder from Activity 1.</p>
+<p><strong>Steps.</strong></p>
+<ol type="1">
+<li><p><strong>Without an instruction file,</strong> start a fresh session and ask:</p>
+<blockquote class="blockquote">
+<p>Count pedestrian crashes by year and save the result as a table.</p>
+</blockquote>
+<p>Note what it decided for you: which column, which tool (R? Python?), where it saved the file, whether it touched <code>data/raw/</code>.</p></li>
+<li><p>Undo the changes (<code>git restore .</code> and delete any new files, or <code>git clean -n</code> to preview and <code>git clean -f</code> to remove them).</p></li>
+<li><p>Run <code>/init</code> (Claude Code or Codex) and read the draft. Then replace it with your own <strong><code>AGENTS.md</code></strong>, based on the template in Step 5a: your definitions, the read-only rule for <code>data/raw/</code>, the folder layout, and “Use R” (or Python).</p></li>
+<li><p>If you use Claude Code, also create <code>CLAUDE.md</code> containing only <code>@AGENTS.md</code>. (Claude Code reads <code>AGENTS.md</code> on its own when there’s no <code>CLAUDE.md</code>, so this step only matters once you add Claude-specific notes.)</p></li>
+<li><p>Start a <strong>fresh</strong> session and ask the same question from step 1, word for word.</p></li>
+</ol>
+<p><strong>Expected result.</strong> The second run follows your rules without being told: R, the <code>PED_COUNT &gt; 0</code> definition, output saved to <code>outputs/</code>, and raw data untouched.</p>
+<p><strong>Check your work.</strong> Ask: <em>“What rules are you following in this project?”</em> It should list your file’s rules. Then check with <code>git status</code> that nothing in <code>data/raw/</code> changed.</p>
+<p><strong>Common pitfalls.</strong> The file must be in the folder where you start the tool. Long, vague instruction files get followed loosely, so specific rules work better than general advice.</p>
+<p><strong>Stretch (optional).</strong> Open the same folder in a second harness. It should follow the same <code>AGENTS.md</code>.</p>
+</details>
+<details class="activity"><summary>Activity 3 · Moderate — Plan, do, verify, commit</summary>
+<p><strong>Time</strong> ~25 min · <strong>Tools</strong> Claude Code, Codex, or Antigravity</p>
+<p><strong>Goal.</strong> Run a complete small task the way you’d supervise a research assistant: plan, approve, act, verify, review, commit.</p>
+<p><strong>Setup.</strong> The <code>crash-summary</code> folder with your <code>AGENTS.md</code>. Commit first. Add a short <code>docs/codebook.md</code> (you can ask the agent to draft it from the column names, then check it against the city’s data dictionary).</p>
+<p><strong>Steps.</strong></p>
+<ol type="1">
+<li><p>In plan mode (or with “wait for my OK”), ask:</p>
+<blockquote class="blockquote">
+<p>Plan a script, scripts/01_ped_by_year.R, that produces a table of pedestrian crashes and pedestrian fatalities by year, 2020–2024, plus a simple bar chart, saved to outputs/. Say exactly which columns and filters you’ll use, and how you’ll check the numbers.</p>
+</blockquote></li>
+<li><p>Read the plan. Correct at least one thing, even if it’s small (“Use the fatality column from the codebook, not your guess”).</p></li>
+<li><p>Approve it and let it run, in <strong>ask/approval</strong> mode. Read each requested edit and command.</p></li>
+<li><p>When it says it’s done, ask it to prove it:</p>
+<blockquote class="blockquote">
+<p>Re-run the script from a clean session and show the output. Then independently check the 2022 count with a one-line command.</p>
+</blockquote></li>
+<li><p>Review with <code>git diff</code> (or <code>! git diff</code>), then commit.</p></li>
+<li><p>Ask it to write a handoff note to <code>docs/progress.md</code>, then <code>/clear</code>, and start a new task from that note: a 150-word plain-language summary for a council member.</p></li>
+</ol>
+<p><strong>Expected result.</strong> A working script, a table, a chart, a verified count, a commit you reviewed, and a handoff note that let a fresh session continue.</p>
+<p><strong>Check your work.</strong> Filter the CSV yourself (spreadsheet or one line of R) for one year. Does it match?</p>
+<p><strong>Common pitfalls.</strong> Approving the plan without reading it. Letting it “fix” a count by changing the definition. Asking for everything in one prompt.</p>
+<p><strong>Stretch (optional).</strong> Add a rule to <code>AGENTS.md</code> that it must report row counts before and after every filter, and see whether the next task follows it.</p>
+</details>
+<details class="activity"><summary>Activity 4 · Advanced — Same task, local open model</summary>
+<p><strong>Time</strong> ~30 min (plus download time) · <strong>Tools</strong> Ollama + Claude Code or Codex</p>
+<p><strong>Goal.</strong> See what changes when the harness runs on an open model on your own computer.</p>
+<p><strong>Setup.</strong> Install Ollama (Step 1). Set the context length to at least 64k (Step 7). Pull a model your machine can handle. Ollama’s integration pages list current suggestions, and smaller Gemma or Qwen models are a reasonable start on a laptop. Copy the <code>crash-summary</code> folder as it was after Activity 2 (before Activity 3).</p>
+<p><strong>Steps.</strong></p>
+<ol type="1">
+<li>In the copied folder, run <code>ollama launch claude</code> (or <code>ollama launch codex</code>) and choose your model.</li>
+<li>Give it exactly the same plan request as Activity 3, step 1.</li>
+<li>Let it work, in ask mode. Note: Did it follow <code>AGENTS.md</code>? Did its tool calls work? How long did it take? Did it claim something it hadn’t done?</li>
+<li>Run <code>ollama ps</code> during the task to see whether the model is on the GPU or the CPU.</li>
+<li>Compare its script and counts with the ones from Activity 3.</li>
+</ol>
+<p><strong>Expected result.</strong> A side-by-side comparison: where the local model was good enough, and where it fell short (usually multi-step planning, following rules, and checking its own work).</p>
+<p><strong>Check your work.</strong> The counts are either right or wrong, so check them against the CSV yourself.</p>
+<p><strong>Common pitfalls.</strong> Leaving the default 4k context (the agent forgets its instructions almost at once). Choosing a model too big for your memory, so everything crawls. Picking a <code>:cloud</code> model and assuming the work is local.</p>
+<p><strong>Stretch (optional).</strong> Write three sentences on when you’d choose local over cloud for your own work. Compare them with the decision framework in <a href="../tracks/local-models-ollama.html">Local Models via Ollama</a>.</p>
+</details>
+</section>
+<section id="quick-reference" class="level2">
+<h2 class="anchored" data-anchor-id="quick-reference">Quick reference</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Claude Code</th>
+<th>Codex</th>
+<th>Antigravity CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Start</td>
+<td><code>claude</code></td>
+<td><code>codex</code></td>
+<td><code>agy</code></td>
+</tr>
+<tr class="even">
+<td>List commands</td>
+<td><code>/</code></td>
+<td><code>/</code></td>
+<td><code>/</code></td>
+</tr>
+<tr class="odd">
+<td>Change mode</td>
+<td>Shift+Tab, <code>/permissions</code></td>
+<td><code>/permissions</code></td>
+<td>Shift+Tab</td>
+</tr>
+<tr class="even">
+<td>Draft instruction file</td>
+<td><code>/init</code> → <code>CLAUDE.md</code></td>
+<td><code>/init</code> → <code>AGENTS.md</code></td>
+<td>write <code>AGENTS.md</code> / <code>GEMINI.md</code></td>
+</tr>
+<tr class="odd">
+<td>Context used</td>
+<td><code>/context</code></td>
+<td><code>/status</code></td>
+<td>in the app</td>
+</tr>
+<tr class="even">
+<td>Fresh start</td>
+<td><code>/clear</code></td>
+<td>new session</td>
+<td>new conversation</td>
+</tr>
+<tr class="odd">
+<td>Switch model</td>
+<td><code>/model</code></td>
+<td><code>/model</code></td>
+<td>in settings</td>
+</tr>
+<tr class="even">
+<td>Attach a file</td>
+<td><code>@path</code></td>
+<td><code>@path</code></td>
+<td>write the path</td>
+</tr>
+<tr class="odd">
+<td>Run a shell command</td>
+<td><code>! command</code></td>
+<td>(ask it)</td>
+<td>(ask it)</td>
+</tr>
+<tr class="even">
+<td>Review changes</td>
+<td><code>git diff</code></td>
+<td><code>/review</code>, <code>git diff</code></td>
+<td>Ctrl+R (review), <code>/diff</code></td>
+</tr>
+<tr class="odd">
+<td>Stop it</td>
+<td>Esc</td>
+<td>Ctrl-C</td>
+<td>Ctrl-C</td>
+</tr>
+<tr class="even">
+<td>Quit</td>
+<td><code>/exit</code></td>
+<td>Ctrl-C</td>
+<td>Ctrl-C</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="troubleshooting" class="level2">
+<h2 class="anchored" data-anchor-id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>“command not found” right after installing.</strong> Close the terminal and open a new one. If it still fails, run the official installer again and read its last lines, which often tell you to add a folder to your PATH.</li>
+<li><strong>Windows: odd errors running commands in Claude Code.</strong> Install Git for Windows, then open a new terminal.</li>
+<li><strong>It can’t find a file you know exists.</strong> Run <code>pwd</code> to check where you started the tool. It only sees that folder and the ones below it.</li>
+<li><strong>It ignores your instruction file.</strong> Check that the file name is exact (<code>CLAUDE.md</code>, <code>AGENTS.md</code>) and that it’s in the folder where you started. Shorten the file, and make the rule it missed specific and imperative.</li>
+<li><strong>It’s getting confused or slow late in a session.</strong> Check context use (<code>/context</code>), write a handoff note, then clear.</li>
+<li><strong>You hit a usage limit.</strong> Plans have rolling limits. Wait for the reset, use a smaller model for simple work, or keep sessions shorter.</li>
+<li><strong>The local model is very slow.</strong> Check <code>ollama ps</code>. If it says CPU, use a smaller model or a shorter context.</li>
+</ul>
+</section>
+<section id="check-your-readiness" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-readiness">Check your readiness</h2>
+<p>Answer these, then check. Your score suggests whether to dive in or reread the steps first.</p>
+<div class="readiness-quiz">
+<script type="application/json" class="quiz-data">
+{"questions": [{"q": "What does a harness add to a chat model?", "options": ["Tools to read files, run commands, and check results in a loop, with permissions", "A smarter model", "Unlimited data approval", "A nicer chat window"], "answer": 0, "explain": "The model is the same kind; the harness adds tools, a loop, context files, and permissions."}, {"q": "Where should you start a harness session?", "options": ["In a project folder holding only what that task needs", "In your home folder so it can find everything", "On your Desktop", "Anywhere; it only reads what you paste"], "answer": 0, "explain": "It can read everything in the folder you start in; the folder is the boundary."}, {"q": "You use Claude Code and Codex on the same project. The simplest shared instruction file is…", "options": ["AGENTS.md (with a CLAUDE.md that imports it, if needed)", "Two unrelated files you keep in sync by hand", "README.md", "None; paste the rules each time"], "answer": 0, "explain": "Codex and Antigravity read AGENTS.md; Claude Code reads it too, or imports it with @AGENTS.md."}, {"q": "Late in a long session the agent starts forgetting your rules. Best move?", "options": ["Write a handoff note, clear, and restart", "Repeat the rules louder", "Switch to full-access mode", "Keep going; it will recover"], "answer": 0, "explain": "That's a full context window. A fresh session reloads the instruction file."}, {"q": "Running a harness on a local Ollama model means…", "options": ["Prompts stay on your machine, but the model is weaker, and local still isn't automatically approved for sensitive data", "It's approved for PHI", "It's always faster", "You no longer need to review its work"], "answer": 0, "explain": "Local changes where data goes, not Drexel's classification. And smaller models need more checking, not less."}]}
+</script>
+</div>
+</section>
+<section id="recommended-readings" class="level2">
+<h2 class="anchored" data-anchor-id="recommended-readings">Recommended readings</h2>
+<ul>
+<li><a href="https://code.claude.com/docs/en/quickstart"><strong>Claude Code: Quickstart</strong></a> and <a href="https://www.anthropic.com/engineering/claude-code-best-practices"><strong>Best practices for agentic coding (Anthropic)</strong></a>: the explore, plan, code, commit workflow.</li>
+<li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"><strong>Effective Context Engineering for AI Agents (Anthropic)</strong></a>: why the context window is the scarce resource.</li>
+<li><a href="https://developers.openai.com/codex/guides/agents-md"><strong>Custom instructions with AGENTS.md (OpenAI Codex docs)</strong></a>: how Codex layers instruction files.</li>
+<li><a href="https://antigravity.google/docs/getting-started/"><strong>Antigravity: Getting started</strong></a> and <a href="https://antigravity.google/docs/rules/"><strong>Rules</strong></a>.</li>
+</ul>
+</section>
+<section id="useful-resources" class="level2">
+<h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
+<ul>
+<li><a href="https://code.claude.com/docs">Claude Code docs</a>: <a href="https://code.claude.com/docs/en/setup">setup</a>, <a href="https://code.claude.com/docs/en/memory">memory and CLAUDE.md</a>, <a href="https://code.claude.com/docs/en/permission-modes">permission modes</a>, <a href="https://code.claude.com/docs/en/commands">commands</a></li>
+<li><a href="https://developers.openai.com/codex/cli">Codex CLI docs</a>: install, sign-in, permissions</li>
+<li><a href="https://antigravity.google/docs/getting-started/">Antigravity docs</a>: <a href="https://antigravity.google/docs/permissions/">permissions</a>, <a href="https://antigravity.google/docs/plans/">plans</a>, <a href="https://antigravity.google/docs/models/">models</a></li>
+<li><a href="https://ollama.com">Ollama</a>: <a href="https://docs.ollama.com/integrations/claude-code">Claude Code integration</a>, <a href="https://docs.ollama.com/integrations/codex">Codex integration</a>, <a href="https://docs.ollama.com/context-length">context length</a>, <a href="https://ollama.com/library">model library</a></li>
+<li><a href="https://agents.md">agents.md</a>: the shared instruction-file convention many tools read</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a>: approved tools and data levels</li>
+</ul>
+<hr>
+</section>
+<section id="navigate" class="level2">
+<h2 class="anchored" data-anchor-id="navigate">Navigate</h2>
+<p><strong>Next in this track:</strong> <a href="../tracks/creating-skills.html">Creating &amp; Using Skills</a></p>
+<p><strong>Related topics:</strong> <a href="../tracks/context-engineering.html">Context Engineering</a> · <a href="../tracks/coding-with-ai.html">Coding with AI</a> · <a href="../tracks/local-models-ollama.html">Local Models via Ollama</a> · <a href="../tracks/mcp-connecting-tools.html">MCP &amp; Connecting AI to Data &amp; Tools</a></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Data rules
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Claude Code and Antigravity are not Drexel-supported: <strong>Low Risk Data only.</strong> Codex follows ChatGPT Edu’s terms only for the few people Drexel has turned it on for, signed in through the Edu workspace. Otherwise, Low Risk only. A local model keeps data on your computer, but that doesn’t make it approved for sensitive data. Everything in the folder you start in can be read. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="give-feedback-on-this-page" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="give-feedback-on-this-page">Give Feedback on This Page</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Two minutes: tell us how this track is working
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Your feedback shapes which topics get expanded and what new activities are added.</p>
+<p><a href="https://forms.cloud.microsoft/r/eLHm7tRtGY" class="btn btn-primary" target="_blank"><strong>Self-paced track feedback form</strong> ↗</a></p>
+<p>In the form, select this page from the list of topics.</p>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Self-paced track styles + readiness-quiz engine (included after body) -->
+<style>
+/* Difficulty badges */
+.level-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;padding:.15em .6em;border-radius:1em;vertical-align:middle}
+.level-novice{background:#e3f3e8;color:#1d6b3b;border:1px solid #9fd3b2}
+.level-moderate{background:#fdf0d6;color:#8a5a00;border:1px solid #f0cf86}
+.level-advanced{background:#e7ecf5;color:#07294d;border:1px solid #9fb3cc}
+.topic-badges{margin:.2rem 0 .4rem;color:#5a6571;font-size:.95rem}
+.topic-meta{color:#5a6571;font-size:.95rem;margin-bottom:1rem}
+.track-back{display:inline-block;margin:.2rem 0 1rem;font-size:.95rem}
+
+/* Track / topic tables */
+.topic-list td:first-child{white-space:nowrap}
+
+/* Collapsible activities (native <details>, no JS needed) */
+details.activity{border:1px solid #d2dae8;border-left:4px solid #006699;border-radius:6px;
+  margin:.8rem 0;background:#f7f9fb;padding:0 1.15rem}
+details.activity > summary{cursor:pointer;font-weight:700;color:#07294d;padding:.7rem 0;
+  list-style:none;font-size:1.02rem;outline:none}
+details.activity > summary::-webkit-details-marker{display:none}
+details.activity > summary::before{content:"\25B8\00a0";color:#006699;font-weight:700}
+details.activity[open] > summary::before{content:"\25BE\00a0"}
+details.activity[open]{padding-bottom:.7rem}
+details.activity[open] > summary{border-bottom:1px solid #e3e9f2;margin-bottom:.5rem}
+details.activity > summary:hover{color:#006699}
+details.activity > *:not(summary):first-of-type{margin-top:.4rem}
+
+/* Readiness quiz */
+.readiness-quiz{border:1px solid #d2dae8;border-radius:8px;padding:1.1rem 1.25rem;margin:1rem 0;
+  background:#f7f9fb}
+.rq-q{margin:0 0 1rem;padding:.6rem .8rem;border-radius:6px;border:1px solid transparent}
+.rq-qtext{font-weight:600;margin:0 0 .5rem}
+.rq-opt{display:block;margin:.25rem 0;cursor:pointer;line-height:1.4}
+.rq-opt input{margin-right:.5rem}
+.rq-fb{margin-top:.45rem;font-size:.9rem;display:none}
+.rq-fb.rq-fb-ok,.rq-fb.rq-fb-no,.rq-fb.rq-fb-none{display:block}
+.rq-fb-ok{color:#1d6b3b}
+.rq-fb-no{color:#a12a2a}
+.rq-fb-none{color:#8a5a00}
+.rq-correct{background:#f0f9f3;border-color:#bfe3cd}
+.rq-wrong{background:#fcf1f1;border-color:#eccccc}
+.rq-btn{background:#07294d;color:#fff;border:none;border-radius:6px;padding:.5rem 1.1rem;
+  font-weight:600;cursor:pointer}
+.rq-btn:hover{background:#0a3a6b}
+.rq-score{margin-top:.8rem;font-weight:600;color:#07294d}
+</style>
+<script>
+(function(){
+  function init(){
+    var boxes=document.querySelectorAll('.readiness-quiz');
+    boxes.forEach(function(box,bi){
+      var dataEl=box.querySelector('script.quiz-data');
+      if(!dataEl) return;
+      var data; try{data=JSON.parse(dataEl.textContent);}catch(e){return;}
+      var qs=(data&&data.questions)||[];
+      if(!qs.length) return;
+      var wrap=document.createElement('div');
+      qs.forEach(function(q,qi){
+        var qd=document.createElement('div'); qd.className='rq-q';
+        var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
+        (q.options||[]).forEach(function(opt,oi){
+          var lab=document.createElement('label'); lab.className='rq-opt';
+          var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+        });
+        var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
+        wrap.appendChild(qd);
+      });
+      var btn=document.createElement('button'); btn.type='button'; btn.className='rq-btn'; btn.textContent='Check my answers';
+      var score=document.createElement('div'); score.className='rq-score';
+      btn.addEventListener('click',function(){
+        var correct=0;
+        qs.forEach(function(q,qi){
+          var qd=wrap.children[qi]; var sel=qd.querySelector('input:checked'); var fb=qd.querySelector('.rq-fb');
+          qd.classList.remove('rq-correct','rq-wrong');
+          if(!sel){ fb.textContent='Select an answer.'; fb.className='rq-fb rq-fb-none'; return; }
+          if(parseInt(sel.value,10)===q.answer){ correct++; qd.classList.add('rq-correct'); fb.textContent='Correct. '+(q.explain||''); fb.className='rq-fb rq-fb-ok'; }
+          else { qd.classList.add('rq-wrong'); fb.textContent='Not quite. '+(q.explain||''); fb.className='rq-fb rq-fb-no'; }
+        });
+        var pct=Math.round(correct/qs.length*100);
+        var verdict=pct>=80?"You're ready — dive in.":(pct>=50?"Close — skim the readings first, then start Activity 1.":"Start with the readings and Activity 1, then retry.");
+        score.textContent='You scored '+correct+'/'+qs.length+' ('+pct+'%). '+verdict;
+        try{
+          if(window.goatcounter&&window.goatcounter.count){
+            var slug=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
+            window.goatcounter.count({path:'quiz/'+slug+'/'+correct+'of'+qs.length,title:'Readiness quiz: '+slug,event:true});
+          }
+        }catch(e){}
+      });
+      box.innerHTML=''; box.appendChild(wrap); box.appendChild(btn); box.appendChild(score);
+    });
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>AI Workshops for DSPH | Dornsife School of Public Health | Drexel University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Developed with the assistance of Claude (Anthropic); reviewed and owned by the author. Built with Quarto.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

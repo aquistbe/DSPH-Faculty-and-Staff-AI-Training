@@ -112,7 +112,7 @@ count if pedestrian > 0   // variable name may differ; missings treated as large
 
 **Goal.** See what changes when the AI can actually run your code — Claude Code executes the buggy script, reads the real error and real column names itself, fixes it, and re-runs to confirm, with you reviewing every change before it's applied.
 
-**Setup.** Make a folder (e.g., `crash-debug/`) containing two files: the buggy script from Activity 1 saved as `count_ped.R`, and the [Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) saved as `crashes.csv`. Open a terminal in that folder and start Claude Code (`claude`). You'll need R installed locally, plus a Claude Code license — it's a consumer/PI-purchased tool, not Drexel-supported.
+**Setup.** Make a folder (e.g., `crash-debug/`) containing two files: the buggy script from Activity 1 saved as `count_ped.R`, and the [Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) saved as `crashes.csv`. Open a terminal in that folder and start Claude Code (`claude`). You'll need R installed locally, plus a Claude Code license — it's a consumer/PI-purchased tool, not Drexel-supported. First time? See [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
 **Steps.**
 

@@ -110,7 +110,7 @@ More context is not always better. Too much dilutes attention; the skill is pick
 
 **Goal.** Move the working context from Activity 1 out of the chat window and into a file that Claude reads automatically every session — no re-pasting.
 
-**Setup.** In Activity 1, the role, rules, and example fixed the drift — but you had to paste them into every new chat. Claude Code reads a `CLAUDE.md` file in your project folder at the start of every session, so the same context can live in one place, permanently. Reminder: Claude Code is approved for Low Risk Data only; keep using the fabricated pedestrian-safety scenario.
+**Setup.** In Activity 1, the role, rules, and example fixed the drift — but you had to paste them into every new chat. Claude Code reads a `CLAUDE.md` file in your project folder at the start of every session, so the same context can live in one place, permanently. New to Claude Code? Set it up with [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd) first. Reminder: Claude Code is approved for Low Risk Data only; keep using the fabricated pedestrian-safety scenario.
 
 **Steps.**
 

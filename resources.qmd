@@ -67,7 +67,7 @@ For the activities that go with it, see the [Environmental Sustainability](track
 The material once planned as a separate research-staff session is now available self-paced, and goes further than an hour would have:
 
 - **[Data & Analysis track](tracks/data-analysis.qmd)** --- data cleaning, coding in R/Stata/Python, statistical interpretation, qualitative analysis, dashboards, and image annotation, from novice to advanced.
-- **[Technical & Agentic track](tracks/technical-agentic.qmd)** --- reusable skills, context engineering, agents, loops, local models, RAG, and connecting tools with MCP.
+- **[Technical & Agentic track](tracks/technical-agentic.qmd)** --- getting started with agent harnesses (Claude Code, Codex, Antigravity), reusable skills, context engineering, agents, loops, local models, RAG, and connecting tools with MCP.
 
 A **Data & Code for Research Staff** elective is planned to sit on top of these. Email [daq26@drexel.edu](mailto:daq26@drexel.edu) to suggest what it should cover.
 

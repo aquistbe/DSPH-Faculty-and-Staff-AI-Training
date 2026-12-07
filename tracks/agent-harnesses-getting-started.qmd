@@ -1,0 +1,599 @@
+---
+title: "Getting Started with AI Agent Harnesses"
+subtitle: "Claude Code, OpenAI Codex, and Google Antigravity, plus running them on a local open model with Ollama"
+---
+
+::: {.topic-badges}
+[Novice]{.level-badge .level-novice} · **Technical & Agentic** track · start here · ~60 min setup and hands-on + quiz
+:::
+
+[← Back to the Technical & Agentic track](technical-agentic.qmd){.track-back}
+
+*Set up a tool that can read your files, run commands, and check its own work, and learn to steer it.*
+
+## What you'll be able to do
+
+- Explain what a "harness" adds to a chat model, and choose between Claude Code, Codex, and Antigravity
+- Install one, sign in, and run a first session in a project folder, without putting Drexel data at risk
+- Set permission and approval modes so the agent asks before it changes anything
+- Give the agent lasting context: a project instruction file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`), a tidy folder, and reference documents it can read
+- Work with the agent effectively: plan first, keep tasks small, review every change, and manage the context window
+- Point a harness at an open model running on your own computer (Gemma, Qwen, gpt-oss through Ollama), and know what you give up
+
+Several other topics in this track assume you've already done this setup: [Creating & Using Skills](creating-skills.qmd), [Context Engineering](context-engineering.qmd), [Building AI Agents](building-agents.qmd), and the [Coding with AI](coding-with-ai.qmd) topic in the Data & Analysis track. Do this page first.
+
+::: {.callout-warning}
+## Data rules come first
+None of these tools is Drexel-supported for most people. Codex in Drexel's ChatGPT Edu workspace is the exception, and it's turned on for only a few people so far. **Low Risk Data only:** public data, fabricated data, and your own course or project materials that contain no student, personnel, patient, or participant information. A harness reads **every file in the folder you start it in** and sometimes the folders above it, so the folder is the boundary. Never start one in your home folder, your Desktop, or a OneDrive folder that holds real data. Check Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools) and [Tools & Access](../tools.qmd) before using anything else.
+:::
+
+## Overview: what is a harness?
+
+In a chat window, the model can only read what you paste and can only write text back. A **harness** wraps the same kind of model in a loop with tools. It can:
+
+- **read** files in a folder you choose,
+- **write and edit** files,
+- **run commands** (an R or Python script, a link checker, `git`),
+- **look at the result** and try again, and
+- **ask you first** before doing anything you haven't allowed.
+
+That loop is why an agent can fix a script that crashes. It runs the script, reads the real error, edits the code, and runs it again. A chat model can only guess from what you pasted.
+
+A harness has four parts, and each section below covers one of them:
+
+| Part | What it is | Where you control it |
+|---|---|---|
+| **Model** | The AI that does the reasoning (Claude, GPT, Gemini, or an open model) | Your account and plan, or `/model` |
+| **Tools** | Reading files, editing, running commands, searching the web | Permission and approval modes |
+| **Context** | Everything the model can see: your prompt, the instruction file, files it opened, the conversation so far | The instruction file, the folder, `/clear` and `/compact` |
+| **Loop** | Plan → act → check → repeat until done or until it needs you | Plan mode, how you size tasks, what you tell it "done" means |
+
+**The model is not the harness.** Claude Code can run open models through Ollama, Codex can too, and Antigravity offers Claude models alongside Gemini. Which data you're allowed to use depends on the product and account you sign in with, not on the model's name. The [Tools & Access](../tools.qmd) page makes the same point about Copilot.
+
+## Choose a harness
+
+You only need one. Choose by the account you already have, then by whether you prefer a terminal or a desktop app.
+
+| | **Claude Code** (Anthropic) | **Codex** (OpenAI) | **Antigravity** (Google) | **Any of these + Ollama** |
+|---|---|---|---|---|
+| **Ways to use it** | Terminal (`claude`), desktop app, VS Code and JetBrains extensions, web (claude.ai/code) | Terminal (`codex`), ChatGPT desktop app, IDE extension | Desktop app, Antigravity IDE, terminal (`agy`), editor extensions | Ollama on your computer, plus a harness from the first three columns |
+| **Account** | Paid Claude plan (Pro or higher) or Anthropic API credits. **The free plan doesn't include it.** | ChatGPT sign-in (OpenAI lists Codex in Free, Plus, Pro, Business, **Edu**, Enterprise) or an API key | **Personal** Google account. Google Workspace plans don't include Antigravity plans. | None for local models |
+| **Cost** | Paid plan, typically bought by you or your PI | Included in your ChatGPT plan, with usage limits | No-cost tier with a weekly quota. Paid Google AI plans get more quota and more models. | Free. You supply the hardware. |
+| **Context file** | `CLAUDE.md` (reads `AGENTS.md` if there's no `CLAUDE.md`) | `AGENTS.md` | `AGENTS.md` or `GEMINI.md`, plus `.agents/rules/` | Whatever the harness reads |
+| **Drexel data status** | Not Drexel-supported: **Low Risk only** | Through Drexel's **ChatGPT Edu**: governed by the Edu terms, but Drexel has turned Codex on for **only a few people** so far, so most people won't see it. Any other sign-in: **Low Risk only**. | Not Drexel-supported: **Low Risk only** | Nothing leaves your computer, but **local doesn't mean approved**. Check the classification. |
+| **Good fit if…** | You want the most mature terminal agent and can pay for a plan | You have ChatGPT already, especially through Drexel | You want a free start and prefer a visual app | Cost, privacy, or offline work matters more than quality |
+
+**A plain recommendation.** Codex is turned on for only a few people in Drexel's ChatGPT Edu workspace right now. If it appears in yours, start there, under the data level Drexel lists. If it doesn't, that's expected: you can't turn it on yourself, and a personal ChatGPT account means Low Risk Data only. If you'll pay for one tool, Claude Code is the one most of this track's activities use. If you want to try the idea at no cost with a visual app, use Antigravity with a personal Google account and public data only.
+
+Plans, quotas, and model names in this table change every few months. Prices are left out on purpose. Check the provider's page before buying anything.
+
+## Step 0: The terminal, in five minutes
+
+Skip this if you already use a terminal. If you'd rather not use one, all three tools also have a desktop app with the same agent inside it, so you can skip to [Step 2](#step-2-sign-in) after installing the app. The ideas in Steps 3–6 are the same.
+
+**Make a project folder first.** Put the project folder somewhere that holds only what this project needs, for example `Documents/ai-projects/crash-summary`. The agent can read everything in it.
+
+**Open a terminal in that folder:**
+
+- **Mac:** open **Terminal** (press ⌘-Space and type "Terminal"). Type `cd ` (with a space after it), drag the folder from Finder into the window, and press Return.
+- **Windows 11:** in File Explorer, open the folder, right-click an empty area, and choose **Open in Terminal**. This opens PowerShell in that folder.
+
+**Five commands cover most of what you need:**
+
+| Mac / Linux | Windows PowerShell | What it does |
+|---|---|---|
+| `pwd` | `pwd` | Show which folder you're in |
+| `ls` | `ls` or `dir` | List files in the folder |
+| `cd foldername` | `cd foldername` | Move into a folder |
+| `cd ..` | `cd ..` | Move up one folder |
+| `mkdir name` | `mkdir name` | Make a new folder |
+
+Folder names with spaces need quotes: `cd "AI for UH Course"`. Press **↑** to bring back the last command. **Ctrl-C** stops whatever is running.
+
+**Optional but strongly recommended: Git, your undo button.** Git keeps snapshots of your folder, so you can undo anything the agent changes. Run this once in the project folder:
+
+```bash
+git init
+git add -A
+git commit -m "Before the agent touched anything"
+```
+
+Before each task, commit again. If you don't like what the agent did, `git diff` shows exactly what changed, and `git restore .` puts the files back. Macs prompt you to install Git the first time you run it. On Windows, install [Git for Windows](https://git-scm.com/download/win), which Claude Code also recommends.
+
+## Step 1: Install
+
+Run the commands in your terminal. Each tool checks that it installed with a `--version` command. If a command fails, compare it with the official page linked under each tool, because install commands change.
+
+::: {.panel-tabset}
+
+### Claude Code
+
+Recommended native installer (updates itself):
+
+```bash
+# Mac, Linux, or WSL
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+```powershell
+# Windows PowerShell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Alternatives: `brew install --cask claude-code` (Mac), `winget install Anthropic.ClaudeCode` (Windows). Neither updates itself.
+
+Check: `claude --version`. If something looks wrong, `claude doctor` runs a diagnostic.
+
+Needs macOS 13+, Windows 10 (1809)+, or a recent Linux, plus 4 GB RAM and internet. On Windows, also install Git for Windows (Step 0).
+
+Prefer an app? Download the Claude **desktop app** from [claude.com/download](https://claude.com/download) and use its Code tab, or install the **Claude Code extension** in VS Code.
+
+Official guide: [code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)
+
+### Codex
+
+```bash
+# Mac or Linux
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+```
+
+```powershell
+# Windows PowerShell (then open a new PowerShell window)
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+```
+
+Alternatives: `brew install --cask codex` (Mac) or `npm install -g @openai/codex` (needs Node.js).
+
+Check: `codex --version`.
+
+Prefer an app? The **ChatGPT desktop app** (Mac, Windows, Linux) includes Codex, and there's a Codex extension for VS Code.
+
+Official guide: [Codex CLI docs](https://developers.openai.com/codex/cli)
+
+### Antigravity
+
+**Desktop app or IDE (easiest):** download the installer from [antigravity.google/download](https://antigravity.google/download) and run it. Works on macOS 13+, Windows 10/11, and Linux.
+
+**Terminal version (`agy`):**
+
+```bash
+# Mac or Linux
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+```
+
+```powershell
+# Windows PowerShell
+irm https://antigravity.google/cli/install.ps1 | iex
+```
+
+Check: `agy --version`.
+
+Google's older terminal tool, **Gemini CLI**, is now aimed at Gemini Code Assist business customers. Individuals are pointed to the Antigravity CLI instead.
+
+Official guide: [antigravity.google/docs](https://antigravity.google/docs/getting-started/)
+
+### Ollama (local models)
+
+Download the app for Mac or Windows from [ollama.com/download](https://ollama.com/download). On Linux:
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Check: `ollama --version`. [Step 7](#step-7-run-a-harness-on-a-local-open-model) explains how to connect it to a harness.
+
+:::
+
+**A note on `curl … | bash` and `irm … | iex`.** These lines download a script and run it right away. That's standard for these tools, but only run them from the official address. Never run one copied from a forum, a chat, or an email. That same habit protects you from fake install pages.
+
+## Step 2: Sign in
+
+Start the tool **from inside your project folder** and follow the browser prompt:
+
+| Tool | Start it | Sign-in |
+|---|---|---|
+| Claude Code | `claude` | Choose your Claude.ai account (Pro, Max, Team, Enterprise) or an Anthropic Console account with API credits. Change accounts later with `/login`. |
+| Codex | `codex` | Choose **Sign in with ChatGPT**. If Codex is turned on for your Drexel ChatGPT Edu account (only a few people have it so far), Edu's data terms apply. Otherwise, a personal ChatGPT sign-in means Low Risk Data only. An API key also works, billed per use, with some features missing. |
+| Antigravity | Open the app, or run `agy` | Sign in with a **personal** Google account. Drexel accounts are Microsoft-based, so they won't work here. |
+
+The first time it starts in a new folder, each tool asks whether you **trust** that folder. Say yes only for folders you created for this purpose.
+
+## Step 3: Your first session: look, don't touch
+
+Your first session should change nothing. You're checking that the tool works and seeing how it reads a folder.
+
+1. Put a few **public** files in your project folder. The activities below use Philadelphia's public crash data.
+2. Start the tool in that folder and ask:
+
+   > Look around this folder and tell me what's here: what each file is, how the data is structured, and anything that looks incomplete or odd. Don't change or create any files.
+
+3. Watch what it does. It lists files, opens them, maybe runs a command to count rows. Each of those is a **tool call**, and depending on your mode it may ask before running one.
+4. Ask a follow-up that needs it to read more closely:
+
+   > Which columns would I need to count pedestrian crashes by year? Show me the exact column names and a few example values.
+
+5. Leave: type `/exit` in Claude Code, or press **Ctrl-C** (twice if needed) in any of them.
+
+Typing `/` in any of the three tools lists its commands. That's the quickest way to learn a tool.
+
+## Step 4: Permissions: decide what it can do without asking
+
+This setting matters most for safety. Every harness has a range of modes, from "ask me before everything" to "do whatever you want." **Start cautious.** Give the agent more freedom only after you've watched it work, and only in a folder where a mistake costs nothing.
+
+| What it means | Claude Code | Codex | Antigravity |
+|---|---|---|---|
+| **Plan only.** Reads and proposes, changes nothing. | **Plan mode** | (ask it to plan; see Step 6) | **Plan** (CLI) |
+| **Ask before edits and commands.** The safest working mode. | **Default** (asks for permission) | **Ask for approval** (recommended start) | **Request Review** (app) / **default** (CLI) |
+| **Edits OK, ask before commands** | **Accept edits** | (custom) | **accept-edits** (CLI) |
+| **Mostly automatic.** Low-risk actions run without asking; risky ones are checked or blocked. | **Auto** | **Approve for me** | **Default** or **Auto** (app, sandboxed) / **auto** (CLI) |
+| **No limits.** Don't use these. | `bypassPermissions` | **Full access** | **Turbo** |
+
+**How to switch:**
+
+- **Claude Code:** press **Shift+Tab** to cycle modes, and the current mode shows under the input box. `/permissions` lists what's always allowed or denied. Recent versions start in **Auto** mode, so if you want to be asked about everything while you learn, cycle to the default mode, or start with `claude --permission-mode plan`.
+- **Codex:** type `/permissions` and choose. **Ask for approval** is OpenAI's recommended start: Codex can edit inside your project folder and asks before anything else.
+- **Antigravity:** in the app, choose a permission preset in settings. **Default** runs commands inside a sandbox and asks before anything outside it. In the CLI, press **Shift+Tab** to cycle `auto → plan → default → accept-edits`.
+
+**When it asks, read the request.** Approving without reading defeats the point. Look at *which* file it wants to change and *what* command it wants to run. "Yes, and don't ask again for this command" is fine for something harmless like running your own script. Don't give a blanket yes to anything that deletes, moves files outside the folder, installs software, or touches the internet.
+
+**Never give an agent passwords, API keys, or access tokens**, and keep them out of the project folder. If a task truly needs a token (for example, the Canvas API in a practice course), put it in an environment variable on your own computer, as [Setting Up Your Course with AI](course-setup-canvas.qmd) shows.
+
+## Step 5: Context: what the agent knows when it starts
+
+A fresh session knows nothing about you, your project, or your rules. It learns from three places, which you control: an **instruction file**, the **folder**, and the **conversation**. The ideas here are the same as in [Context Engineering](context-engineering.qmd). The difference is that a harness lets you store them in files.
+
+### 5a. The project instruction file
+
+Each harness reads a plain-text Markdown file at the start of **every** session in that folder:
+
+| Tool | File it reads | Make a first draft with |
+|---|---|---|
+| Claude Code | `CLAUDE.md` in the project folder (or `.claude/CLAUDE.md`). If there's no `CLAUDE.md`, it reads `AGENTS.md`. Personal rules for all projects go in `~/.claude/CLAUDE.md`. | `/init` |
+| Codex | `AGENTS.md`, from the project root down to the folder you started in. Personal rules: `~/.codex/AGENTS.md` | `/init` |
+| Antigravity | `AGENTS.md` or `GEMINI.md` (also `.agents/rules/*.md`). Personal rules: `~/.gemini/AGENTS.md` | Write it yourself, or ask the agent to |
+
+**Using more than one tool? Write one `AGENTS.md`.** All three read it. If you also want Claude-only notes, create a `CLAUDE.md` with the line `@AGENTS.md` at the top. That imports the shared file, and you add Claude-specific lines below it.
+
+**What goes in it.** Short, specific, durable facts. Not a manual. Anthropic suggests keeping it under about 200 lines, and the shorter it is, the more reliably each line is followed. A good starting template for a public health project:
+
+```markdown
+# Project: Pedestrian crash summary (Philadelphia, public data)
+
+## What this is
+Descriptive summary of pedestrian crashes 2020–2024 for a city council brief.
+Audience: non-technical. Output: one table + one chart + a 150-word summary.
+
+## Data rules
+- Public data only. Never add, request, or fetch identifiable data.
+- data/raw/ is READ-ONLY. Never edit, overwrite, or delete files there.
+  Write cleaned data to data/clean/.
+
+## Folder layout
+- data/raw/       original downloads (crashes.csv)
+- data/clean/     anything derived
+- docs/           codebook.md, reference documents
+- scripts/        R scripts, numbered in run order
+- outputs/        tables, figures, drafts
+
+## How we work
+- Use R (tidyverse). Each script must run top to bottom on its own.
+- Before writing code, say which columns and filters you'll use and why.
+- After any analysis change, re-run the script and report the counts.
+- Flag any count that changes by more than 5% from the previous run.
+- If a variable's meaning is unclear, check docs/codebook.md, then ask me.
+  Don't guess.
+
+## Definitions
+- "Pedestrian crash" = PED_COUNT > 0.
+- Years are crash years (CRASH_YEAR), not report years.
+```
+
+**Tips:**
+
+- **Write rules as instructions, not descriptions.** "Never edit data/raw/" works better than "data/raw contains raw data."
+- **Put definitions here.** Your outcome definitions, inclusion criteria, and abbreviations are exactly what the model would otherwise guess.
+- **Add a rule each time you correct it twice.** If you've corrected the same thing in two sessions, that correction belongs in the file.
+- **`/init` gives you a first draft,** not a finished file. Edit it down.
+- **Rules in the file aren't guarantees.** The model usually follows them but can miss one. For anything that truly mustn't happen (overwriting raw data), also rely on permission mode, Git, and file permissions. [Building AI Agents](building-agents.qmd) covers enforcing guardrails in code.
+
+### 5b. The folder: documents it can read
+
+The agent reads files only when it decides they're relevant or you point it to them. Make the right files easy to find:
+
+- **Put reference documents inside the project folder,** for example a codebook, the protocol's analysis section, a style guide, or the funder's formatting rules. Keep them in `docs/` and mention that folder in the instruction file.
+- **Plain text beats PDFs and Word files.** Agents read `.md`, `.txt`, `.csv`, and code files directly and reliably. They can often read PDFs and `.docx` too, but tables and formatting get garbled. For a document you'll use more than once, convert it once to Markdown and check the result. You can ask the agent to do the conversion, then spot-check the tables.
+- **Point at files by name.** In Claude Code and Codex, type `@` and start typing a file name to attach it to your prompt (`@docs/codebook.md`). In any tool you can just write the path.
+- **Give it a README.** One short `docs/README.md` describing what each file is saves the agent from opening everything to find out, which also saves context.
+- **Leave out anything it shouldn't see.** Everything in the folder can be read, so leave out drafts with sensitive content, old versions that contradict the current one, and anything above Low Risk. Being in the folder is enough for it to be read.
+
+### 5c. The conversation: the context window
+
+Everything in the session counts toward a fixed **context window**: your messages, the instruction file, every file it opened, every command's output. As it fills, the model gets slower, costs more, and starts losing track of early details. Most failures in long sessions are context problems.
+
+| To… | Claude Code | Codex | Antigravity |
+|---|---|---|---|
+| See how full it is | `/context` | `/status` | shown in the app |
+| Start fresh, same folder | `/clear` | start a new session | new conversation |
+| Summarize and continue | `/compact` (add focus: `/compact keep the variable definitions`) | type `/` to find it | handled automatically |
+| Pick up a past session | `/resume` | type `/` to find it | conversation history in the app |
+
+**Habits that help:**
+
+- **One task per session.** When you finish a task and move to an unrelated one, `/clear` (or start a new session). The instruction file reloads automatically, so you lose nothing that matters.
+- **Write a handoff note before clearing.** For multi-session work, ask: *"Write what we did, what's left, and any decisions we made to `docs/progress.md`."* Next session: *"Read `docs/progress.md` and continue."*
+- **Don't let it read huge files whole.** Ask for `head`, a row count, or a summary instead of opening a 500 MB CSV.
+- **If it starts repeating mistakes or forgetting rules, clear and restart** rather than arguing with it.
+
+## Step 6: Working with it effectively
+
+The habits that make harness work go well look a lot like good supervision of a new research assistant.
+
+**1. Plan before it acts.** For anything bigger than a one-line change, have it plan first. In Claude Code use **Plan mode** (Shift+Tab). In any tool, say:
+
+> Before you change anything, write a short plan: which files you'll read, what you'll create or change, and how you'll check the result. Wait for my OK.
+
+Read the plan carefully. This is where wrong assumptions are cheapest to catch ("I'll treat missing values as zero").
+
+**2. State what "done" means and how to check it.** The agent's strength is that it can verify. Tell it how:
+
+> Done means: the script runs from a clean start with no errors, the 2020–2024 totals match the per-year rows, and you report the pedestrian count for each year.
+
+**3. Keep tasks small.** "Clean the data, run the models, and write the results" invites errors that hide inside each other. Do one step, review it, commit it, then do the next.
+
+**4. Review every change.** Read the diff it shows you before approving. In the terminal, run `git diff` (Claude Code lets you run a shell command from inside the session by starting a line with `!`, e.g. `! git diff`). Then commit what you accept: `git add -A && git commit -m "Clean step done"`.
+
+**5. Interrupt early.** If it heads the wrong way, press **Esc** (Claude Code) or **Ctrl-C** and redirect it. Don't wait for it to finish a wrong path. Claude Code also keeps checkpoints: press **Esc twice** on an empty prompt to rewind code and conversation to an earlier point. Git is still your main undo, because it works in every tool.
+
+**6. Make it show its evidence.** Ask *"Show me the exact rows that changed"* or *"Run it again and paste the output."* Don't accept *"I've fixed it."* The [Verifying AI Output](verifying-output.qmd) topic goes deeper.
+
+**7. Ask it to explain.** *"Explain what this script does, line by line, as if to a public health master's student."* If you can't explain the result to a colleague, you can't sign off on it.
+
+**Prompt patterns that work well in a harness:**
+
+| Pattern | Example |
+|---|---|
+| Orient | "Read `docs/README.md` and the scripts folder. Summarize the pipeline in 5 bullets before we start." |
+| Constrain | "Only edit `scripts/02_clean.R`. Don't touch anything in data/raw/." |
+| Verify | "After the change, re-run the script and show the row counts before and after." |
+| Ask, don't guess | "If any column's meaning is unclear, stop and ask me instead of assuming." |
+| Compare | "Do it two ways (complete-case and imputed) and show me how the estimates differ." |
+| Hand off | "Summarize what we did and what's left in `docs/progress.md`." |
+
+**Things to avoid:**
+
+- Starting a session in your home folder, Desktop, or a synced folder with real data
+- Choosing "don't ask again" for commands you haven't read
+- Letting it install packages, call web APIs, or push to GitHub without you watching
+- Accepting numbers you haven't checked against the source
+- Running one long session for an entire project
+
+## Step 7: Run a harness on a local open model
+
+You can run the same harness against an open model on your own computer, using **Ollama**. Ollama downloads and runs open models such as Google's **Gemma**, Alibaba's **Qwen**, and OpenAI's **gpt-oss**. Reasons to do this: it costs nothing per use, the prompts stay on your machine, and it works offline. The tradeoff is that local models are noticeably weaker at agent work, which takes many careful tool calls in a row, and they're slower on a typical laptop.
+
+**What you need.** Ollama suggests at least **8 GB of free graphics memory, or a Mac with Apple silicon and enough unified memory.** Agent work needs much more than chat because of the long context. Ollama's guidance for coding agents is a context length of **at least 64,000 tokens**. By default, Ollama uses only 4,000 tokens on machines with less than 24 GB of graphics memory, so you must raise it:
+
+- **In the Ollama app:** Settings → move the context-length slider to 64k or more.
+- **From the terminal:** `OLLAMA_CONTEXT_LENGTH=64000 ollama serve`
+
+Run `ollama ps` while a model is loaded. The PROCESSOR column shows whether it's running on your GPU (fast) or spilling onto the CPU (slow).
+
+**Connect it.** Ollama can start a harness already pointed at a local model, and install the harness if needed:
+
+```bash
+ollama launch claude     # Claude Code, using a local model
+ollama launch codex      # Codex, using a local model
+```
+
+Or start Codex directly with an open model: `codex --oss -m gpt-oss:120b`. Pick a model size your machine can hold. Larger models need far more memory. Ollama's [Claude Code](https://docs.ollama.com/integrations/claude-code) and [Codex](https://docs.ollama.com/integrations/codex) pages list current recommended models. Model names change often (for example `gemma4`, `qwen3.5`, `gpt-oss`), so check the [Ollama library](https://ollama.com/library) for current names and sizes.
+
+**Watch for "cloud" models.** Ollama also offers hosted models whose names end in `:cloud`. Those run on Ollama's servers, not your computer, so your prompts leave your machine. Use them only for Low Risk data.
+
+**Set expectations.** Run the same small task on a local model and on a cloud model (Activity 4). Local models often lose track in multi-step tasks, misuse tools, or claim to have done something they didn't. They're useful for simple, well-specified tasks on data that shouldn't leave your computer, but **check with Drexel before treating "local" as approval for sensitive data.** For more on local models, including choosing between local and cloud, see [Local Models via Ollama](local-models-ollama.qmd).
+
+## Practice activities
+
+All activities use public data: Philadelphia's [Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1). Use any harness. The steps name Claude Code's commands, and the tables above give the others.
+
+```{=html}
+<details class="activity"><summary>Activity 1 · Novice — Install, sign in, and look around (no changes)</summary>
+```
+
+**Time** ~20 min · **Tools** Claude Code, Codex, or Antigravity
+
+**Goal.** Get a harness running and see how it reads a folder, without letting it change anything.
+
+**Setup.** Make a folder named `crash-summary` with a `data/raw/` folder inside it. Save the crash CSV there as `crashes.csv`. Install your chosen tool (Step 1) and, if you can, run `git init` and make a first commit (Step 0).
+
+**Steps.**
+
+1. Open a terminal in `crash-summary` and start the tool (`claude`, `codex`, or `agy`, or open the folder in the Antigravity app). Sign in and trust the folder.
+2. Switch to the most cautious mode: **Plan mode** in Claude Code, **Plan** in the Antigravity CLI, or in Codex start with *"Don't change any files in this session."*
+3. Ask the orientation prompt from Step 3. Then:
+
+   > How many rows are there, and which years does the file cover? Tell me how you checked.
+
+4. Watch each tool call. Note what it read and what commands it wanted to run.
+5. Type `/` and scan the command list. Find the commands for context usage and for clearing.
+
+**Expected result.** A description of the file and its columns, a row count, and a year range, with no new or changed files.
+
+**Check your work.** Run `git status` (or look in the folder). Nothing should have changed. Open the CSV yourself and check the year range it reported.
+
+**Common pitfalls.** Starting the tool in the wrong folder (check with `pwd`). Approving a command without reading it. On Windows, if `claude` isn't found after installing, open a new terminal window.
+
+**Stretch (optional).** Ask the same question in a second harness and compare how each one went about answering it.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="activity"><summary>Activity 2 · Novice — Write an instruction file and watch it work</summary>
+```
+
+**Time** ~20 min · **Tools** Claude Code, Codex, or Antigravity
+
+**Goal.** See the difference that a project instruction file makes, and make one file that works in every harness.
+
+**Setup.** The `crash-summary` folder from Activity 1.
+
+**Steps.**
+
+1. **Without an instruction file,** start a fresh session and ask:
+
+   > Count pedestrian crashes by year and save the result as a table.
+
+   Note what it decided for you: which column, which tool (R? Python?), where it saved the file, whether it touched `data/raw/`.
+
+2. Undo the changes (`git restore .` and delete any new files, or `git clean -n` to preview and `git clean -f` to remove them).
+3. Run `/init` (Claude Code or Codex) and read the draft. Then replace it with your own **`AGENTS.md`**, based on the template in Step 5a: your definitions, the read-only rule for `data/raw/`, the folder layout, and "Use R" (or Python).
+4. If you use Claude Code, also create `CLAUDE.md` containing only `@AGENTS.md`. (Claude Code reads `AGENTS.md` on its own when there's no `CLAUDE.md`, so this step only matters once you add Claude-specific notes.)
+5. Start a **fresh** session and ask the same question from step 1, word for word.
+
+**Expected result.** The second run follows your rules without being told: R, the `PED_COUNT > 0` definition, output saved to `outputs/`, and raw data untouched.
+
+**Check your work.** Ask: *"What rules are you following in this project?"* It should list your file's rules. Then check with `git status` that nothing in `data/raw/` changed.
+
+**Common pitfalls.** The file must be in the folder where you start the tool. Long, vague instruction files get followed loosely, so specific rules work better than general advice.
+
+**Stretch (optional).** Open the same folder in a second harness. It should follow the same `AGENTS.md`.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="activity"><summary>Activity 3 · Moderate — Plan, do, verify, commit</summary>
+```
+
+**Time** ~25 min · **Tools** Claude Code, Codex, or Antigravity
+
+**Goal.** Run a complete small task the way you'd supervise a research assistant: plan, approve, act, verify, review, commit.
+
+**Setup.** The `crash-summary` folder with your `AGENTS.md`. Commit first. Add a short `docs/codebook.md` (you can ask the agent to draft it from the column names, then check it against the city's data dictionary).
+
+**Steps.**
+
+1. In plan mode (or with "wait for my OK"), ask:
+
+   > Plan a script, scripts/01_ped_by_year.R, that produces a table of pedestrian crashes and pedestrian fatalities by year, 2020–2024, plus a simple bar chart, saved to outputs/. Say exactly which columns and filters you'll use, and how you'll check the numbers.
+
+2. Read the plan. Correct at least one thing, even if it's small ("Use the fatality column from the codebook, not your guess").
+3. Approve it and let it run, in **ask/approval** mode. Read each requested edit and command.
+4. When it says it's done, ask it to prove it:
+
+   > Re-run the script from a clean session and show the output. Then independently check the 2022 count with a one-line command.
+
+5. Review with `git diff` (or `! git diff`), then commit.
+6. Ask it to write a handoff note to `docs/progress.md`, then `/clear`, and start a new task from that note: a 150-word plain-language summary for a council member.
+
+**Expected result.** A working script, a table, a chart, a verified count, a commit you reviewed, and a handoff note that let a fresh session continue.
+
+**Check your work.** Filter the CSV yourself (spreadsheet or one line of R) for one year. Does it match?
+
+**Common pitfalls.** Approving the plan without reading it. Letting it "fix" a count by changing the definition. Asking for everything in one prompt.
+
+**Stretch (optional).** Add a rule to `AGENTS.md` that it must report row counts before and after every filter, and see whether the next task follows it.
+
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="activity"><summary>Activity 4 · Advanced — Same task, local open model</summary>
+```
+
+**Time** ~30 min (plus download time) · **Tools** Ollama + Claude Code or Codex
+
+**Goal.** See what changes when the harness runs on an open model on your own computer.
+
+**Setup.** Install Ollama (Step 1). Set the context length to at least 64k (Step 7). Pull a model your machine can handle. Ollama's integration pages list current suggestions, and smaller Gemma or Qwen models are a reasonable start on a laptop. Copy the `crash-summary` folder as it was after Activity 2 (before Activity 3).
+
+**Steps.**
+
+1. In the copied folder, run `ollama launch claude` (or `ollama launch codex`) and choose your model.
+2. Give it exactly the same plan request as Activity 3, step 1.
+3. Let it work, in ask mode. Note: Did it follow `AGENTS.md`? Did its tool calls work? How long did it take? Did it claim something it hadn't done?
+4. Run `ollama ps` during the task to see whether the model is on the GPU or the CPU.
+5. Compare its script and counts with the ones from Activity 3.
+
+**Expected result.** A side-by-side comparison: where the local model was good enough, and where it fell short (usually multi-step planning, following rules, and checking its own work).
+
+**Check your work.** The counts are either right or wrong, so check them against the CSV yourself.
+
+**Common pitfalls.** Leaving the default 4k context (the agent forgets its instructions almost at once). Choosing a model too big for your memory, so everything crawls. Picking a `:cloud` model and assuming the work is local.
+
+**Stretch (optional).** Write three sentences on when you'd choose local over cloud for your own work. Compare them with the decision framework in [Local Models via Ollama](local-models-ollama.qmd).
+
+```{=html}
+</details>
+```
+
+## Quick reference
+
+| | Claude Code | Codex | Antigravity CLI |
+|---|---|---|---|
+| Start | `claude` | `codex` | `agy` |
+| List commands | `/` | `/` | `/` |
+| Change mode | Shift+Tab, `/permissions` | `/permissions` | Shift+Tab |
+| Draft instruction file | `/init` → `CLAUDE.md` | `/init` → `AGENTS.md` | write `AGENTS.md` / `GEMINI.md` |
+| Context used | `/context` | `/status` | in the app |
+| Fresh start | `/clear` | new session | new conversation |
+| Switch model | `/model` | `/model` | in settings |
+| Attach a file | `@path` | `@path` | write the path |
+| Run a shell command | `! command` | (ask it) | (ask it) |
+| Review changes | `git diff` | `/review`, `git diff` | Ctrl+R (review), `/diff` |
+| Stop it | Esc | Ctrl-C | Ctrl-C |
+| Quit | `/exit` | Ctrl-C | Ctrl-C |
+
+## Troubleshooting
+
+- **"command not found" right after installing.** Close the terminal and open a new one. If it still fails, run the official installer again and read its last lines, which often tell you to add a folder to your PATH.
+- **Windows: odd errors running commands in Claude Code.** Install Git for Windows, then open a new terminal.
+- **It can't find a file you know exists.** Run `pwd` to check where you started the tool. It only sees that folder and the ones below it.
+- **It ignores your instruction file.** Check that the file name is exact (`CLAUDE.md`, `AGENTS.md`) and that it's in the folder where you started. Shorten the file, and make the rule it missed specific and imperative.
+- **It's getting confused or slow late in a session.** Check context use (`/context`), write a handoff note, then clear.
+- **You hit a usage limit.** Plans have rolling limits. Wait for the reset, use a smaller model for simple work, or keep sessions shorter.
+- **The local model is very slow.** Check `ollama ps`. If it says CPU, use a smaller model or a shorter context.
+
+## Check your readiness
+
+Answer these, then check. Your score suggests whether to dive in or reread the steps first.
+
+<div class="readiness-quiz">
+<script type="application/json" class="quiz-data">
+{"questions": [{"q": "What does a harness add to a chat model?", "options": ["Tools to read files, run commands, and check results in a loop, with permissions", "A smarter model", "Unlimited data approval", "A nicer chat window"], "answer": 0, "explain": "The model is the same kind; the harness adds tools, a loop, context files, and permissions."}, {"q": "Where should you start a harness session?", "options": ["In a project folder holding only what that task needs", "In your home folder so it can find everything", "On your Desktop", "Anywhere; it only reads what you paste"], "answer": 0, "explain": "It can read everything in the folder you start in; the folder is the boundary."}, {"q": "You use Claude Code and Codex on the same project. The simplest shared instruction file is…", "options": ["AGENTS.md (with a CLAUDE.md that imports it, if needed)", "Two unrelated files you keep in sync by hand", "README.md", "None; paste the rules each time"], "answer": 0, "explain": "Codex and Antigravity read AGENTS.md; Claude Code reads it too, or imports it with @AGENTS.md."}, {"q": "Late in a long session the agent starts forgetting your rules. Best move?", "options": ["Write a handoff note, clear, and restart", "Repeat the rules louder", "Switch to full-access mode", "Keep going; it will recover"], "answer": 0, "explain": "That's a full context window. A fresh session reloads the instruction file."}, {"q": "Running a harness on a local Ollama model means…", "options": ["Prompts stay on your machine, but the model is weaker, and local still isn't automatically approved for sensitive data", "It's approved for PHI", "It's always faster", "You no longer need to review its work"], "answer": 0, "explain": "Local changes where data goes, not Drexel's classification. And smaller models need more checking, not less."}]}
+</script>
+</div>
+
+## Recommended readings
+
+- [**Claude Code: Quickstart**](https://code.claude.com/docs/en/quickstart) and [**Best practices for agentic coding (Anthropic)**](https://www.anthropic.com/engineering/claude-code-best-practices): the explore, plan, code, commit workflow.
+- [**Effective Context Engineering for AI Agents (Anthropic)**](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): why the context window is the scarce resource.
+- [**Custom instructions with AGENTS.md (OpenAI Codex docs)**](https://developers.openai.com/codex/guides/agents-md): how Codex layers instruction files.
+- [**Antigravity: Getting started**](https://antigravity.google/docs/getting-started/) and [**Rules**](https://antigravity.google/docs/rules/).
+
+## Useful resources
+
+- [Claude Code docs](https://code.claude.com/docs): [setup](https://code.claude.com/docs/en/setup), [memory and CLAUDE.md](https://code.claude.com/docs/en/memory), [permission modes](https://code.claude.com/docs/en/permission-modes), [commands](https://code.claude.com/docs/en/commands)
+- [Codex CLI docs](https://developers.openai.com/codex/cli): install, sign-in, permissions
+- [Antigravity docs](https://antigravity.google/docs/getting-started/): [permissions](https://antigravity.google/docs/permissions/), [plans](https://antigravity.google/docs/plans/), [models](https://antigravity.google/docs/models/)
+- [Ollama](https://ollama.com): [Claude Code integration](https://docs.ollama.com/integrations/claude-code), [Codex integration](https://docs.ollama.com/integrations/codex), [context length](https://docs.ollama.com/context-length), [model library](https://ollama.com/library)
+- [agents.md](https://agents.md): the shared instruction-file convention many tools read
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools): approved tools and data levels
+
+---
+
+## Navigate
+
+**Next in this track:** [Creating & Using Skills](creating-skills.qmd)
+
+**Related topics:** [Context Engineering](context-engineering.qmd) · [Coding with AI](coding-with-ai.qmd) · [Local Models via Ollama](local-models-ollama.qmd) · [MCP & Connecting AI to Data & Tools](mcp-connecting-tools.qmd)
+
+::: {.callout-warning}
+## Data rules
+Claude Code and Antigravity are not Drexel-supported: **Low Risk Data only.** Codex follows ChatGPT Edu's terms only for the few people Drexel has turned it on for, signed in through the Edu workspace. Otherwise, Low Risk only. A local model keeps data on your computer, but that doesn't make it approved for sensitive data. Everything in the folder you start in can be read. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+:::
+
+{{< include /_feedback-track.qmd >}}

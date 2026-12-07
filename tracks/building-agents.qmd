@@ -135,7 +135,7 @@ Community Sidewalk Assessment,PCORI,Engagement Award,2026-08-01,Engagement plan 
 
 **Goal.** Rebuild the Grant Deadline Tracker so at least one guardrail is enforced by code — a function that literally cannot break the rule — and compare that to the instruction-only guardrails from Activity 2.
 
-**Setup.** Claude Code installed and running in a terminal, in an empty folder. Save the same CSV from Activities 1–2 as `grants.csv` (with the updated deadlines you set in Activity 1):
+**Setup.** Claude Code installed and running in a terminal, in an empty folder (new to it? see [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd)). Save the same CSV from Activities 1–2 as `grants.csv` (with the updated deadlines you set in Activity 1):
 
 ```
 grant,agency,mechanism,deadline,documents_required

@@ -3,7 +3,7 @@ title: "Technical & Agentic Track"
 ---
 
 ::: {.topic-badges}
-Self-paced track · 7 topics · moderate → advanced
+Self-paced track · 8 topics · novice → advanced
 :::
 
 [← All self-paced tracks](../tracks.qmd){.track-back}
@@ -20,6 +20,7 @@ Go beyond chat: package reusable instructions, run multi-step and looped tasks, 
 
 | # | Topic | Level | You'll be able to… |
 |---|-------|-------|--------------------|
+| 0 | [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd) **(start here)** | [Novice]{.level-badge .level-novice} | Install Claude Code, Codex, or Antigravity; set permissions, context files, and good habits; optionally run it on a local model |
 | 1 | [Creating & Using Skills](creating-skills.qmd) | [Moderate]{.level-badge .level-moderate} | Package a repeated task once and reuse or share it |
 | 2 | [Context Engineering](context-engineering.qmd) | [Moderate]{.level-badge .level-moderate} | Give a model the right context so it stays on task |
 | 3 | [Building AI Agents with Natural Language](building-agents.qmd) | [Moderate]{.level-badge .level-moderate} | Assemble an assistant from instructions and tools — no coding |

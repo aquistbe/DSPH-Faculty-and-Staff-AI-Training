@@ -117,7 +117,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 **Next in this track:** [RAG & Knowledge Bases over Your Documents](rag-knowledge-bases.qmd)
 
-**Related topics:** [RAG & Knowledge Bases over Your Documents](rag-knowledge-bases.qmd) · [Data Security & Classification Deep-Dive](data-security-classification.qmd)
+**Related topics:** [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd) (run Claude Code or Codex on a local model) · [RAG & Knowledge Bases over Your Documents](rag-knowledge-bases.qmd) · [Data Security & Classification Deep-Dive](data-security-classification.qmd)
 
 ::: {.callout-warning}
 ## Data rules

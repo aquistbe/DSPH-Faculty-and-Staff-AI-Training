@@ -110,7 +110,7 @@ Duration: ~19 minutes | Format: Hands-on, choose your track. Use non-sensitive c
 
 #### Track C --- Agentic tools (optional: Claude Code, Codex, or the Claude desktop app)
 
-For people who already use one of these. Work in a folder that holds **only** course materials: no rosters, grades, or student work.
+For people who already use one of these (to set one up, see [Getting Started with AI Agent Harnesses](tracks/agent-harnesses-getting-started.qmd)). Work in a folder that holds **only** course materials: no rosters, grades, or student work.
 
 1. **Build Canvas pages as HTML.** Put your session plan in the folder and ask:
 
