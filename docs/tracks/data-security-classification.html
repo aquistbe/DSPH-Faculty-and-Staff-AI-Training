@@ -236,12 +236,55 @@ ul.task-list li input[type="checkbox"] {
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>Every AI decision starts with one question: how sensitive is this data, and is this tool approved for it? Drexel publishes which tools may be used with which data levels. Identifiable records, PHI, protected student data, and contract material have strict limits.</p>
+<p>Drexel sorts data into four levels (<a href="https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082/Data-Classification-Levels">Data Classification Levels</a>; Drexel marks the scheme as interim):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Examples</th>
+<th>AI tools</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Low Risk</strong></td>
+<td>Public information, published reports, public datasets</td>
+<td>Any tool, including consumer tools</td>
+</tr>
+<tr class="even">
+<td><strong>Moderate Risk</strong></td>
+<td>FERPA-protected student information, personnel records, coursework</td>
+<td>Copilot, or Adobe’s AI tools (Acrobat AI Assistant, Express) for documents; not ChatGPT Edu, not consumer tools</td>
+</tr>
+<tr class="odd">
+<td><strong>High Risk</strong></td>
+<td>PHI, Social Security numbers, human research data, export-controlled data</td>
+<td>Copilot only, within your IRB protocol, data use agreement, and sponsor terms</td>
+</tr>
+<tr class="even">
+<td><strong>Restricted</strong></td>
+<td>Data that must stay off Drexel’s network</td>
+<td><strong>No AI tool, ever</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The short version for Drexel’s main tools (<a href="../tools.html">Tools &amp; Access</a> has the full table):</p>
+<ul>
+<li><strong>Copilot</strong> (Copilot Premium, or Copilot Chat signed in with your Drexel account): approved up to <strong>High Risk Data</strong>. Drexel has an enterprise agreement with Microsoft, and the rule of thumb is: anything you can store in your Drexel OneDrive can go into Copilot. Never Restricted data. IRB protocols, data use agreements, and sponsor terms still apply.</li>
+<li><strong>ChatGPT Edu</strong>: fine for everyday Drexel work, but <strong>no PHI or other High Risk data, no restricted data, and no FERPA-protected student records</strong> (grades, student work tied to names, advising notes). Directory information not marked confidential is OK.</li>
+<li><strong>Consumer tools</strong> (Claude, personal ChatGPT, Gemini, and similar): <strong>Low Risk Data only.</strong></li>
+</ul>
 <p>When a tool isn’t cleared for your data, the move is to de-identify, use synthetic data, or switch to an approved tool — not to make an exception.</p>
 </section>
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Novice — Classify and match</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Drexel AI Tools page + ChatGPT Edu</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Drexel AI Tools page + Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)</p>
 <p><strong>Goal.</strong> Map your data to the right tools.</p>
 <p><strong>Setup.</strong> Use these three data scenarios that span DSPH roles:</p>
 <table class="caption-top table">
@@ -272,20 +315,20 @@ ul.task-list li input[type="checkbox"] {
 </table>
 <p><strong>Steps.</strong></p>
 <ol type="1">
-<li><p>For each scenario, classify the data sensitivity (Public / Low Risk / Moderate Risk / High Risk) and identify which Drexel-approved tools may be used. Check the <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>. (Drexel’s <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082">interim classification scheme</a> also defines a fourth, stricter <strong>Restricted</strong> tier for data requiring non-networked storage — none of the AI tools here are approved for it.)</p></li>
+<li><p>For each scenario, classify the data sensitivity (Low / Moderate / High Risk / Restricted, using the table above) and identify which Drexel-approved tools may be used. Check the <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p></li>
 <li><p>Sanity-check with AI:</p>
 <blockquote class="blockquote">
 <p>I have these three data scenarios. For each, tell me the likely data classification and which Drexel-approved AI tools are appropriate. Scenario 1: De-identified crash data (intersection ID, date, time, severity, age band, weather — no names or exact addresses). Scenario 2: A student email mentioning GPA and academic probation status. Scenario 3: A draft NIH budget with personnel names, effort, and salaries.</p>
 </blockquote></li>
 <li><p>Compare the AI’s answer to your own classification. Flag any disagreement and resolve it using the official policy, not the AI’s guess.</p></li>
 </ol>
-<p><strong>Expected result.</strong> A completed classification for all three scenarios, with the tool(s) allowed for each. The crash data is likely Low Risk (de-identified, no FERPA/HIPAA data); the student email contains FERPA-protected records (Moderate or High Risk — ChatGPT Edu may be acceptable but check policy); the budget with names and salaries is at least Moderate Risk.</p>
+<p><strong>Expected result.</strong> A completed classification for all three scenarios, with the tool(s) allowed for each. The crash data is likely Low Risk (de-identified, no FERPA/HIPAA data); the student email contains FERPA-protected student information (Moderate Risk), so it belongs in <strong>Copilot</strong> (Copilot Premium, or Copilot Chat signed in with your Drexel account), <strong>not ChatGPT Edu</strong>; the budget with names and salaries is personnel information (Moderate Risk), so Copilot again, not ChatGPT Edu.</p>
 <p><strong>Check your work.</strong> Verify against Drexel’s official AI Tools page, not the AI’s guess. The AI may under-classify.</p>
 <p><strong>Common pitfalls.</strong> “It’s probably fine” isn’t a classification. Student records (FERPA) and personnel data are commonly under-classified. When unsure, treat data as more sensitive.</p>
 <p><strong>Stretch (optional).</strong> Write your team’s one-page “what goes where” cheat sheet covering the five most common data types you handle.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Novice — Substitute safely</summary>
-<p><strong>Time</strong> ~12 min · <strong>Tools</strong> ChatGPT Edu (fabricated data only)</p>
+<p><strong>Time</strong> ~12 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) (fabricated data only)</p>
 <p><strong>Goal.</strong> Make sensitive data safe for a given tool.</p>
 <p><strong>Setup.</strong> Use this fabricated patient-encounter table:</p>
 <table class="caption-top table">
@@ -570,6 +613,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -582,10 +631,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

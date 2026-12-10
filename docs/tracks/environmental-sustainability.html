@@ -222,7 +222,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="topic-badges">
-<p><span class="level-badge level-novice">Novice</span> · <strong>Governance, Ethics &amp; Equity</strong> track · ~45 min hands-on + readings and quiz</p>
+<p><span class="level-badge level-novice">Novice</span> · <strong>Governance, Ethics &amp; Equity</strong> track · ~45 min hands-on (plus an optional 35-min advanced activity) + readings and quiz</p>
 </div>
 <p><a href="../tracks/governance-ethics.html" class="track-back">← Back to the Governance, Ethics &amp; Equity track</a></p>
 <p><em>AI has a physical footprint — understand it and make proportionate choices.</em></p>
@@ -238,7 +238,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>AI runs on data centers that consume electricity and water at scale. The footprint is real and growing, and it’s an environmental-health issue squarely in DSPH’s wing. Awareness doesn’t mean abstention — it means proportion.</p>
+<p>AI runs on data centers that consume electricity and water at scale. The footprint is real and growing, and it’s an environmental-health issue squarely in DSPH’s wheelhouse. Awareness doesn’t mean abstention — it means proportion.</p>
 <p>It’s also a topic where the public numbers are a mess. Depending on the source, “how much energy does one AI query use” gets answered anywhere from about a tenth of a watt-hour to several watt-hours — a 30x spread — because sources disagree on what to count (chip only vs.&nbsp;the whole data center, a short answer vs.&nbsp;a long one, whether to fold in the one-time cost of training the model). The honest answer is a range with sources, not a single confident number. That’s also the more useful thing to model for students: this is a case where “I don’t know exactly, but here’s the defensible range and why it’s a range” is the correct scholarly answer, not a cop-out.</p>
 <p>Right-sizing is the practical lever: use the smallest model that does the job, avoid wasteful re-runs, and reserve heavy compute for tasks that warrant it.</p>
 <p>Right-sizing matters most for agentic work, where the model runs for hours and launches its own experiments rather than answering one question. In July 2026 METR proposed a metric it calls the <a href="https://metr.org/blog/2026-07-21-expenditure-horizon/"><em>expenditure horizon</em></a>: the dollar amount at which an AI agent’s progress on a task equals what a human researcher achieves for the same spend. On a hard ML-engineering benchmark, the best model tested crossed at about $3,300 — roughly comparable to a person. The energy accounts are not comparable at that point. A dollar spent on GPU time buys on the order of 15x more electricity than a dollar spent on someone’s hours, so a task where AI and a person cost the same can still differ by an order of magnitude in kilowatt-hours. Cost parity and energy parity are different thresholds, and the metrics the field is building measure the first one.</p>
@@ -251,19 +251,19 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Novice — Right-size a task</summary>
-<p><strong>Time</strong> ~12 min · <strong>Tools</strong> ChatGPT Edu (model picker)</p>
+<p><strong>Time</strong> ~12 min · <strong>Tools</strong> Copilot Premium (model menu); no Premium? ChatGPT Edu (model picker)</p>
 <p><strong>Goal.</strong> Use the smallest model that does the job.</p>
-<p><strong>Setup.</strong> Use this abstract (approximately 200 words) for the right-sizing comparison:</p>
+<p><strong>Setup.</strong> Use this short abstract (<strong>fabricated for practice</strong>, so don’t cite it) for the right-sizing comparison:</p>
 <blockquote class="blockquote">
-<p><strong>Built environment and pedestrian injury severity: A multi-level analysis of 12,400 crashes in Philadelphia, 2017–2023.</strong> We examined the association between built-environment features and pedestrian crash severity using a multilevel logistic regression framework. Crash records from PennDOT were geocoded and linked to road-segment characteristics (lane count, speed limit, presence of sidewalks, crosswalk markings, and lighting) and census-tract-level variables (population density, median income, percent non-white). Severe injuries (KSI: killed or seriously injured) were modeled as the outcome. Roads with ≥4 lanes had 2.3 times the odds of KSI compared to 2-lane roads (95% CI: 1.8–2.9). Absence of marked crosswalks was associated with 1.7 times the odds of KSI (95% CI: 1.3–2.2). Tracts in the lowest income quartile had 40% higher KSI odds after adjusting for road features. A small-model approach (GPT-4o mini or equivalent) is adequate for summarizing and reformatting this kind of text; a frontier model adds little value for straightforward summarization tasks but consumes substantially more compute.</p>
+<p><strong>Built environment and pedestrian injury severity: A multi-level analysis of 12,400 crashes in Philadelphia, 2017–2023.</strong> We examined the association between built-environment features and pedestrian crash severity using a multilevel logistic regression framework. Crash records from PennDOT were geocoded and linked to road-segment characteristics (lane count, speed limit, presence of sidewalks, crosswalk markings, and lighting) and census-tract-level variables (population density, median income, percent non-white). Severe injuries (KSI: killed or seriously injured) were modeled as the outcome. Roads with ≥4 lanes had 2.3 times the odds of KSI compared to 2-lane roads (95% CI: 1.8–2.9). Absence of marked crosswalks was associated with 1.7 times the odds of KSI (95% CI: 1.3–2.2). Tracts in the lowest income quartile had 40% higher KSI odds after adjusting for road features.</p>
 </blockquote>
 <p><strong>Steps.</strong></p>
 <ol type="1">
-<li><p>Run this prompt on a <strong>smaller/faster model</strong> (e.g., GPT-4o mini or the non-default option in ChatGPT Edu):</p>
+<li><p>Run this prompt on a <strong>smaller/faster model</strong> (the lighter option in the model menu or picker; model names change often, so pick by description, not name):</p>
 <blockquote class="blockquote">
 <p>Summarize this abstract in 3 bullet points for a non-technical audience. Keep every number accurate.</p>
 </blockquote></li>
-<li><p>Run the same prompt on the <strong>largest available model</strong> (e.g., GPT-5.5).</p></li>
+<li><p>Run the same prompt on the <strong>largest available model</strong> (the most capable or “thinking” option).</p></li>
 <li><p>Compare using this checklist:</p>
 <table class="caption-top table">
 <thead>
@@ -304,9 +304,9 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> List your five most common AI tasks and estimate which need a frontier model vs.&nbsp;a smaller one. You may find that 70–80% of your daily use doesn’t require the largest model.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Novice — Connect AI's footprint to environmental health</summary>
-<p><strong>Time</strong> ~13 min · <strong>Tools</strong> a reading + ChatGPT Edu</p>
+<p><strong>Time</strong> ~13 min · <strong>Tools</strong> a reading + Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu)</p>
 <p><strong>Goal.</strong> Frame AI’s resource use as a DSPH-relevant issue.</p>
-<p><strong>Setup.</strong> Read one source on data-center energy or water use (in your DSPH Readings folder).</p>
+<p><strong>Setup.</strong> Read one source on data-center energy or water use (from the Recommended readings below, also in the shared OneDrive folder <strong>Staff Faculty AI Workshop → Reading Material</strong>).</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Note the key figures (energy, water).</p></li>
@@ -346,8 +346,8 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Why this dataset.</strong> Epoch AI tracks individual AI data centers — 78 sites, roughly 12.1 GW of current IT power capacity — built up from satellite imagery, construction permits, and company statements, and released under a Creative Commons Attribution license. It is the only open, facility-level, AI-specific dataset available. Note what it does <em>not</em> contain: any estimate of energy consumed, or any utilization assumption. Epoch stops at capacity deliberately, because the utilization assumption is where the disagreement actually lives.</p>
 <p><strong>Setup.</strong> Download the starter script for your language and run it. Both scripts print the column names first — check them against what the code expects before trusting any output, since Epoch revises the schema as the database grows.</p>
 <ul>
-<li>R: <code>epoch_ai_capacity.R</code></li>
-<li>Stata: <code>epoch_ai_capacity.do</code></li>
+<li>R: <a href="../demo-materials/epoch_ai_capacity.R"><code>epoch_ai_capacity.R</code></a></li>
+<li>Stata: <a href="../demo-materials/epoch_ai_capacity.do"><code>epoch_ai_capacity.do</code></a></li>
 </ul>
 <p><strong>Steps.</strong></p>
 <ol type="1">
@@ -383,7 +383,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Note that the two published figures differ from <em>each other</em> by a factor of three before you even add yours.</p></li>
 <li><p><strong>Write down, before reading further, why you think your number is too high.</strong> Be specific — name a quantity and a direction.</p></li>
 <li><p><strong>Now fix the two things that matter.</strong> First the time base: an August 2026 capacity snapshot describes <strong>2026</strong>, not 2025, and in a fleet doubling annually the energy is the integral of the growth curve, not the endpoint times 8,760. Second the load factor: published fleet-wide effective load runs <strong>0.4–0.6</strong>, not 0.6–0.8. The scripts do both, and report a 2026 estimate and a 2025 back-cast separately.</p></li>
-<li><p><strong>Rank the four corrections by how much each one moves your answer.</strong> Change one parameter at a time from the naive values and record the effect. Then check your ranking against Module “Capacity is not consumption” in the <a href="https://aquistbe.github.io/ai-footprint-explorer/">Footprint Explorer</a>.</p></li>
+<li><p><strong>Rank the corrections by how much each one moves your answer.</strong> The script’s last section changes one assumption at a time from the naive values (only the load factor; only the time base, to 2026; only the time base, to 2025; then both). Record the effect of each. Then check your ranking against Module “Capacity is not consumption” in the <a href="https://aquistbe.github.io/ai-footprint-explorer/">Footprint Explorer</a>.</p></li>
 <li><p><strong>State the boundary problem.</strong> In one or two sentences, explain why the IEA figure being larger than de Vries-Gao’s does not mean either is wrong.</p></li>
 </ol>
 <p><strong>Expected result.</strong> A defensible band of roughly <strong>120–250 TWh for 2026</strong> and <strong>55–130 TWh for 2025</strong>, a ranked list of what went wrong in the naive version, and a written statement of why your 2025 estimate should sit <em>below</em> the IEA’s 155 TWh rather than matching it.</p>
@@ -419,7 +419,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="https://metr.org/blog/2026-07-21-expenditure-horizon/"><strong>Expenditure Horizon: Measuring Optimization Ability, with an Application to NanoGPT (METR, July 2026)</strong></a> — the primary source for the agentic comparison. Technical, but the methodology section is readable and the cost accounting is unusually transparent. METR’s <a href="https://metr.org/notes/2026-07-24-metrics-of-model-ability/">companion note on metrics of agent ability</a> gives the formal definition. Note that METR reports dollars, not kilowatt-hours; the energy figures in the Explorer are derived from the hardware and time limits METR published, and the derivation is spelled out in that module’s table view.</li>
 <li><a href="https://the-decoder.com/metr-introduces-a-new-metric-to-calculate-exactly-when-ai-agents-become-more-expensive-than-humans/"><strong>METR introduces a new metric to calculate exactly when AI agents become more expensive than humans (The Decoder)</strong></a> — a short, plain-language summary if you don’t want the full paper.</li>
 </ul>
-<p><strong>On what the operational numbers leave out</strong> — added August 2026, and worth reading as a pair:</p>
+<p><strong>On what the operational numbers leave out</strong> — worth reading as a pair:</p>
 <ul>
 <li><a href="https://www.nature.com/articles/s44168-026-00411-0"><strong>AI-driven productivity gains enable more CO₂ emissions than they avoid in a global energy–economy model (Alpine et al., <em>npj Climate Action</em>, Aug 2026)</strong></a> — open access. Argues the operational footprint is the <em>small</em> part: AI applied to fossil fuel extraction makes oil and gas cheaper to produce, raising consumption, for a modelled net increase of 0.47–1.8 Gt CO₂/year. The structural finding is the durable one — renewables productivity gains must exceed fossil gains by ~4–5× just to break even. Read with three caveats: it is a static scenario model rather than a measurement; the fossil productivity gains are calibrated from investment-bank and consultancy projections, and no peer-reviewed econometric estimate of realised AI productivity gains in oil and gas exists; and two of the four authors run an advocacy campaign named after the paper’s central concept, which they disclose in the paper. The fourth author helps develop the model they used. Teach the mechanism, not the gigatonnes.</li>
 <li><a href="https://www.nature.com/articles/s44168-025-00252-3"><strong>Green and intelligent: the role of AI in the climate transition (Stern, Romani et al., <em>npj Climate Action</em>, 2025)</strong></a> — the opposite conclusion in the same journal: AI could <em>cut</em> 3.2–5.4 Gt CO₂e/year by 2035. Reading these two together is the single best evidence-literacy exercise in this track. Both are scenario exercises; neither measures anything that has happened; they differ mainly in which pathway they model AI accelerating. Ask yourself what would have to be true for each to be right, and notice that the answer is a policy choice rather than a technical fact.</li>
@@ -437,7 +437,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="how-these-materials-were-built" class="level2">
 <h2 class="anchored" data-anchor-id="how-these-materials-were-built">How these materials were built</h2>
 <p>The <a href="https://aquistbe.github.io/ai-footprint-explorer/">AI Environmental Footprint Explorer</a> and the activities on this page were built by D. Alex Quistberg with <a href="https://www.anthropic.com/claude">Claude</a> (Anthropic). Claude did the research synthesis, the code, and the testing; every figure was traced to a primary source and checked before it went in, and the editorial judgments — which numbers to trust, which to leave out, how to frame the disagreements — are the author’s.</p>
-<p>Several figures were corrected during that process after checking against primary sources, including a widely repeated per-image estimate that turned out to be about fifteen times too high. That is why the <a href="https://github.com/aquistbe/DSPH-Faculty-and-Staff-AI-Training/blob/main/CHANGELOG.md">changelog</a> exists, and why nothing in the Explorer is presented without its source.</p>
+<p>Several figures were corrected during that process after checking against primary sources, including a widely repeated per-image estimate that turned out to be about fifteen times too high. That is why the <a href="https://github.com/aquistbe/ai-footprint-explorer/blob/main/CHANGELOG.md">changelog</a> exists, and why nothing in the Explorer is presented without its source.</p>
 <p>Worth naming on a page about AI’s costs: building this used AI, and that use had a footprint. It is a reasonable example of the right-sizing Activity 1 asks you to practise — and of the disclosure this track argues for.</p>
 </section>
 <section id="navigate" class="level2">
@@ -530,6 +530,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -542,10 +548,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

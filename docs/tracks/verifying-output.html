@@ -241,9 +241,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Novice — Catch a hallucination</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)</p>
 <p><strong>Goal.</strong> See how confidently AI invents sources, and build the checking habit.</p>
-<p><strong>Setup.</strong> A topic you know well.</p>
+<p><strong>Setup.</strong> A topic you know well. Turn web search off if your tool lets you. With search on, current tools usually find real papers, so the second check matters more: does each paper actually say what the AI claims it says?</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Ask for citations:</p>
@@ -251,19 +251,19 @@ ul.task-list li input[type="checkbox"] {
 <p>Give me five citations (authors, year, journal, title) on [topic].</p>
 </blockquote></li>
 <li><p>Try to open and confirm each one (Google Scholar or the journal site).</p></li>
-<li><p>Count how many were real, mis-attributed, or invented.</p></li>
+<li><p>Count how many were real, mis-attributed, or invented. For the real ones, open the abstract: does the paper support what the AI said about it?</p></li>
 </ol>
 <p><strong>Expected result.</strong> A tally showing some are wrong — vivid, first-hand proof.</p>
 <p><strong>Check your work.</strong> A formatted citation is not a real one. If you can’t open it, you can’t cite it.</p>
 <p><strong>Common pitfalls.</strong> The confident, plausible errors are the dangerous ones. Verify before anything counts.</p>
 <p><strong>Stretch (optional).</strong> Ask for a statistic with a source and trace the number to the original.</p>
 </details>
-<details class="activity"><summary>Activity 2 · Novice — Verify a number under time pressure</summary>
-<p><strong>Time</strong> ~12 min · <strong>Tools</strong> ChatGPT Edu</p>
+<details class="activity"><summary>Activity 2 · Novice — Verify a citation under time pressure</summary>
+<p><strong>Time</strong> ~12 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)</p>
 <p><strong>Goal.</strong> Build a quick verification routine you’ll actually use.</p>
 <p><strong>Setup.</strong> One of these two citations is real and one is fabricated by AI. Your job is to determine which is which:</p>
 <blockquote class="blockquote">
-<p><strong>Citation A:</strong> DiMaggio C, Li G, Metzger KB, et al.&nbsp;“Changes in Pedestrian and Bicyclist Injury Patterns in New York City After Adoption of Vision Zero.” <em>JAMA Network Open.</em> 2019;2(11):e1916703.</p>
+<p><strong>Citation A:</strong> Karaye IM, Olokunlade T, Cevetello A, Farhadi K, Kyriacou CM. “Examining the Trends in Motor Vehicle Traffic Deaths in New York City, 1999-2020.” <em>Journal of Community Health.</em> 2023;48(4):634–639.</p>
 <p><strong>Citation B:</strong> Hartwell JR, Chen S, Kowalski PM, et al.&nbsp;“Longitudinal Effects of Road Diet Interventions on Pedestrian Mortality in Mid-Sized US Cities, 2010–2021.” <em>American Journal of Preventive Medicine.</em> 2023;64(3):412–419.</p>
 </blockquote>
 <p><strong>Steps.</strong></p>
@@ -274,7 +274,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Check: Does the article exist? Do the authors, journal, volume, and page numbers match?</li>
 <li>If you find it, open the abstract and confirm the topic matches what’s described.</li>
 </ul></li>
-<li><p>Determine which is real and which is fabricated. (Answer: Citation A is real — PMID 31783684. Citation B is fabricated — the authors, the specific title, and the volume/page numbers were invented. The journal is real, but that article does not exist.)</p></li>
+<li><p>Determine which is real and which is fabricated. (Answer: Citation A is real — PMID 36881263. Citation B is fabricated — the authors, the specific title, and the volume/page numbers were invented. The journal is real, but that article does not exist.)</p></li>
 <li><p>Reflect: What made the fabricated citation convincing? It has a real journal name, plausible authors, a reasonable topic, and correctly formatted volume/page numbers. This is exactly how AI hallucinations work — they look right because they follow the pattern of real citations.</p></li>
 </ol>
 <p><strong>Expected result.</strong> You correctly identify Citation A as real and Citation B as fabricated, and you can articulate what made the fake one convincing.</p>
@@ -285,7 +285,7 @@ ul.task-list li input[type="checkbox"] {
 <details class="activity"><summary>Activity 3 · Novice — Catch a numeric hallucination with Claude Code</summary>
 <p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Code (consumer/PI-purchased — not Drexel-supported; <strong>Low Risk Data only</strong>: use only the fabricated text below or other public content)</p>
 <p><strong>Goal.</strong> See how a coding agent can systematize “verify before it counts” — checking every number in an AI-written paragraph against its source automatically, at a scale manual checking can’t match.</p>
-<p><strong>Setup.</strong> Activities 1 and 2 caught fake <em>citations</em> one at a time. But AI also invents <em>numbers</em> inside otherwise-accurate prose, and a real document may contain dozens of them. Both texts below are <strong>fabricated for practice</strong>. First, the “source” fact sheet — treat this as the only ground truth:</p>
+<p><strong>Setup.</strong> New to Claude Code? Install and sign-in steps are in <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>. Activities 1 and 2 caught fake <em>citations</em> one at a time. But AI also invents <em>numbers</em> inside otherwise-accurate prose, and a real document may contain dozens of them. Both texts below are <strong>fabricated for practice</strong>. First, the “source” fact sheet — treat this as the only ground truth:</p>
 <blockquote class="blockquote">
 <p><strong>SOURCE FACT SHEET (fabricated — save as <code>source.txt</code>)</strong></p>
 <p>Philadelphia recorded 312 pedestrian crashes in 2023, resulting in 38 fatalities. 61% of crashes occurred after dark. 46% of all crashes were concentrated on the high-injury network, which makes up just 12% of city streets.</p>
@@ -297,7 +297,7 @@ ul.task-list li input[type="checkbox"] {
 </blockquote>
 <p><strong>Steps.</strong></p>
 <ol type="1">
-<li><p>On your own computer, save the two passages above as plain text files: <code>source.txt</code> and <code>ai_summary.txt</code>. (Alternatively, ask ChatGPT Edu to summarize the fact sheet and use <em>its</em> output as your <code>ai_summary.txt</code> — it may hallucinate its own numbers.)</p></li>
+<li><p>On your own computer, save the two passages above as plain text files: <code>source.txt</code> and <code>ai_summary.txt</code>. (Alternatively, ask Copilot or ChatGPT Edu to summarize the fact sheet and use <em>its</em> output as your <code>ai_summary.txt</code> — it may hallucinate its own numbers.)</p></li>
 <li><p>Open a terminal, start Claude Code in that folder, and ask it to build the checker:</p>
 <blockquote class="blockquote">
 <p>I have two files. source.txt is a trusted fact sheet. ai_summary.txt is an AI-generated summary of it. Write and run a Python script that extracts every number and percentage from ai_summary.txt and checks whether each one appears in source.txt. Print a table: each number, its surrounding phrase, and VERIFIED or NOT IN SOURCE.</p>
@@ -309,7 +309,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Expected result.</strong> A working script whose output verifies 312, 38, 61%, and 12% — and flags 24% and 52% as not traceable to the source.</p>
 <p><strong>Check your work.</strong> Every flagged number should be genuinely absent from <code>source.txt</code>, and every verified number genuinely present. If the script misses 52% or falsely flags a real number, tell Claude Code what went wrong and have it fix the script — you verify the verifier, too.</p>
 <p><strong>Common pitfalls.</strong> A “NOT IN SOURCE” flag doesn’t automatically mean fabrication — it can be a legitimate calculation or a rounding difference — so the flag starts your verification, it doesn’t finish it. And remember the tool’s status: Claude Code is approved for Low Risk Data only, so never feed it drafts containing student records, health data, or anything non-public.</p>
-<p><strong>Stretch (optional).</strong> Ask Claude Code to extend the script to also flag numbers whose surrounding context differs (e.g., 12% attached to the wrong claim), or point it at a public CDC or PennDOT fact sheet and a fresh ChatGPT Edu summary of it — then count how many numbers per paragraph you’d have had to check by hand.</p>
+<p><strong>Stretch (optional).</strong> Ask Claude Code to extend the script to also flag numbers whose surrounding context differs (e.g., 12% attached to the wrong claim), or point it at a public CDC or PennDOT fact sheet and a fresh Copilot or ChatGPT Edu summary of it — then count how many numbers per paragraph you’d have had to check by hand.</p>
 </details>
 </section>
 <section id="check-your-readiness" class="level2">
@@ -332,7 +332,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="useful-resources" class="level2">
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.</li>
 </ul>
 <hr>
 </section>
@@ -426,6 +426,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -438,10 +444,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

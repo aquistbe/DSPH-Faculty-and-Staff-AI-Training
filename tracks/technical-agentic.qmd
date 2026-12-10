@@ -8,7 +8,7 @@ Self-paced track · 8 topics · novice → advanced
 
 [← All self-paced tracks](../tracks.qmd){.track-back}
 
-Go beyond chat: package reusable instructions, run multi-step and looped tasks, and build assistants that connect to your files and tools. Start from **[Core 3 · Reusable Assistants](../workshop3.qmd)** (assistant-building basics) and keep **Core 1**'s data rules in view. The throughline: more autonomy for the tool means more deliberate oversight from you.
+Go beyond chat: package reusable instructions, run multi-step and looped tasks, and build assistants that connect to your files and tools. Start from **[Core 3 · Set It Up Once](../workshop3.qmd)** (Copilot agents, ChatGPT Edu plugins, and scheduled tasks) and keep **Core 1**'s data rules in view. The throughline: more autonomy for the tool means more deliberate oversight from you.
 
 ## Difficulty levels
 

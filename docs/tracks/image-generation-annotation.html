@@ -243,7 +243,7 @@ ul.task-list li input[type="checkbox"] {
 <details class="activity"><summary>Activity 1 · Moderate — Generate and critique a safety graphic</summary>
 <p><strong>Time</strong> ~17 min · <strong>Tools</strong> Adobe Firefly / Express (Drexel Moderate-Risk data)</p>
 <p><strong>Goal.</strong> Make a communication graphic responsibly.</p>
-<p><strong>Setup.</strong> No dataset needed. Open Firefly or Adobe Express.</p>
+<p><strong>Setup.</strong> No dataset needed. Open Firefly or Adobe Express. In the model picker, choose an <strong>Adobe Firefly</strong> model: Adobe positions its own Firefly models as commercially safe, but partner models offered in the same picker (from Google, OpenAI and others) don’t carry the same assurance.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Generate an image:</p>
@@ -264,22 +264,22 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Make a second version adapted for a different neighborhood or audience.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Annotate street images</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Label Studio (free) + a browser</p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Label Studio (free) + a browser; Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu) for step 4</p>
 <p><strong>Goal.</strong> Turn images into labeled data you could measure.</p>
-<p><strong>Setup.</strong> Use these 10 publicly available Philadelphia intersection images from Google Street View (Google automatically blurs faces and license plates). Open each link and save the image, or right-click to copy:</p>
+<p><strong>Setup.</strong> You need about 10 street-level images of Philadelphia intersections. Your own photos or open-licensed imagery from <a href="https://www.mapillary.com">Mapillary</a> are the simplest choice. You can also use Google Street View (faces and license plates are blurred), but check Google’s terms before saving or uploading Street View images. These 10 intersections give a useful mix; each link opens the intersection in Google Maps, where you drag the Street View pegman onto the corner:</p>
 <ol type="1">
-<li><a href="https://www.google.com/maps/@39.9893,-75.1563,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Broad &amp; Lehigh</a> — wide arterial, no visible crosswalk markings</li>
-<li><a href="https://www.google.com/maps/@39.9494,-75.1631,3a,75y,270h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Broad &amp; Walnut</a> — downtown, marked crosswalks and curb ramps</li>
-<li><a href="https://www.google.com/maps/@39.9939,-75.1234,3a,75y,180h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Frankford &amp; Allegheny</a> — complex intersection</li>
-<li><a href="https://www.google.com/maps/@39.9619,-75.1478,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">5th &amp; Spring Garden</a> — near highway ramp</li>
-<li><a href="https://www.google.com/maps/@39.9617,-75.2058,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Lancaster &amp; 40th</a> — West Philadelphia</li>
-<li><a href="https://www.google.com/maps/@39.9143,-75.1631,3a,75y,270h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Oregon &amp; Broad</a> — South Philadelphia</li>
-<li><a href="https://www.google.com/maps/@39.9696,-75.1352,3a,75y,180h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Girard &amp; Front</a> — Fishtown</li>
-<li><a href="https://www.google.com/maps/@40.0342,-75.0991,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Roosevelt Blvd &amp; Adams Ave</a> — high-crash corridor</li>
-<li><a href="https://www.google.com/maps/@39.9575,-75.2266,3a,75y,270h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Market &amp; 52nd</a> — West Philadelphia commercial</li>
-<li><a href="https://www.google.com/maps/@40.0555,-75.0574,3a,75y,90h,90t/data=!3m6!1e1!3m4!1s0x0:0x0!2e0!7i16384!8i8192">Cottman &amp; Bustleton</a> — Northeast Philadelphia</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=N+Broad+St+%26+W+Lehigh+Ave%2C+Philadelphia%2C+PA">Broad &amp; Lehigh</a> — wide arterial, no visible crosswalk markings</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=S+Broad+St+%26+Walnut+St%2C+Philadelphia%2C+PA">Broad &amp; Walnut</a> — downtown, marked crosswalks and curb ramps</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Frankford+Ave+%26+E+Allegheny+Ave%2C+Philadelphia%2C+PA">Frankford &amp; Allegheny</a> — complex intersection</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=N+5th+St+%26+Spring+Garden+St%2C+Philadelphia%2C+PA">5th &amp; Spring Garden</a> — near highway ramp</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Lancaster+Ave+%26+N+40th+St%2C+Philadelphia%2C+PA">Lancaster &amp; 40th</a> — West Philadelphia</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=S+Broad+St+%26+Oregon+Ave%2C+Philadelphia%2C+PA">Oregon &amp; Broad</a> — South Philadelphia</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Girard+Ave+%26+N+Front+St%2C+Philadelphia%2C+PA">Girard &amp; Front</a> — Fishtown</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Roosevelt+Blvd+%26+Adams+Ave%2C+Philadelphia%2C+PA">Roosevelt Blvd &amp; Adams Ave</a> — high-crash corridor</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Market+St+%26+N+52nd+St%2C+Philadelphia%2C+PA">Market &amp; 52nd</a> — West Philadelphia commercial</li>
+<li><a href="https://www.google.com/maps/search/?api=1&amp;query=Cottman+Ave+%26+Bustleton+Ave%2C+Philadelphia%2C+PA">Cottman &amp; Bustleton</a> — Northeast Philadelphia</li>
 </ol>
-<p>If the Street View links don’t load at the exact angle, navigate to the intersection in Google Maps and drop the Street View pegman. Install or open <strong>Label Studio</strong> (free, open-source).</p>
+<p>Install or open <strong>Label Studio</strong> (free, open-source).</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Set up a bounding-box project with two labels: <strong>marked crosswalk</strong> and <strong>curb ramp</strong>. Write a one-line definition for each <em>before</em> you start.</p></li>
@@ -292,7 +292,7 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 <p><strong>Expected result.</strong> Ten annotated images exported as COCO, plus a tightened labeling guide.</p>
 <p><strong>Check your work.</strong> Re-label 2 images without looking at your first pass. If you disagree with yourself, the definitions need work.</p>
-<p><strong>Common pitfalls.</strong> Vague definitions wreck any downstream analysis. Never upload images with identifiable people to an unapproved tool.</p>
+<p><strong>Common pitfalls.</strong> Vague definitions wreck any downstream analysis. Never upload images with identifiable people to a consumer tool; for real images, use Copilot Premium (or Copilot Chat signed in with your Drexel account).</p>
 <p><strong>Stretch (optional).</strong> Add a third label (e.g., “missing curb ramp”) and note how it changes how consistently you can annotate.</p>
 </details>
 </section>
@@ -316,7 +316,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="useful-resources" class="level2">
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
-<li><a href="https://www.adobe.com/products/firefly.html">Adobe Firefly</a> — commercially-safe image generation (Drexel Moderate-Risk data).</li>
+<li><a href="https://www.adobe.com/products/firefly.html">Adobe Firefly</a> — image generation (Drexel Moderate-Risk data); Adobe’s own Firefly models are the ones it positions as commercially safe.</li>
 <li><a href="https://labelstud.io">Label Studio</a> — open-source image and text annotation.</li>
 <li><a href="https://www.cvat.ai">CVAT</a> — computer-vision annotation tool.</li>
 </ul>
@@ -324,7 +324,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="navigate" class="level2">
 <h2 class="anchored" data-anchor-id="navigate">Navigate</h2>
-<p><strong>Next in this track:</strong> <a href="../tracks/web-and-dashboards.html">AI-Assisted Web &amp; Dashboards</a></p>
+<p><strong>Next in this track:</strong> <a href="../tracks/qualitative-analysis.html">Qualitative Data Analysis</a></p>
 <p><strong>Related topics:</strong> <a href="../tracks/design-visual-communication.html">AI for Design &amp; Visual Communication</a> · <a href="../tracks/geospatial-gis.html">Geospatial / GIS &amp; Built Environment</a></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -336,7 +336,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Don’t upload images containing identifiable people or protected settings to unapproved tools; disclose AI-generated visuals. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Don’t upload images containing identifiable people or protected settings to consumer tools; disclose AI-generated visuals. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
@@ -412,6 +412,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -424,10 +430,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

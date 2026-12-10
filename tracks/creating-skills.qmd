@@ -18,7 +18,7 @@ title: "Creating & Using Skills"
 
 ## Overview
 
-A skill is a saved package of instructions for one job done well — "turn notes into our standard recap." Write it once; the assistant applies it whenever that job comes up. Claude has a formal Skills feature; in ChatGPT Edu, custom GPTs and project instructions do the same.
+A skill is a saved package of instructions for one job done well — "turn notes into our standard recap." Write it once; the assistant applies it whenever that job comes up. Claude has a formal Skills feature. In Copilot Premium, an **agent** does the same job; in ChatGPT Edu, a **plugin** or project instructions do (plugins replaced custom GPTs, which OpenAI has retired).
 
 Most quality lives in the instructions, not the model. A good skill names the job, the steps, the output format, and the guardrails.
 
@@ -28,17 +28,17 @@ Most quality lives in the instructions, not the model. A good skill names the jo
 <details class="activity"><summary>Activity 1 · Moderate — Write a reusable skill</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu (custom GPT) or Claude
+**Time** ~18 min · **Tools** Copilot Premium agent (No Premium? a ChatGPT Edu plugin or Project)
 
 **Goal.** Package a repeated task as a shareable, reliable skill.
 
 **Setup.** Your task: turn messy meeting notes into a standard recap. Here are sample messy meeting notes to use:
 
-> epi dept mtg weds 7/2 — jen started with enrollment update, MPH apps up 12% but DrPH down, she’s worried about the DrPH pipeline. rick mentioned the new asst prof search — we got 89 applications, committee meets next week to shortlist. budget: we’re 4% over on adjunct spending, marta said we need to cut one section of EPID 602 in spring or find $ elsewhere. someone asked about the AI policy — alex said draft is circulating, feedback by july 15. practicum coordinator position still not posted — HR says job description needs revision. jen wants dept retreat date locked in (sept or oct?). oh also — CEPH self-study Chapter 3 is due to the writing team by aug 1, carla and rick are leads. quick mention of the new Stata license — ITS says it’s delayed until august, use existing seats for now.
+> epi dept mtg 7/2 — jen started with enrollment update, MPH apps up 12% but DrPH down, she’s worried about the DrPH pipeline. rick mentioned the new asst prof search — we got 89 applications, committee meets next week to shortlist. budget: we’re 4% over on adjunct spending, marta said we need to cut one section of EPID 602 in spring or find $ elsewhere. someone asked about the AI policy — alex said draft is circulating, feedback by july 15. practicum coordinator position still not posted — HR says job description needs revision. jen wants dept retreat date locked in (sept or oct?). oh also — CEPH self-study Chapter 3 is due to the writing team by aug 1, carla and rick are leads. quick mention of the new Stata license — ITS says it’s delayed until august, use existing seats for now.
 
 **Target recap format** (this is what the skill should produce):
 
-> **EPID Department Meeting — July 2, 2026**
+> **EPID Department Meeting — 7/2**
 >
 > **Decisions made:**
 > - [list any actual decisions]
@@ -47,7 +47,7 @@ Most quality lives in the instructions, not the model. A good skill names the jo
 > - [person]: [task] — by [date]
 >
 > **Discussion highlights:**
-> - [2–4 sentence summary of key topics]
+> - [2–3 sentence summary of key topics]
 >
 > **Parking lot** (raised but not resolved):
 > - [items needing follow-up]
@@ -56,13 +56,13 @@ Most quality lives in the instructions, not the model. A good skill names the jo
 
 1. Draft the skill:
 
-   > Help me write a reusable “skill” for this task. Include the job, step-by-step instructions, the exact output format, and guardrails (what it must never do). Task: Turn messy meeting notes into a structured recap using this format: [paste target format above]. Rules: (1) Only include action items that have a clear owner. (2) If a decision was discussed but not decided, put it in the parking lot, not in decisions. (3) Never invent attendees or topics not in the notes. (4) Keep highlights under 4 sentences.
+   > Help me write a reusable “skill” for this task. Include the job, step-by-step instructions, the exact output format, and guardrails (what it must never do). Task: Turn messy meeting notes into a structured recap using this format: [paste target format above]. Rules: (1) Only include action items that have a clear owner. (2) If a decision was discussed but not decided, put it in the parking lot, not in decisions. (3) Never invent attendees or topics not in the notes. (4) Keep highlights to 2–3 sentences.
 
-2. Save it as a custom GPT’s instructions (or a Claude skill) and test it on the messy notes above.
+2. Save it as a Copilot Premium agent's instructions (**Agents → New agent → Configure**), or as a ChatGPT Edu plugin (`@` → **Plugin Creator**) or Project instructions, and test it on the messy notes above. [Core 3](../workshop3.qmd) shows both builds step by step.
 
 3. Test on a **second set of notes** — use notes from your own recent meeting (non-sensitive content only). Does the skill produce the same clean format? Tighten wherever it drifts.
 
-**Expected result.** A documented skill that consistently produces the four-section recap from any set of messy notes. The messy notes above should produce something like: no decisions made (several items were discussed but not resolved), action items for Alex (AI policy feedback by 7/15), Carla and Rick (CEPH Chapter 3 by 8/1), and parking lot items for the DrPH pipeline concern and the HR job description.
+**Expected result.** A documented skill that consistently produces the four-section recap from any set of messy notes. The messy notes above should produce something like: no decisions made (several items were discussed but not resolved), an action item for Carla and Rick (CEPH Chapter 3 by 8/1), and parking lot items for the DrPH pipeline concern, the HR job description, and the retreat date. The AI policy feedback (due 7/15) is a judgment call: Alex is circulating the draft, but the notes don't say who owes feedback, so under rule 1 it belongs in the parking lot or flagged as "owner unclear."
 
 **Check your work.** Run it on the messy notes above and check: Did it put the retreat date in “decisions” (it shouldn’t — no date was decided) or in “parking lot” (correct)? Did it invent an action item for Marta about cutting EPID 602 (it shouldn’t — that was a concern, not an assigned action)?
 
@@ -112,15 +112,15 @@ Most quality lives in the instructions, not the model. A good skill names the jo
 
 **Time** ~20 min · **Tools** Claude Code (Anthropic's command-line agent)
 
-**Goal.** Rebuild Activity 1's meeting-recap skill as a real, file-based Claude Code Skill — a folder with a `SKILL.md` file anyone can open, read, diff, and share — and compare its output to the custom-GPT version.
+**Goal.** Rebuild Activity 1's meeting-recap skill as a real, file-based Claude Code Skill — a folder with a `SKILL.md` file anyone can open, read, diff, and share — and compare its output to the agent or plugin version.
 
-**Setup.** New to Claude Code? Install and set it up with [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd) first. Claude Code is a consumer/PI-purchased tool, not Drexel-supported — Low Risk Data only, so stick to the fabricated notes below. Unlike a custom GPT (where the instructions live inside your account's settings), a Claude Code Skill is just a folder containing a `SKILL.md` file — the job description, steps, output format, and guardrails written in plain markdown — plus any helper scripts the skill can actually run. You'll reuse the same messy notes and target format from Activity 1:
+**Setup.** New to Claude Code? Install and set it up with [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd) first. Claude Code is a consumer/PI-purchased tool, not Drexel-supported — Low Risk Data only, so stick to the fabricated notes below. Unlike a Copilot agent or ChatGPT Edu plugin (where the instructions live inside your account's settings), a Claude Code Skill is just a folder containing a `SKILL.md` file — the job description, steps, output format, and guardrails written in plain markdown — plus any helper scripts the skill can actually run. You'll reuse the same messy notes and target format from Activity 1:
 
-> epi dept mtg weds 7/2 — jen started with enrollment update, MPH apps up 12% but DrPH down, she's worried about the DrPH pipeline. rick mentioned the new asst prof search — we got 89 applications, committee meets next week to shortlist. budget: we're 4% over on adjunct spending, marta said we need to cut one section of EPID 602 in spring or find $ elsewhere. someone asked about the AI policy — alex said draft is circulating, feedback by july 15. practicum coordinator position still not posted — HR says job description needs revision. jen wants dept retreat date locked in (sept or oct?). oh also — CEPH self-study Chapter 3 is due to the writing team by aug 1, carla and rick are leads. quick mention of the new Stata license — ITS says it's delayed until august, use existing seats for now.
+> epi dept mtg 7/2 — jen started with enrollment update, MPH apps up 12% but DrPH down, she's worried about the DrPH pipeline. rick mentioned the new asst prof search — we got 89 applications, committee meets next week to shortlist. budget: we're 4% over on adjunct spending, marta said we need to cut one section of EPID 602 in spring or find $ elsewhere. someone asked about the AI policy — alex said draft is circulating, feedback by july 15. practicum coordinator position still not posted — HR says job description needs revision. jen wants dept retreat date locked in (sept or oct?). oh also — CEPH self-study Chapter 3 is due to the writing team by aug 1, carla and rick are leads. quick mention of the new Stata license — ITS says it's delayed until august, use existing seats for now.
 
 **Target recap format:**
 
-> **EPID Department Meeting — July 2, 2026**
+> **EPID Department Meeting — 7/2**
 >
 > **Decisions made:**
 > - [list any actual decisions]
@@ -129,50 +129,56 @@ Most quality lives in the instructions, not the model. A good skill names the jo
 > - [person]: [task] — by [date]
 >
 > **Discussion highlights:**
-> - [2–4 sentence summary of key topics]
+> - [2–3 sentence summary of key topics]
 >
 > **Parking lot** (raised but not resolved):
 > - [items needing follow-up]
 
 **Steps.**
 
-1. Create a folder called `meeting-recap-skill/` and inside it a file named `SKILL.md` containing the skill — same job, steps, output format, and guardrails as Activity 1, now as an actual document:
+1. Make a project folder (for example `recap-practice/`). Inside it, create the folders `.claude/skills/meeting-recap/`. That is where Claude Code looks for a project's skills. (The folder name starting with a dot is hidden on Mac and Windows by default; creating it from the terminal is easiest: `mkdir -p .claude/skills/meeting-recap`.) In `meeting-recap/`, create a file named `SKILL.md` containing the skill — same job, steps, output format, and guardrails as Activity 1, now as an actual document:
 
-> \-\-\-
-> name: meeting-recap
-> description: Turn messy meeting notes into a standard 4-section recap. Use when given raw or informal meeting notes.
-> \-\-\-
->
-> **Job.** Convert messy meeting notes into a recap with exactly four sections: Decisions made, Action items, Discussion highlights, Parking lot.
->
-> **Steps.** Read the full notes first. Sort each item into one section. Then run `python count_actions.py` on the finished recap as a sanity check.
->
-> **Output format.** [paste the target recap format from above]
->
-> **Guardrails.** Only list action items with a clear owner. Undecided items go to the parking lot, never to decisions. Never invent attendees, dates, or topics not in the notes. Keep discussion highlights under 4 sentences.
+   ```markdown
+   ---
+   name: meeting-recap
+   description: Turn messy meeting notes into a standard 4-section recap. Use when given raw or informal meeting notes.
+   ---
 
-2. Add the sanity-check helper the skill references — something a custom GPT can't reliably do, because Claude Code can actually execute code. Save this as `count_actions.py` in the same folder:
+   **Job.** Convert messy meeting notes into a recap with exactly four sections: Decisions made, Action items, Discussion highlights, Parking lot.
 
-> import sys
-> text = sys.stdin.read()
-> n = text.split("Action items:")[-1].split("Discussion highlights:")[0].count("- ")
-> print(f"Action items extracted: {n}" + (" — WARNING: zero action items, check the recap." if n == 0 else ""))
+   **Steps.** Read the full notes first. Sort each item into one section. Then save the finished recap as recap.md and run `python3 count_actions.py < recap.md` (from this skill's folder) as a sanity check.
 
-3. Open a terminal in that folder, start Claude Code by typing `claude`, and give it the same messy notes:
+   **Output format.** [paste the target recap format from above]
+
+   **Guardrails.** Only list action items with a clear owner. Undecided items go to the parking lot, never to decisions. Never invent attendees, dates, or topics not in the notes. Keep discussion highlights to 2–3 sentences.
+   ```
+
+2. Add the sanity-check helper the skill references — something an agent or plugin can't reliably do, because Claude Code can actually execute code on your computer. Save this as `count_actions.py` in the same `meeting-recap/` folder:
+
+   ```python
+   import sys
+   text = sys.stdin.read()
+   n = text.split("Action items:")[-1].split("Discussion highlights:")[0].count("- ")
+   print(f"Action items extracted: {n}" + (" — WARNING: zero action items, check the recap." if n == 0 else ""))
+   ```
+
+   On Windows, type `python` instead of `python3` if `python3` isn't found.
+
+3. Open a terminal in your project folder (`recap-practice/`), start Claude Code by typing `claude`, and give it the same messy notes:
 
 > Use the meeting-recap skill to recap these notes: [paste the messy notes from Setup]
 
-4. Watch it read `SKILL.md`, produce the recap, and run the counter. Compare the output side-by-side with your Activity 1 custom-GPT result: same sections? Same sorting decisions?
+4. Watch it read `SKILL.md`, produce the recap, and run the counter. Compare the output side-by-side with your Activity 1 agent or plugin result: same sections? Same sorting decisions?
 
-5. Now the payoff: open `SKILL.md` in any text editor. That single readable file *is* the skill — email it, drop it on a shared drive, or put it in version control, and a colleague sees exactly what it does. Try changing one guardrail and re-running to see the behavior change.
+5. Now the payoff: open `.claude/skills/meeting-recap/SKILL.md` in any text editor. That single readable file *is* the skill — email it, drop it on a shared drive, or put it in version control, and a colleague sees exactly what it does. Try changing one guardrail and re-running to see the behavior change.
 
 **Expected result.** The same four-section recap as Activity 1, plus a printed action-item count — produced by a skill that exists as an inspectable file rather than settings hidden in someone's account.
 
 **Check your work.** Same tests as Activity 1: retreat date in "parking lot" (correct), not "decisions"; no invented action item for Marta about cutting EPID 602. New test: did the counter run and report a nonzero count?
 
-**Common pitfalls.** Low Risk Data only — never point Claude Code at a folder containing real student, personnel, or health data. The quality still lives in the instructions: a vague `SKILL.md` produces vague recaps, exactly like a vague custom GPT.
+**Common pitfalls.** Low Risk Data only — never point Claude Code at a folder containing real student, personnel, or health data. The quality still lives in the instructions: a vague `SKILL.md` produces vague recaps, exactly like a vague agent.
 
-**Stretch (optional).** Put `meeting-recap-skill/` in a shared drive or git repository, have a colleague run it cold on their own (non-sensitive) notes, and use a file diff to review any edits they propose — try doing *that* with a custom GPT's instructions box.
+**Stretch (optional).** Put the `meeting-recap/` skill folder in a shared drive or git repository, have a colleague run it cold on their own (non-sensitive) notes, and use a file diff to review any edits they propose — try doing *that* with an agent's instructions box.
 
 ```{=html}
 </details>
@@ -198,8 +204,8 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [Claude Skills (docs)](https://docs.claude.com) — Claude's formal Skills feature.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Claude Code Skills (docs)](https://code.claude.com/docs/en/skills) — where skill folders go and how Claude Code uses them.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool).
 
 ---
 

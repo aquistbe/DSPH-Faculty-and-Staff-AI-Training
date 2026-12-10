@@ -28,7 +28,7 @@ Recent work cautions that "foundation models" don't automatically win on tabular
 <details class="activity"><summary>Activity 1 · Advanced — Audit a modeling pipeline</summary>
 ```
 
-**Time** ~25 min · **Tools** ChatGPT Edu (or Claude) + R or Python
+**Time** ~25 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu; Claude for Low Risk Data only) + R or Python
 
 **Goal.** Build a pipeline, then rigorously audit it for the errors that scale.
 
@@ -66,7 +66,7 @@ Recent work cautions that "foundation models" don't automatically win on tabular
 <details class="activity"><summary>Activity 2 · Advanced — Compare a baseline to a complex model</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu (or Claude) + R or Python
+**Time** ~20 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu; Claude for Low Risk Data only) + R or Python
 
 **Goal.** Decide whether model complexity actually earns its place.
 
@@ -88,7 +88,7 @@ Recent work cautions that "foundation models" don't automatically win on tabular
 
 **Common pitfalls.** A higher AUC doesn't automatically justify complexity. Recent evidence shows classic methods often match boosting and "foundation" models on tabular data.
 
-**Stretch (optional).** Log your prompts, package versions, and a random seed so a colleague could reproduce the comparison (see the Reproducible AI topic).
+**Stretch (optional).** Log your prompts, package versions, and a random seed so a colleague could reproduce the comparison.
 
 ```{=html}
 </details>
@@ -102,13 +102,13 @@ Recent work cautions that "foundation models" don't automatically win on tabular
 
 **Goal.** Have Claude Code build the serious-crash pipeline, actually execute it, and then audit the *fitted* model — coefficients, splits, metrics — instead of auditing code by eye.
 
-**Setup.** Download the [Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) into a working folder, `cd` into it, and start `claude`. Same outcome as Activity 1: a serious-crash indicator (fatal or suspected-serious injury), predicted only from fields known at the time of the crash.
+**Setup.** Download the [Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) into a working folder, save it as `crashes.csv`, `cd` into it, and start `claude` (new to Claude Code? see [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd)). Same outcome as Activity 1: a serious-crash indicator (fatal or suspected-serious injury), predicted only from fields known at the time of the crash.
 
 **Steps.**
 
 1. Ask for the pipeline — and insist it runs, not just writes:
 
-   > Read crash_data.csv and inspect the columns. Write a Python script that builds a logistic regression predicting a serious-crash indicator (fatal or suspected-serious injury) using only fields knowable at the time of the crash. Split, fit, and evaluate — then run the script and show me the output. If it errors, fix it and re-run until it works.
+   > Read crashes.csv and inspect the columns. Write a Python script that builds a logistic regression predicting a serious-crash indicator (fatal or suspected-serious injury) using only fields knowable at the time of the crash. Split, fit, and evaluate — then run the script and show me the output. If it errors, fix it and re-run until it works.
 
 2. Interrogate the fitted model, not the source code:
 

@@ -235,22 +235,22 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Several AI tools now produce usable visuals fast. <strong>Claude</strong> can generate interactive infographics and web pages (“artifacts”); <strong>Canva</strong> and <strong>Figma</strong> have AI design features; <strong>Adobe Express</strong> with <strong>Firefly</strong> makes commercially-safe images and templates. You bring the message, the accuracy, and the design judgment. This is the self-paced companion to the <a href="../workshop4.html">Documents &amp; Visuals elective</a>, which focuses on the Adobe tools.</p>
-<p>The data rules differ by tool. Adobe Express, Firefly, and Acrobat are Drexel-approved for <strong>Moderate Risk</strong> data; <strong>Canva, Figma, and Claude are consumer tools — Low Risk Data only</strong> unless Drexel approves them. Use public, non-sensitive content, disclose AI-generated visuals, and check representation and accessibility before anything is published.</p>
+<p>Several AI tools now produce usable visuals fast. <strong>Copilot Premium</strong> builds slides and visuals inside PowerPoint and Word; <strong>Claude</strong> can generate interactive infographics and web pages (“artifacts”); <strong>Canva</strong> and <strong>Figma</strong> have AI design features; <strong>Adobe Express</strong> with <strong>Firefly</strong> makes commercially-safe images and templates. You bring the message, the accuracy, and the design judgment. This is the self-paced companion to the <a href="../workshop4.html">Documents &amp; Visuals elective</a>, which focuses on the Adobe tools.</p>
+<p>The data rules differ by tool. Copilot Premium can hold anything you could store in your Drexel OneDrive; Adobe Express, Firefly, and Acrobat are Drexel-approved for <strong>Moderate Risk</strong> data; <strong>Canva, Figma, and Claude are consumer tools — Low Risk Data only</strong> unless Drexel approves them. Use public, non-sensitive content, disclose AI-generated visuals, and check representation and accessibility before anything is published.</p>
 </section>
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Moderate — Build a one-page infographic</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude (or Canva)</p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Copilot Premium or Adobe Express (Drexel tools); Claude or Canva for Low Risk Data only</p>
 <p><strong>Goal.</strong> Turn a finding into a clean, accessible visual you can share.</p>
 <p><strong>Setup.</strong> One public finding — e.g., <em>“In Philadelphia, pedestrian-involved crashes peak between 4–7 PM and are more common on wide arterial roads.”</em> Use public, non-sensitive content only.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
-<li><p>Describe the infographic (in Claude, ask for an artifact):</p>
+<li><p>Describe the infographic. In <strong>Copilot Premium</strong>, open a blank PowerPoint file and ask Copilot to create a one-slide infographic; in <strong>Adobe Express</strong>, start from an infographic template and use the same prompt with Generate. (With Claude, ask for an artifact.)</p>
 <blockquote class="blockquote">
 <p>Create a clean, accessible one-page infographic (HTML) for this public-health finding: [finding]. Include a headline, one simple chart, and three takeaways. Use high-contrast colors and large text. Public data only.</p>
 </blockquote>
-<p>(In Canva, use Magic Design / Magic Media with a similar prompt.)</p></li>
+<p>(In Canva, use Magic Design / Magic Media with a similar prompt. Claude and Canva are Low Risk Data only.)</p></li>
 <li><p>Review for accuracy and accessibility — correct chart type, no fake precision, strong contrast, a caption or alt text.</p></li>
 <li><p>Iterate one change at a time (simplify the chart, fix a label, adjust contrast).</p></li>
 </ol>
@@ -260,11 +260,11 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Export it and confirm it meets accessibility basics (color contrast, alt text) for publication.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Match the tool to the job and the data</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Claude + Canva or Figma + Adobe Express</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium + Adobe Express (Drexel tools); Claude, Canva, or Figma for Low Risk Data only</p>
 <p><strong>Goal.</strong> Pick the right design tool for the task <em>and</em> the data sensitivity.</p>
 <p><strong>Setup.</strong> Use this concrete brief:</p>
 <blockquote class="blockquote">
-<p><strong>Design brief:</strong> Create a one-page flyer for a <strong>community pedestrian-safety event</strong> at Fairhill Square Park (4th &amp; Lehigh, North Philadelphia) on Saturday, October 18, 2026, 10 AM–1 PM. The event is organized by DSPH and the Office of Transportation &amp; Infrastructure Systems. It includes free bike helmet fittings for children, a crosswalk-safety demonstration, and information tables about Vision Zero. The flyer should be in English and Spanish, include a QR code placeholder for RSVP, and be suitable for posting at community centers, schools, and bus shelters. Audience: neighborhood residents, particularly families with children. Data sensitivity: all content is public.</p>
+<p><strong>Design brief:</strong> Create a one-page flyer for a <strong>community pedestrian-safety event</strong> at Fairhill Square Park (4th &amp; Lehigh, North Philadelphia) on a Saturday morning, 10 AM–1 PM. The event is organized by DSPH with a city transportation partner (a fictional event for practice). It includes free bike helmet fittings for children, a crosswalk-safety demonstration, and information tables about Vision Zero. The flyer should be in English and Spanish, include a QR code placeholder for RSVP, and be suitable for posting at community centers, schools, and bus shelters. Audience: neighborhood residents, particularly families with children. Data sensitivity: all content is public.</p>
 </blockquote>
 <p>Also write alt-text for the flyer’s main image. Here’s an example of good alt-text for a pedestrian-safety context:</p>
 <blockquote class="blockquote">
@@ -405,6 +405,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -417,10 +423,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

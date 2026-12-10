@@ -241,9 +241,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Novice — Translate one finding for three audiences</summary>
-<p><strong>Time</strong> ~18 min · <strong>Tools</strong> ChatGPT Edu</p>
+<p><strong>Time</strong> ~18 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)</p>
 <p><strong>Goal.</strong> Turn a technical finding into clear materials for three different readers without distorting it.</p>
-<p><strong>Setup.</strong> Pick one public finding from your work, or use this example: <em>“In Philadelphia, pedestrian-involved crashes peak between 4–7 PM and are more common on wide arterial roads.”</em> Use public, non-sensitive content only.</p>
+<p><strong>Setup.</strong> Pick one public finding from your work, or use this made-up example: <em>“In Philadelphia, pedestrian-involved crashes peak between 4–7 PM and are more common on wide arterial roads.”</em> Use public, non-sensitive content only.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Paste the finding and ask for three versions:</p>
@@ -262,11 +262,11 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Ask for a flyer-ready headline plus one supporting sentence.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Novice — Set and verify reading level</summary>
-<p><strong>Time</strong> ~12 min · <strong>Tools</strong> ChatGPT Edu + a readability check</p>
+<p><strong>Time</strong> ~12 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + a readability check</p>
 <p><strong>Goal.</strong> Deliberately set reading level and tone, then verify it independently.</p>
-<p><strong>Setup.</strong> Use this dense paragraph (or substitute one of your own non-sensitive writing):</p>
+<p><strong>Setup.</strong> Use this dense paragraph — a <strong>fictional</strong> results summary with made-up numbers — or substitute one of your own non-sensitive writing:</p>
 <blockquote class="blockquote">
-<p>Multilevel logistic regression models with random intercepts at the census-tract level were employed to estimate the adjusted odds of fatal or serious pedestrian injury (KSI) as a function of road-segment characteristics, controlling for tract-level sociodemographic covariates. After adjustment for posted speed limit, number of travel lanes, presence of marked crosswalks, and ambient lighting conditions, intersections lacking pedestrian countdown signals exhibited 1.9 times the odds of KSI (95% CI: 1.4–2.5) relative to signalized intersections. The intraclass correlation coefficient (ICC) of 0.12 indicated that approximately 12% of the variance in KSI outcomes was attributable to between-tract differences, suggesting that neighborhood-level factors beyond road design contribute to pedestrian injury severity.</p>
+<p>Multilevel logistic regression models with random intercepts at the census-tract level were employed to estimate the adjusted odds of fatal or serious pedestrian injury (KSI) as a function of road-segment characteristics, controlling for tract-level sociodemographic covariates. After adjustment for posted speed limit, number of travel lanes, presence of marked crosswalks, and ambient lighting conditions, intersections lacking pedestrian countdown signals exhibited 1.9 times the odds of KSI (95% CI: 1.4–2.5) relative to intersections with countdown signals. The intraclass correlation coefficient (ICC) of 0.12 indicated that approximately 12% of the variance in KSI outcomes was attributable to between-tract differences, suggesting that neighborhood-level factors beyond road design contribute to pedestrian injury severity.</p>
 </blockquote>
 <p><strong>Steps.</strong></p>
 <ol type="1">
@@ -306,9 +306,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="useful-resources" class="level2">
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
-<li><a href="https://www.plainlanguage.gov">plainlanguage.gov</a> — federal plain-language guidelines.</li>
+<li><a href="https://digital.gov/guides/plain-language">Federal plain-language guidelines (digital.gov)</a> — formerly plainlanguage.gov.</li>
 <li><a href="https://www.cdc.gov/healthliteracy/">CDC Health Literacy</a> — clear-communication guidance for health audiences.</li>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.</li>
 </ul>
 <hr>
 </section>
@@ -402,6 +402,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -414,10 +420,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

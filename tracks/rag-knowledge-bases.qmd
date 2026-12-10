@@ -20,6 +20,8 @@ title: "RAG & Knowledge Bases over Your Documents"
 
 Retrieval-augmented generation (RAG) connects a model to your document set: it retrieves relevant passages and answers from them, citing sources. Gemini Notebook (formerly NotebookLM — renamed July 2026; old links redirect) is a friendly entry point; the same idea powers custom knowledge bases. It reduces hallucination but doesn't eliminate it.
 
+Gemini Notebook is a consumer tool (Low Risk Data only), so the activities use public documents. **For your own Drexel documents, use the Drexel-supported version of the same idea:** a notebook in Copilot Premium (see [Copilot Features](../copilot-features.qmd)), or a Project with files in ChatGPT Edu for content with no PHI or other restricted data.
+
 Quality depends on retrieval: if the right passage isn't found, the answer is wrong or guessed. You check that citations actually support the claim.
 
 ## Practice activities
@@ -32,7 +34,7 @@ Quality depends on retrieval: if the right passage isn't found, the answer is wr
 
 **Goal.** Make AI answer from your sources, with citations you verify.
 
-**Setup.** In Gemini Notebook, load these 5 **public** PDFs on pedestrian safety:
+**Setup.** In Gemini Notebook, add these 5 **public** sources on pedestrian safety:
 
 1. [Philadelphia Vision Zero Action Plan (2017)](https://www.phila.gov/media/20171025174232/Vision-Zero-Action-Plan.pdf) — the city's strategy for eliminating traffic deaths
 2. [NHTSA Pedestrian Safety Report (2023)](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813558) — national pedestrian fatality trends
@@ -40,7 +42,7 @@ Quality depends on retrieval: if the right passage isn't found, the answer is wr
 4. [FHWA Proven Safety Countermeasures: Pedestrian Safety](https://safety.fhwa.dot.gov/provencountermeasures/) — evidence-based infrastructure interventions
 5. [Philadelphia Complete Streets Design Handbook](https://www.phila.gov/documents/complete-streets-design-handbook/) — city design standards for pedestrian infrastructure
 
-Upload all five to a new Gemini Notebook notebook. These are all public government or NGO documents — no data-sensitivity concerns.
+Add all five to a new notebook: upload the PDF where the link opens one, or paste the web link as a source (items 3–5 open web pages; you can add the page itself, or download the report PDF from it). These are all public government or NGO documents — no data-sensitivity concerns.
 
 **Steps.**
 
@@ -82,11 +84,11 @@ Upload all five to a new Gemini Notebook notebook. These are all public governme
 
 3. Diagnose:
 
-   > Why might you have missed [source] for this question, and how should I phrase it to retrieve it?
+   > How should I rephrase this question so the answer draws on [source]?
 
 **Expected result.** Insight into how phrasing changes retrieval.
 
-**Check your work.** If rephrasing changes the cited sources, the system is retrieval-sensitive — design questions accordingly.
+**Check your work.** If rephrasing changes the cited sources, the system is retrieval-sensitive — design questions accordingly. (A chat model can't see its own retrieval step, so asking it *why* it missed a source gets a guess; testing rephrasings tells you more.)
 
 **Common pitfalls.** Users assume RAG “read everything”; it retrieves only a few passages. Verify coverage.
 
@@ -100,11 +102,11 @@ Upload all five to a new Gemini Notebook notebook. These are all public governme
 <details class="activity"><summary>Activity 3 · Advanced — See retrieval happen: build a minimal RAG pipeline with Claude Code</summary>
 ```
 
-**Time** ~25 min · **Tools** Claude Code (consumer/PI-purchased — Low Risk Data only; these 5 PDFs are public)
+**Time** ~25 min · **Tools** Claude Code (consumer/PI-purchased — Low Risk Data only; these 5 sources are public). New to it? See [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
 **Goal.** Build the machinery Gemini Notebook hides: a from-scratch RAG pipeline where you can read the exact passages the system retrieved — and see when it retrieves nothing.
 
-**Setup.** Open Claude Code in an empty folder. You'll point it at the same 5 public PDFs from Activity 1:
+**Setup.** Open Claude Code in an empty folder. You'll point it at the same 5 public sources from Activity 1 (for items 3–5, it will need to find the report PDF on the page):
 
 1. [Philadelphia Vision Zero Action Plan (2017)](https://www.phila.gov/media/20171025174232/Vision-Zero-Action-Plan.pdf)
 2. [NHTSA Pedestrian Safety Report (2023)](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813558)
@@ -118,7 +120,7 @@ Reminder: Claude Code is not Drexel-supported and is approved for Low Risk Data 
 
 1. Ask Claude Code to build the pipeline and make retrieval visible:
 
-   > Download these 5 public PDFs [paste the 5 URLs], extract the text, and split it into paragraph-sized chunks tagged with source and page. Write a small Python script that takes a question, retrieves the 3 most relevant chunks (keyword or embedding similarity is fine), and prints each retrieved chunk IN FULL — source, page, similarity score, and the literal text — before printing an answer based only on those chunks.
+   > Download these 5 public documents [paste the 5 URLs; for web pages, find and download the main report PDF], extract the text, and split it into paragraph-sized chunks tagged with source and page. Write a small Python script that takes a question, retrieves the 3 most relevant chunks (keyword or embedding similarity is fine), and prints each retrieved chunk IN FULL — source, page, similarity score, and the literal text — before printing an answer based only on those chunks.
 
 2. Run a question the sources can answer, and read the retrieved chunks yourself:
 
@@ -134,7 +136,7 @@ Reminder: Claude Code is not Drexel-supported and is approved for Low Risk Data 
 
 4. Break retrieval on purpose to see why chunking matters:
 
-   > Re-chunk the documents into much larger chunks (e.g., 2 pages each) and rerun question 2. Did the retrieved passages get noisier? Explain how chunk size changed what the answer was grounded in.
+   > Re-chunk the documents into much larger chunks (e.g., 2 pages each) and rerun the question from step 2. Did the retrieved passages get noisier? Explain how chunk size changed what the answer was grounded in.
 
 **Expected result.** A working script that answers from the 5 sources while printing the literal retrieved passages; one question where retrieval visibly succeeds, one gap question where you can see it visibly fail.
 
@@ -169,7 +171,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [Gemini Notebook](https://notebooklm.google.com) — source-grounded notebooks (use public data).
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 
 ---
 

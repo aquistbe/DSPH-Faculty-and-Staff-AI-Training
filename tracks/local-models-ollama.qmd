@@ -18,7 +18,7 @@ title: "Local Models via Ollama"
 
 ## Overview
 
-Tools like Ollama run open-weight models on your own computer — nothing leaves the machine. That's attractive for sensitive-adjacent work, cost control, or offline settings. The trade-off is capability and setup: local models are smaller and need a capable machine.
+Tools like Ollama run open-weight models on your own computer — once the model is downloaded, your prompts don't leave the machine. (One exception: Ollama also offers hosted models whose names end in `:cloud`. Those run on Ollama's servers, so your prompts do leave your computer; treat them like any consumer cloud tool, Low Risk Data only.) That's attractive for sensitive-adjacent work, cost control, or offline settings. The trade-off is capability and setup: local models are smaller and need a capable machine.
 
 Local is not automatically "approved" for sensitive data — confirm with Drexel before using any tool, local or cloud, with protected information.
 
@@ -32,21 +32,21 @@ Local is not automatically "approved" for sensitive data — confirm with Drexel
 
 **Goal.** Run an open model offline and judge the tradeoff.
 
-**Setup.** Install Ollama (ollama.com) and pull a small model (e.g., a 7–8B model).
+**Setup.** Install Ollama (see the [install steps on the harness page](agent-harnesses-getting-started.qmd#step-1-install), or ollama.com) and pull a small model (7–8B parameters), for example `ollama pull llama3.1:8b`. Avoid any model whose name ends in `:cloud`.
 
 **Steps.**
 
-1. Run a basic task entirely offline — summarize a public document:
+1. Turn off Wi-Fi (that's how you confirm it really runs offline), then run a basic task — summarize a public document:
 
-   `ollama run <model>` then paste the text.
+   `ollama run llama3.1:8b` then paste the text. Type `/bye` to exit.
 
-2. Run the same task on a cloud model (ChatGPT Edu) and compare quality and speed.
+2. Turn Wi-Fi back on. Run the same task on a cloud model (Copilot Premium; no Premium? Copilot Chat or ChatGPT Edu) and compare quality and speed.
 
 3. Note where the local model is good enough and where it falls short.
 
 **Expected result.** A working local run plus a quality/speed comparison.
 
-**Check your work.** Confirm nothing left your machine (that’s the point) — and that Drexel rules still apply for any sensitive data.
+**Check your work.** If the model answered with Wi-Fi off, nothing left your machine (that’s the point). Drexel rules still apply for any sensitive data.
 
 **Common pitfalls.** Local is not automatically approved for sensitive data. Local models are smaller and weaker — set expectations.
 
@@ -60,7 +60,7 @@ Local is not automatically "approved" for sensitive data — confirm with Drexel
 <details class="activity"><summary>Activity 2 · Advanced — Decide local vs. cloud for a real task</summary>
 ```
 
-**Time** ~12 min · **Tools** ChatGPT Edu
+**Time** ~12 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Make a defensible tool choice.
 
@@ -109,7 +109,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 - [Ollama](https://ollama.com) — run open models locally.
 - [Hugging Face](https://huggingface.co) — open models and tools.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules.
 
 ---
 

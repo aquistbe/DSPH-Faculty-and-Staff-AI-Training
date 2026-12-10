@@ -34,7 +34,7 @@ That cleanup is where AI earns its place. It can sort a long list of problems, p
 :::{.callout-important}
 ## Before you start
 - **Export, don't archive.** In Blackboard, an **Export Package** contains course content only. An **Archive** adds student submissions, grades, and discussion posts. Use the export for everything on this page.
-- **Check the export for student information anyway.** Course files can include things you uploaded yourself: an old roster, a graded spreadsheet, a sample of student work. Remove those before any file goes near an AI tool. Copilot Premium and ChatGPT Edu are Drexel-licensed, but cleanup doesn't need student information, so leave it out. With Claude on a personal account, removing it is required.
+- **Check the export for student information anyway.** Course files can include things you uploaded yourself: an old roster, a graded spreadsheet, a sample of student work. Remove those before any file goes near an AI tool. Cleanup doesn't need student information, so leave it out whatever tool you use. Copilot (signed in with your Drexel account) is the only one of these tools that may hold it: ChatGPT Edu is not for FERPA-protected student records, and Claude on a personal account is Low Risk Data only.
 - **Work in a sandbox.** Import into a practice or sandbox course first, not the course students will see. If you don't have one, ask the Instructional Technology Group (ITG) at [itg@drexel.edu](mailto:itg@drexel.edu).
 - **Download the export right away.** Blackboard deletes [user-created export packages after 30 days](https://help.anthology.com/Blackboard/Instructor/en/course-and-content-management/reuse-content/export-and-archive-courses.html).
 :::
@@ -101,7 +101,7 @@ All four activities use one of your own Blackboard courses and a Canvas sandbox.
 <details class="activity"><summary>Activity 2 · Novice — Sort the cleanup list and plan your modules with AI</summary>
 ```
 
-**Time** ~15 min · **Tools** Copilot, ChatGPT Edu, or Claude
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu; Claude for Low Risk Data only)
 
 **Goal.** Turn a messy import into a prioritized to-do list and a cleaner module structure.
 
@@ -138,14 +138,14 @@ All four activities use one of your own Blackboard courses and a Canvas sandbox.
 <details class="activity"><summary>Activity 3 · Moderate — Rebuild a messy page</summary>
 ```
 
-**Time** ~15 min · **Tools** Copilot, ChatGPT Edu, or Claude; Canvas editor
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu; Claude for Low Risk Data only); Canvas editor
 
 **Goal.** Turn a cluttered imported page into a clean, accessible Canvas page without losing content.
 
 **Steps.**
 
 1. In the sandbox, open a page that came over badly (Blackboard folder pages and the syllabus are common ones). Click **Edit**, then the **HTML editor** button (`</>`) at the bottom right of the editor, and copy the HTML.
-2. Check it for student names, grades, or feedback. Then paste it into Copilot, ChatGPT Edu, or Claude with:
+2. Check it for student names, grades, or feedback. Then paste it into Copilot Premium (or Copilot Chat, ChatGPT Edu, or Claude) with:
 
    ```markdown
    This is a course page imported from Blackboard into Canvas. Rewrite the HTML as a clean Canvas page:
@@ -176,7 +176,7 @@ All four activities use one of your own Blackboard courses and a Canvas sandbox.
 <details class="activity"><summary>Activity 4 · Advanced — Do it in bulk with the Canvas API</summary>
 ```
 
-**Time** ~30 min · **Tools** Python 3 (on a Mac, typing `python3` in Terminal offers to install it if needed), a Canvas access token, your sandbox, and Copilot, ChatGPT Edu, or Claude (to plan and to explain errors)
+**Time** ~30 min · **Tools** Python 3 (on a Mac, typing `python3` in Terminal offers to install it if needed), a Canvas access token, your sandbox, and Copilot Premium, ChatGPT Edu, or Claude (to plan and to explain errors)
 
 **Goal.** Take an inventory of the whole imported course, build modules from a plan, and update many pages at once, with dry runs and backups.
 
@@ -316,7 +316,7 @@ Checked on 10 November 2026.
 
 ::: {.callout-warning}
 ## Data rules
-Use the Blackboard **export package**, not the archive. Before anything goes into an AI tool, check pages and file names for student names, grades, or feedback. Copilot (signed in with your Drexel account) and ChatGPT Edu are Drexel-licensed. Claude chosen inside Copilot Premium runs under Copilot's protections; Claude on a personal account and other consumer tools are for Low Risk data only. Your Canvas token stays on your computer. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Use the Blackboard **export package**, not the archive. Before anything goes into an AI tool, check pages and file names for student names, grades, or feedback. Copilot (signed in with your Drexel account) can hold anything you could store in your Drexel OneDrive, including student records; ChatGPT Edu is Drexel-licensed but not for FERPA-protected student records. Claude chosen inside Copilot Premium runs under Copilot's protections; Claude on a personal account and other consumer tools are for Low Risk data only. Your Canvas token stays on your computer. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

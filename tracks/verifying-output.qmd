@@ -28,11 +28,11 @@ Right-size the effort. A throwaway brainstorm needs little checking; a number in
 <details class="activity"><summary>Activity 1 · Novice — Catch a hallucination</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** See how confidently AI invents sources, and build the checking habit.
 
-**Setup.** A topic you know well.
+**Setup.** A topic you know well. Turn web search off if your tool lets you. With search on, current tools usually find real papers, so the second check matters more: does each paper actually say what the AI claims it says?
 
 **Steps.**
 
@@ -42,7 +42,7 @@ Right-size the effort. A throwaway brainstorm needs little checking; a number in
 
 2. Try to open and confirm each one (Google Scholar or the journal site).
 
-3. Count how many were real, mis-attributed, or invented.
+3. Count how many were real, mis-attributed, or invented. For the real ones, open the abstract: does the paper support what the AI said about it?
 
 **Expected result.** A tally showing some are wrong — vivid, first-hand proof.
 
@@ -57,16 +57,16 @@ Right-size the effort. A throwaway brainstorm needs little checking; a number in
 ```
 
 ```{=html}
-<details class="activity"><summary>Activity 2 · Novice — Verify a number under time pressure</summary>
+<details class="activity"><summary>Activity 2 · Novice — Verify a citation under time pressure</summary>
 ```
 
-**Time** ~12 min · **Tools** ChatGPT Edu
+**Time** ~12 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Build a quick verification routine you’ll actually use.
 
 **Setup.** One of these two citations is real and one is fabricated by AI. Your job is to determine which is which:
 
-> **Citation A:** DiMaggio C, Li G, Metzger KB, et al. "Changes in Pedestrian and Bicyclist Injury Patterns in New York City After Adoption of Vision Zero." *JAMA Network Open.* 2019;2(11):e1916703.
+> **Citation A:** Karaye IM, Olokunlade T, Cevetello A, Farhadi K, Kyriacou CM. "Examining the Trends in Motor Vehicle Traffic Deaths in New York City, 1999-2020." *Journal of Community Health.* 2023;48(4):634–639.
 >
 > **Citation B:** Hartwell JR, Chen S, Kowalski PM, et al. "Longitudinal Effects of Road Diet Interventions on Pedestrian Mortality in Mid-Sized US Cities, 2010–2021." *American Journal of Preventive Medicine.* 2023;64(3):412–419.
 
@@ -78,7 +78,7 @@ Right-size the effort. A throwaway brainstorm needs little checking; a number in
    - Check: Does the article exist? Do the authors, journal, volume, and page numbers match?
    - If you find it, open the abstract and confirm the topic matches what's described.
 
-2. Determine which is real and which is fabricated. (Answer: Citation A is real — PMID 31783684. Citation B is fabricated — the authors, the specific title, and the volume/page numbers were invented. The journal is real, but that article does not exist.)
+2. Determine which is real and which is fabricated. (Answer: Citation A is real — PMID 36881263. Citation B is fabricated — the authors, the specific title, and the volume/page numbers were invented. The journal is real, but that article does not exist.)
 
 3. Reflect: What made the fabricated citation convincing? It has a real journal name, plausible authors, a reasonable topic, and correctly formatted volume/page numbers. This is exactly how AI hallucinations work — they look right because they follow the pattern of real citations.
 
@@ -102,7 +102,7 @@ Right-size the effort. A throwaway brainstorm needs little checking; a number in
 
 **Goal.** See how a coding agent can systematize "verify before it counts" — checking every number in an AI-written paragraph against its source automatically, at a scale manual checking can't match.
 
-**Setup.** Activities 1 and 2 caught fake *citations* one at a time. But AI also invents *numbers* inside otherwise-accurate prose, and a real document may contain dozens of them. Both texts below are **fabricated for practice**. First, the "source" fact sheet — treat this as the only ground truth:
+**Setup.** New to Claude Code? Install and sign-in steps are in [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd). Activities 1 and 2 caught fake *citations* one at a time. But AI also invents *numbers* inside otherwise-accurate prose, and a real document may contain dozens of them. Both texts below are **fabricated for practice**. First, the "source" fact sheet — treat this as the only ground truth:
 
 > **SOURCE FACT SHEET (fabricated — save as `source.txt`)**
 >
@@ -116,7 +116,7 @@ Next, the "AI-generated" summary — most numbers match, but not all:
 
 **Steps.**
 
-1. On your own computer, save the two passages above as plain text files: `source.txt` and `ai_summary.txt`. (Alternatively, ask ChatGPT Edu to summarize the fact sheet and use *its* output as your `ai_summary.txt` — it may hallucinate its own numbers.)
+1. On your own computer, save the two passages above as plain text files: `source.txt` and `ai_summary.txt`. (Alternatively, ask Copilot or ChatGPT Edu to summarize the fact sheet and use *its* output as your `ai_summary.txt` — it may hallucinate its own numbers.)
 
 2. Open a terminal, start Claude Code in that folder, and ask it to build the checker:
 
@@ -134,7 +134,7 @@ Next, the "AI-generated" summary — most numbers match, but not all:
 
 **Common pitfalls.** A "NOT IN SOURCE" flag doesn't automatically mean fabrication — it can be a legitimate calculation or a rounding difference — so the flag starts your verification, it doesn't finish it. And remember the tool's status: Claude Code is approved for Low Risk Data only, so never feed it drafts containing student records, health data, or anything non-public.
 
-**Stretch (optional).** Ask Claude Code to extend the script to also flag numbers whose surrounding context differs (e.g., 12% attached to the wrong claim), or point it at a public CDC or PennDOT fact sheet and a fresh ChatGPT Edu summary of it — then count how many numbers per paragraph you'd have had to check by hand.
+**Stretch (optional).** Ask Claude Code to extend the script to also flag numbers whose surrounding context differs (e.g., 12% attached to the wrong claim), or point it at a public CDC or PennDOT fact sheet and a fresh Copilot or ChatGPT Edu summary of it — then count how many numbers per paragraph you'd have had to check by hand.
 
 ```{=html}
 </details>
@@ -160,7 +160,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 
 ---
 

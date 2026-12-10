@@ -28,7 +28,7 @@ More context is not always better. Too much dilutes attention; the skill is pick
 <details class="activity"><summary>Activity 1 · Moderate — Fix a drift with better context</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu or Claude
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat; Claude for Low Risk Data only)
 
 **Goal.** Improve output by improving context, not by writing a longer prompt.
 
@@ -64,7 +64,7 @@ More context is not always better. Too much dilutes attention; the skill is pick
 
 **Common pitfalls.** More text isn’t better context; instructions alone often aren’t enough. The example is the anchor.
 
-**Stretch (optional).** Turn the working context (role + rules + example) into a reusable custom GPT or Claude skill for monthly updates.
+**Stretch (optional).** Turn the working context (role + rules + example) into a reusable Copilot agent, ChatGPT Edu plugin, or Claude skill for monthly updates.
 
 ```{=html}
 </details>
@@ -74,7 +74,7 @@ More context is not always better. Too much dilutes attention; the skill is pick
 <details class="activity"><summary>Activity 2 · Moderate — Trim the context</summary>
 ```
 
-**Time** ~12 min · **Tools** ChatGPT Edu or Claude
+**Time** ~12 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat; Claude for Low Risk Data only)
 
 **Goal.** Cut noise so the signal lands.
 
@@ -166,7 +166,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [Anthropic Prompt Library](https://docs.anthropic.com/en/resources/prompt-library/library) — worked prompt/context examples.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).
 
 ---
 

@@ -43,7 +43,7 @@ The recommended drafting workflow is Activity 1 below: you write the section, AI
 <details class="activity"><summary>Activity 1 · Advanced — Tighten a section against a reporting checklist</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Practice the sanctioned pattern — you write it, AI critiques it against a standard. Use a reporting guideline to strengthen a methods section you have already drafted yourself.
 
@@ -65,7 +65,7 @@ The recommended drafting workflow is Activity 1 below: you write the section, AI
 
 **Check your work.** Every added detail must match your real methods — don't let AI invent procedures you didn't use.
 
-**Common pitfalls.** AI "improves" by adding things you didn't do. You own accuracy. Use an approved tool for unpublished work.
+**Common pitfalls.** AI "improves" by adding things you didn't do. You own accuracy. Keep unpublished work in a Drexel tool: Copilot Premium first; ChatGPT Edu is fine if the draft has no PHI or other restricted data.
 
 **Stretch (optional).** Generate a STROBE/CONSORT compliance table to submit with the paper.
 
@@ -77,7 +77,7 @@ The recommended drafting workflow is Activity 1 below: you write the section, AI
 <details class="activity"><summary>Activity 2 · Advanced — Structure a response to reviewers</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Organize a clear, point-by-point reviewer response — while respecting confidentiality. This is a structural/administrative use of AI, not substantive drafting: every scientific decision in the letter is one you already made; AI only formats and organizes it.
 
@@ -129,7 +129,7 @@ The recommended drafting workflow is Activity 1 below: you write the section, AI
 <details class="activity"><summary>Activity 3 · Advanced — Cross-check your manuscript package with Claude Cowork</summary>
 ```
 
-**Time** ~20 min · **Tools** Claude Cowork (personal/PI-purchased — not Drexel-supported; Low Risk Data only)
+**Time** ~20 min · **Tools** Claude Cowork (Anthropic's desktop agent, not Microsoft's Copilot Cowork; personal/PI-purchased — not Drexel-supported; Low Risk Data only)
 
 **Goal.** Extend the "AI as reviewer" pattern across files instead of one document. Before submission, your methods section, supplementary materials, and reporting checklist must agree with each other — journals and reviewers absolutely catch internal inconsistencies. Cowork connects to a folder and reads all three at once, so it can flag where they disagree.
 
@@ -196,19 +196,19 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 - [ICMJE: AI Use by Authors](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html) — disclosure requirements (cover letter and manuscript), no AI authorship, and author responsibility for AI-assisted content.
 - [COPE: Authorship and AI Tools](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools) — AI as a tool, not a contributor; document which tools you used, transparently.
 - [EQUATOR Network](https://www.equator-network.org) — reporting guidelines (STROBE, CONSORT, etc.).
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 
 ---
 
 ## Navigate
 
-**Next in this track:** [Writing Your Course AI Policy](course-ai-policy.qmd)
+**Next in this track:** [AI for Design & Visual Communication](design-visual-communication.qmd)
 
 **Related topics:** [Literature Review & Evidence Synthesis](literature-review.qmd) · [Verifying AI Output](verifying-output.qmd)
 
 ::: {.callout-warning}
 ## Data rules
-**Never** paste a manuscript you're reviewing into any AI tool; use approved tools for your own drafts and disclose AI use. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+**Never** paste a manuscript you're reviewing into any AI tool; use Copilot Premium (or ChatGPT Edu, for drafts with no restricted data) for your own drafts and disclose AI use. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

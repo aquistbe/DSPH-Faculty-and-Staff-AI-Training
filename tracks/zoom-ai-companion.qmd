@@ -25,7 +25,7 @@ Zoom AI Companion is included with Drexel's Zoom accounts for faculty, staff, an
 - **Ask AI Companion:** during a meeting, ask questions such as "What did I miss?" or "What was decided about the budget?"
 - **Recording summaries:** for cloud recordings, a summary and chapters you can skim instead of rewatching.
 
-**Drexel's data rule depends on recording.** Drexel's AI Tools page lists AI Companion as approved for **High Risk Data when the meeting is not recorded or transcribed**, and **Low Risk Data when it is recorded or transcribed**. In practice: summaries of unrecorded meetings are the safer default. Once you record or transcribe, treat the content as if it could become public.
+**Drexel's data rule depends on recording.** Drexel's AI Tools page lists AI Companion as approved for **High Risk Data when the meeting is not recorded or transcribed**, and **Low Risk Data when it is recorded or transcribed**. In practice: summaries of unrecorded meetings are the safer default. Once you record or transcribe, treat the content as if it could become public. An AI Companion **meeting summary on its own is not a transcription**: "transcribed" means you turned on Zoom's recording or transcript (audio transcript or live captions saved to a file). So a summary of an unrecorded meeting with no saved transcript stays at High Risk. Still leave AI Companion off when the conversation itself shouldn't be captured at all — see [When to leave it off](#when-to-leave-it-off).
 
 **Tell people.** When AI Companion is summarizing, Zoom shows participants a notice. Say it out loud too, at the start: "I'm using AI Companion to take notes; the summary will go to [who]." Some people speak less freely when they know a summary is being made, and they should get to decide.
 
@@ -87,14 +87,14 @@ Use a low-stakes meeting for all activities: a routine team check-in, a planning
 <details class="activity"><summary>Activity 3 · Novice — Turn a summary into a follow-up email</summary>
 ```
 
-**Time** ~10 min · **Tools** Zoom summary, the Copilot pane in Outlook or ChatGPT Edu
+**Time** ~10 min · **Tools** Zoom summary + Copilot Premium in Outlook (No Premium? the Copilot Chat pane in Outlook, or ChatGPT Edu)
 
 **Goal.** Get from meeting to follow-up in one step.
 
 **Steps.**
 
 1. Copy your edited summary from Activity 1.
-2. In the Copilot pane in Outlook (see [Copilot for Email](copilot-email.qmd)) or ChatGPT Edu, type:
+2. In Copilot in Outlook (see [Copilot for Email](copilot-email.qmd)) — or ChatGPT Edu if you don't have Copilot and the meeting had no PHI or student records — type:
 
    > Turn these meeting notes into a short follow-up email to the attendees: two sentences of summary, then a table of action items with owner and due date. Flag any action item without an owner or date instead of guessing.
 
@@ -123,7 +123,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "Under Drexel's data classification, when is Zoom AI Companion approved for High Risk Data?", "options": ["When the meeting is not recorded or transcribed", "Always", "Only when the meeting is recorded", "Never"], "answer": 0, "explain": "Drexel lists AI Companion as High Risk Data when not recorded or transcribed, and Low Risk Data when recorded or transcribed."}, {"q": "The summary says 'The team agreed to move the deadline.' Your notes say someone suggested it and no one decided. What do you do?", "options": ["Correct the summary before sharing it", "Share it as is; the AI heard the meeting", "Delete the whole summary", "Ask the AI to confirm"], "answer": 0, "explain": "Summaries often turn suggestions into decisions. Edit before you share; you're responsible for what goes out."}, {"q": "Which meeting should not use AI Companion?", "options": ["An advising meeting about a student's accommodations", "A weekly team planning check-in", "A practice run of a conference talk", "A committee meeting on event logistics"], "answer": 0, "explain": "Individual student matters, personnel issues, and identifiable research data are meetings to leave AI Companion off."}]}
+{"questions": [{"q": "Under Drexel's data classification, when is Zoom AI Companion approved for High Risk Data?", "options": ["When the meeting is not recorded or transcribed", "Always", "Only when the meeting is recorded", "Never"], "answer": 0, "explain": "Drexel lists AI Companion as High Risk Data when not recorded or transcribed, and Low Risk Data when recorded or transcribed. A meeting summary on its own is not a transcript."}, {"q": "The summary says 'The team agreed to move the deadline.' Your notes say someone suggested it and no one decided. What do you do?", "options": ["Correct the summary before sharing it", "Share it as is; the AI heard the meeting", "Delete the whole summary", "Ask the AI to confirm"], "answer": 0, "explain": "Summaries often turn suggestions into decisions. Edit before you share; you're responsible for what goes out."}, {"q": "Which meeting should not use AI Companion?", "options": ["An advising meeting about a student's accommodations", "A weekly team planning check-in", "A practice run of a conference talk", "A committee meeting on event logistics"], "answer": 0, "explain": "Individual student matters, personnel issues, and identifiable research data are meetings to leave AI Companion off."}]}
 </script>
 </div>
 
@@ -137,13 +137,13 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 ## Navigate
 
-**Back to track overview:** [Everyday Tools](everyday-tools.qmd)
+**Next in this track:** [Acrobat AI Assistant for Long Documents](acrobat-ai-assistant.qmd)
 
 **Related topics:** [Copilot for Email in Outlook](copilot-email.qmd) · [Collaborating on Projects](collaborating-on-projects.qmd) · [Data Security & Classification Deep-Dive](data-security-classification.qmd)
 
 ::: {.callout-warning}
 ## Data rules
-Zoom AI Companion is approved for **High Risk Data when meetings are not recorded or transcribed**, and **Low Risk Data when they are**. Tell participants when it's on, review summaries before sharing, and leave it off for personnel, student, patient, and research-participant matters. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Zoom AI Companion is approved for **High Risk Data when meetings are not recorded or transcribed** (a meeting summary on its own is not a transcript), and **Low Risk Data when they are**. Tell participants when it's on, review summaries before sharing, and leave it off for personnel, student, patient, and research-participant matters. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

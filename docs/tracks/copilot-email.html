@@ -236,7 +236,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Email is where most staff and faculty time goes, and it is where Copilot is most useful day to day. Copilot runs inside Drexel’s Microsoft 365, so you work on the email where it already is. <strong>Copilot Premium</strong> is approved for protected health information when used per University policy, and <strong>Copilot Chat</strong> for <strong>High Risk Data</strong> when you are signed in with your Drexel account. ChatGPT Edu or a personal tool would mean copying messages out of Outlook.</p>
+<p>Email is where most staff and faculty time goes, and it is where Copilot is most useful day to day. Copilot runs inside Drexel’s Microsoft 365, so you work on the email where it already is. <strong>Copilot</strong> (Copilot Premium, or Copilot Chat signed in with your Drexel account) is approved for <strong>High Risk Data</strong>, including protected health information when used per University policy: anything you can store in your Drexel OneDrive. ChatGPT Edu or a personal tool would mean copying messages out of Outlook.</p>
 <p><strong>Which Copilot you have matters.</strong> Drexel offers two versions, and they look similar in Outlook. The activities are written for <strong>Copilot Premium</strong>, free for faculty and professional staff who <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request">opt in</a>. If you don’t have it, each activity has a <strong>No Premium?</strong> note for <strong>Copilot Chat</strong>, which everyone at Drexel has.</p>
 <table class="caption-top table">
 <colgroup>
@@ -300,7 +300,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Open any email thread. You should see a <strong>Summarize</strong> (or <strong>Summary by Copilot</strong>) bar at the top. Everyone with a Drexel account has this.</li>
 <li>Look for the <strong>Copilot</strong> icon in the toolbar and open the Copilot pane. This is where you type requests.</li>
 <li>Start a new email. With Copilot Premium, you’ll see <strong>Draft with Copilot</strong> in the message window, and <strong>Coaching by Copilot</strong> once you’ve written something. You’ll use both in Activities 3 and 4.</li>
-<li>Find the <strong>Work IQ</strong> switch in Copilot. Leave it off for these activities.</li>
+<li>Find the <strong>Work / Web</strong> switch (Work IQ) in the Copilot pane. Set it to <strong>Web</strong> (Work IQ off) for these activities.</li>
 </ol>
 <p><strong>No Premium?</strong> You won’t see Draft with Copilot or Coaching. Use the Copilot pane for Activities 3 and 4 instead.</p>
 <p><strong>Expected result.</strong> You can find the Summarize bar, the Copilot pane, and (with Premium) Draft with Copilot.</p>
@@ -309,7 +309,7 @@ ul.task-list li input[type="checkbox"] {
 <details class="activity"><summary>Activity 2 · Novice — Summarize a thread and pull out action items</summary>
 <p><strong>Time</strong> ~10 min · <strong>Tools</strong> Copilot in Outlook (Summarize button and Copilot pane)</p>
 <p><strong>Goal.</strong> Catch up on a long thread in one minute, without missing what you owe people.</p>
-<p><strong>Setup.</strong> Open the demo thread file, or forward the text to yourself so it sits in your inbox as one email. With a real thread, open it in Outlook.</p>
+<p><strong>Setup.</strong> The demo thread is a Word file, and the Summarize button only appears on email. Open the file, copy the whole thread, and paste it into a new email to yourself, then open that email in Outlook. With a real thread, just open it in Outlook.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>With the thread open, click <strong>Summarize</strong> at the top. For a more structured result, open the Copilot pane and type:</p>
@@ -398,7 +398,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="navigate" class="level2">
 <h2 class="anchored" data-anchor-id="navigate">Navigate</h2>
-<p><strong>Back to track overview:</strong> <a href="../tracks/everyday-tools.html">Everyday Tools</a></p>
+<p><strong>Next in this track:</strong> <a href="../tracks/zoom-ai-companion.html">Zoom AI Companion for Meetings</a></p>
 <p><strong>Related topics:</strong> <a href="../tracks/verifying-output.html">Verifying AI Output</a> · <a href="../tracks/data-security-classification.html">Data Security &amp; Classification Deep-Dive</a> · <a href="../tracks/grant-administration.html">Grant Administration with AI</a></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -410,7 +410,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Copilot Chat signed in with your Drexel account is approved for <strong>High Risk Data</strong>, so it can work with your real email. That does not change the rules for what you forward or share: PHI, protected student records, and identifiable research data still follow HIPAA, FERPA, your IRB protocol, and any data use agreement. For practice, use the demo thread. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Copilot (Copilot Premium, or Copilot Chat signed in with your Drexel account) is approved for <strong>High Risk Data</strong>: anything you can store in your Drexel OneDrive, but never Restricted data. So it can work with your real email. That does not change the rules for what you forward or share: PHI, protected student records, and identifiable research data still follow HIPAA, FERPA, your IRB protocol, and any data use agreement. For practice, use the demo thread. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
@@ -486,6 +486,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -498,10 +504,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

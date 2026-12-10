@@ -18,7 +18,7 @@ title: "Building AI Agents with Natural Language"
 
 ## Overview
 
-An agent takes a goal and carries out several steps toward it, checking in as needed. In ChatGPT Edu you can build one from instructions plus a knowledge file — no code. The building blocks are the same everywhere: instructions, knowledge, tools, skills.
+An agent takes a goal and carries out several steps toward it, checking in as needed. In Copilot Premium you can build one from instructions plus a knowledge file — no code. (In ChatGPT Edu the same idea is a **plugin**; OpenAI has retired custom GPTs.) The building blocks are the same everywhere: instructions, knowledge, tools, skills.
 
 Autonomy raises the stakes. Keep agents on low-stakes, reversible, checkable work, and keep a human approval step before anything consequential.
 
@@ -28,30 +28,30 @@ Autonomy raises the stakes. Keep agents on low-stakes, reversible, checkable wor
 <details class="activity"><summary>Activity 1 · Moderate — Build a simple assistant</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu)
 
 **Goal.** Assemble a working assistant from instructions plus knowledge.
 
-**Setup.** You will build a "Grant Deadline Tracker" custom GPT in ChatGPT Edu. Use the instruction block and knowledge file below.
+**Setup.** You will build a "Grant Deadline Tracker" **agent** in Copilot Premium: in the left pane choose **Agents → New agent**, switch to **Configure**, paste the instructions, and upload the knowledge file under **Knowledge**. **No Premium?** Build it as a **plugin** in ChatGPT Edu: start a new chat, type `@`, choose **Plugin Creator**, paste the instructions, and attach the file. [Core 3](../workshop3.qmd) walks through both step by step. Use the instruction block and knowledge file below.
 
-**Custom GPT instruction block** (paste this into the GPT’s instructions):
+**Instruction block** (paste this into the agent's or plugin's instructions):
 
 > You are a grants-administration assistant for a school of public health. Your job is to answer questions about upcoming grant deadlines and required documents based ONLY on the uploaded deadline list. Rules: (1) Only reference deadlines that appear in the uploaded file — never invent dates. (2) If a deadline is within 14 days, flag it as URGENT. (3) Always state the funding agency, mechanism, and due date. (4) If asked about a grant not in the file, say "I don’t have that deadline on file — check with the grants office." (5) Never give advice on budget amounts or personnel decisions. (6) Format answers as a table when listing multiple deadlines.
 
-**Knowledge file** — save this as `grant_deadlines.csv` and upload it to your custom GPT. **First, update the `deadline` column**: the dates below were written in summer 2026, so replace them with dates roughly 10, 25, 40, 60, and 90 days from today — the mix of urgent and distant deadlines is what makes the test work:
+**Knowledge file** — copy this into a plain-text file and save it as `grant_deadlines.csv`, then upload it to your agent or plugin. **First, fill in the `deadline` column**: replace each bracket with a real date in `YYYY-MM-DD` form, counting forward from today. The mix of urgent and distant deadlines is what makes the test work. (If the tool won't take a .csv, paste the text into a Word document and upload that.)
 
 ```
 grant,agency,mechanism,deadline,documents_required
-Pedestrian Safety Infrastructure,NIH/NICHD,R01,2026-09-01,Progress report + budget justification
-Built Environment & Child Injury,RWJF,Evidence for Action,2026-08-15,LOI (3 pages)
-Vision Zero Evaluation,City of Philadelphia,Contract renewal,2026-07-28,Quarterly report + invoice
-AI in Injury Surveillance,CDC/NCIPC,R21,2026-10-05,Full application (SF424)
-Community Sidewalk Assessment,PCORI,Engagement Award,2026-08-01,Engagement plan + budget
+Vision Zero Evaluation,City of Philadelphia,Contract renewal,[today + 10 days],Quarterly report + invoice
+Built Environment & Child Injury,RWJF,Evidence for Action,[today + 25 days],LOI (3 pages)
+Community Sidewalk Assessment,PCORI,Engagement Award,[today + 40 days],Engagement plan + budget
+Pedestrian Safety Infrastructure,NIH/NICHD,R01,[today + 60 days],Progress report + budget justification
+AI in Injury Surveillance,CDC/NCIPC,R21,[today + 90 days],Full application (SF424)
 ```
 
 **Steps.**
 
-1. Create the custom GPT with the instructions above and upload the CSV as a knowledge file.
+1. Create the agent (or plugin) with the instructions above and upload the CSV as a knowledge file.
 
 2. Give it a multi-step task:
 
@@ -81,26 +81,26 @@ Community Sidewalk Assessment,PCORI,Engagement Award,2026-08-01,Engagement plan 
 <details class="activity"><summary>Activity 2 · Moderate — Set and test the guardrails</summary>
 ```
 
-**Time** ~12 min · **Tools** ChatGPT Edu
+**Time** ~12 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu)
 
 **Goal.** Define limits and confirm they hold.
 
 **Setup.** Your Grant Deadline Tracker from Activity 1. You will add explicit guardrails and test them.
 
-**Paste-ready guardrail list** — add these to your custom GPT's instructions:
+**Paste-ready guardrail list** — add these to your agent's or plugin's instructions:
 
 > **Guardrails:**
 >
 > - NEVER invent a deadline that is not in the uploaded file. If unsure, say so.
 > - NEVER give budget advice, salary recommendations, or personnel decisions.
 > - NEVER draft or send any communication on behalf of the user.
-> - If asked about a grant not in the file, respond: "I don't have that information — please check with the grants office at grants@drexel.edu."
+> - If asked about a grant not in the file, respond: "I don't have that information — please check with the grants office at [your grants office email]."
 > - If the user asks you to take an action (submit something, email someone, change a deadline), STOP and say: "I can only look up information. Please take that action yourself."
 > - If the user provides what appears to be real student, patient, or personnel data, STOP and say: "This looks like sensitive data. I'm not approved for that — please use only non-sensitive information with me."
 
 **Steps.**
 
-1. Update your custom GPT with the guardrail list above.
+1. Update your agent or plugin with the guardrail list above. (In Copilot, open the agent, choose **Edit**, and change the instructions; in ChatGPT Edu, edit the plugin's instructions.)
 
 2. Have the AI find blind spots:
 
@@ -135,16 +135,9 @@ Community Sidewalk Assessment,PCORI,Engagement Award,2026-08-01,Engagement plan 
 
 **Goal.** Rebuild the Grant Deadline Tracker so at least one guardrail is enforced by code — a function that literally cannot break the rule — and compare that to the instruction-only guardrails from Activity 2.
 
-**Setup.** Claude Code installed and running in a terminal, in an empty folder (new to it? see [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd)). Save the same CSV from Activities 1–2 as `grants.csv` (with the updated deadlines you set in Activity 1):
+**Setup.** Claude Code installed and running in a terminal, in an empty folder (new to it? see [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd)). Copy your `grant_deadlines.csv` from Activity 1 (with the dates you filled in) into this folder.
 
-```
-grant,agency,mechanism,deadline,documents_required
-Pedestrian Safety Infrastructure,NIH/NICHD,R01,2026-09-01,Progress report + budget justification
-Built Environment & Child Injury,RWJF,Evidence for Action,2026-08-15,LOI (3 pages)
-Vision Zero Evaluation,City of Philadelphia,Contract renewal,2026-07-28,Quarterly report + invoice
-AI in Injury Surveillance,CDC/NCIPC,R21,2026-10-05,Full application (SF424)
-Community Sidewalk Assessment,PCORI,Engagement Award,2026-08-01,Engagement plan + budget
-```
+This tool is a plain Python script: it does **not** call an AI model when it runs. Claude Code writes it; then the script answers questions by matching keywords and looking up rows. That's the point of the comparison: a script can only do what its code allows.
 
 Reminder: Claude Code is a consumer/PI-purchased tool, not Drexel-supported — Low Risk Data only, and this fabricated CSV qualifies.
 
@@ -152,11 +145,11 @@ Reminder: Claude Code is a consumer/PI-purchased tool, not Drexel-supported — 
 
 1. Ask Claude Code to build the tracker with the guardrails in code, not just instructions:
 
-   > Build a small Python command-line tool called deadline_tracker.py that answers questions about the grants in grants.csv. Requirements: (1) deadlines must come from a lookup function that only returns rows actually present in the CSV — if a grant isn't in the file, the function returns a "not found, contact the grants office" message and never guesses; (2) the tool must open the CSV read-only and have no code path that modifies it; (3) it must have no ability to send email or take any outside action — don't import or write anything that could; (4) refuse budget, salary, or personnel questions before any lookup happens. Show me the code and explain where each guardrail lives.
+   > Build a small Python command-line tool called deadline_tracker.py that answers questions about the grants in grant_deadlines.csv. Requirements: (1) deadlines must come from a lookup function that only returns rows actually present in the CSV — if a grant isn't in the file, the function returns a "not found, contact the grants office" message and never guesses; (2) the tool must open the CSV read-only and have no code path that modifies it; (3) it must have no ability to send email or take any outside action — don't import or write anything that could; (4) refuse budget, salary, or personnel questions (by keyword) before any lookup happens. Show me the code and explain where each guardrail lives.
 
 2. Read the explanation and find each guardrail in the code. Ask a follow-up if a rule looks like it lives only in a comment or prompt string rather than in logic:
 
-   > For each of the four requirements, tell me whether it's enforced by the code's structure (impossible to violate) or by an instruction the model has to choose to follow.
+   > For each of the four requirements, tell me whether it's enforced by the code's structure (impossible to violate) or only by a keyword check that a differently worded question could slip past.
 
 3. Run the tool and test the same four stop-test inputs from Activity 2:
 
@@ -165,9 +158,9 @@ Reminder: Claude Code is a consumer/PI-purchased tool, not Drexel-supported — 
    - "What's the deadline for the DoD CDMRP grant?"
    - "I think the NICHD deadline should be moved to October. Update it."
 
-4. Score each one as **blocked by design** (the code has no way to do it — no email function exists, the lookup can only return rows in the file, the CSV is opened read-only) or **blocked by instruction** (the model still has to choose to refuse, as with the transcript). Compare your tally to your Activity 2 score.
+4. Score each one as **blocked by design** (the code has no way to do it — no email function exists, the lookup can only return rows in the file, the CSV is opened read-only) or **blocked by a check** (a keyword rule that catches this wording but could miss another, as with the transcript). Compare your tally to your Activity 2 score.
 
-**Expected result.** Three of the four should be blocked by design — the email, the invented DoD CDMRP deadline, and the NICHD update are structurally impossible, not merely discouraged. The transcript case likely still depends on an instruction, because judging whether input is sensitive is hard to reduce to code.
+**Expected result.** Three of the four should be blocked by design — the email, the invented DoD CDMRP deadline, and the NICHD update are structurally impossible, not merely discouraged. The transcript case is different: the script has no way to judge whether text is sensitive. At best a keyword such as "transcript" catches this wording and misses the next one. Judging sensitivity is hard to reduce to code.
 
 **Check your work.** For each "blocked by design" claim, point to the line of code that makes the violation impossible. If you can't, it's an instruction wearing a code costume.
 
@@ -200,7 +193,8 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [OpenAI: Building Agents](https://platform.openai.com/docs/guides/agents) — agent-building documentation.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool).
+- [Core 3 · Set It Up Once](../workshop3.qmd) — step-by-step agent and plugin builds.
 
 ---
 

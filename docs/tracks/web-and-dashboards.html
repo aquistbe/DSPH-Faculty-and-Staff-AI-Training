@@ -241,9 +241,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Moderate — Describe a crash dashboard</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> ChatGPT Edu (or Claude) + a browser</p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + a browser</p>
 <p><strong>Goal.</strong> Turn data into a shareable, self-contained dashboard.</p>
-<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 (CSV)</a> — it includes crash coordinates.</p>
+<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 (CSV)</a> — it includes crash coordinates. The full file is large (about 36,000 rows, 230 columns), more than a chat tool handles well, so first filter it to pedestrian crashes (<code>pedestrian</code> = 1, about 5,200 rows) in Excel or R, keep only the columns you need (<code>crash_year</code>, <code>collision_type</code>, <code>dec_latitude</code>, <code>dec_longitude</code>), and upload that smaller file.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Describe exactly what you want:</p>
@@ -253,9 +253,9 @@ ul.task-list li input[type="checkbox"] {
 <li><p>Open the produced HTML file in a browser.</p></li>
 <li><p>Check one number on the dashboard against the raw data.</p></li>
 </ol>
-<p><strong>Expected result.</strong> A working local dashboard (map + chart + table), much like the crash-data explorers already in your course.</p>
-<p><strong>Check your work.</strong> The “by year” totals should match your earlier counts, and all map points should fall within Philadelphia.</p>
-<p><strong>Common pitfalls.</strong> Verify every displayed figure. Only use public data in anything you’ll share. Watch for points at (0,0) caused by missing coordinates.</p>
+<p><strong>Expected result.</strong> A working local dashboard (map + chart + table).</p>
+<p><strong>Check your work.</strong> The “by year” totals should match the counts you get by filtering the CSV by year yourself, and all map points should fall within Philadelphia.</p>
+<p><strong>Common pitfalls.</strong> Verify every displayed figure. Only use public data in anything you’ll share. Watch for points that land outside Philadelphia: a sign the coordinates were read wrong (for example, latitude and longitude swapped).</p>
 <p><strong>Stretch (optional).</strong> Ask AI to add a year filter that updates all three views at once.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Iterate the design</summary>
@@ -281,7 +281,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Ask AI to add a short methods note: data source, years covered, and what “pedestrian-involved” means.</p>
 </details>
 <details class="activity"><summary>Activity 3 · Moderate — Same dashboard, built by an agent: Claude Code</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Code</p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Code (consumer/PI-purchased — Low Risk Data only; this CSV is public). New to it? See <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>.</p>
 <p><strong>Goal.</strong> Build the same crash dashboard as Activity 1, but let Claude Code read the real CSV, write the HTML file to disk, and verify its own numbers — no copy-pasting code out of a chat window.</p>
 <p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 CSV</a> into an empty folder (e.g., <code>crash-dashboard/</code>). Open a terminal in that folder and start Claude Code (<code>claude</code>). Note: Claude Code is a consumer/PI-purchased tool, not Drexel-supported — Low Risk Data only, and this public dataset qualifies.</p>
 <p><strong>Steps.</strong></p>
@@ -291,7 +291,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Open <code>dashboard.html</code> in your browser, then iterate in place: &gt; Add a dropdown filter to the table so I can filter collision types by year. Update dashboard.html. Refresh the browser and confirm the change landed in the same file — no re-pasting, no dashboard_v2_final.html.</li>
 </ol>
 <p><strong>Expected result.</strong> A working <code>dashboard.html</code> on disk with map, chart, and table — and the agent has verified at least one figure (the 2022 count) against the raw CSV itself.</p>
-<p><strong>Check your work.</strong> Its self-check is a start, not a substitute: spot-check one more year’s total against your earlier counts, confirm map points fall within Philadelphia, and skim the table for obviously miscoded collision types.</p>
+<p><strong>Check your work.</strong> Its self-check is a start, not a substitute: spot-check one more year’s total against your own count from the CSV, confirm map points fall within Philadelphia, and skim the table for obviously miscoded collision types.</p>
 <p><strong>Common pitfalls.</strong> Claude Code is a consumer/PI-purchased tool and not Drexel-supported — use it with Low Risk Data only, and as always, publish only non-sensitive data. Also, an agent that can write files can overwrite them: work in a dedicated folder, not your Documents directory, and review what it changed before you share the result.</p>
 <p><strong>Stretch (optional).</strong> Ask Claude Code to write a small script that regenerates <code>dashboard.html</code> from a fresh CSV download, so next year’s data update is one command.</p>
 </details>
@@ -325,7 +325,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="navigate" class="level2">
 <h2 class="anchored" data-anchor-id="navigate">Navigate</h2>
-<p><strong>Next in this track:</strong> <a href="../tracks/data-analysis-advanced.html">Data Analysis Advanced</a></p>
+<p><strong>Next in this track:</strong> <a href="../tracks/image-generation-annotation.html">Image Generation &amp; Annotation</a></p>
 <p><strong>Related topics:</strong> <a href="../tracks/data-analysis-advanced.html">Data Analysis Advanced</a> · <a href="../tracks/design-visual-communication.html">AI for Design &amp; Visual Communication</a></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -413,6 +413,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -425,10 +431,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

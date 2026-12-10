@@ -14,15 +14,22 @@ Design courses, build teaching materials, and create student resources with AI
 
 :::{.callout-note}
 ## Elective Session
-This is an **elective**, offered once a year by demand, and aimed at **faculty and instructors** who design courses and teaching materials. Dates are announced by school email and posted on the [home page](index.qmd#schedule). It builds on the prompting framework (PTCF) from [Core 1](workshop1.qmd) and the custom GPTs and shared Projects from [Core 3](workshop3.qmd).
+This is an **elective**, offered once a year by demand, and aimed at **faculty and instructors** who design courses and teaching materials. Dates are announced by school email and posted on the [home page](index.qmd#schedule). It builds on the prompting framework (PTCF) from [Core 1](workshop1.qmd) and the reusable assistants (Copilot agents and ChatGPT Edu plugins) from [Core 3](workshop3.qmd).
+:::
+
+:::{.callout-tip}
+## How This Session Works on Zoom
+- Put **Zoom and your browser side by side**, and have Word and PowerPoint open if you use Copilot Premium.
+- **React with 👍** in Zoom when you finish a step. **Stuck? Say so in the Zoom chat.**
+- Bring the learning objectives (or outline) for one session you teach. Nothing with student information.
 :::
 
 ## What You'll Leave With
 
 By the end of this hour, you will be able to:
 
-1. Use **ChatGPT Edu** to draft and refine course materials---learning objectives, session outlines, active-learning activities, and assessments
-2. Use **Copilot Chat** or **ChatGPT Edu** to turn an outline into a syllabus section, slide text, and a rubric you paste into Word, PowerPoint, and Excel
+1. Use **Copilot Premium** inside Word and PowerPoint (or Copilot Chat / ChatGPT Edu without Premium) to draft and refine course materials---learning objectives, session outlines, a syllabus section, slides, and a rubric
+2. Use **ChatGPT Edu** for longer back-and-forth drafting, and build a reusable "Lesson Planner" as a Copilot agent or ChatGPT Edu plugin
 3. *Optional, if you already use them:* use **Claude Code**, **OpenAI Codex**, or the **Claude desktop app** to build course pages as HTML you paste into Canvas
 4. Use **Gemini Notebook** (formerly NotebookLM --- renamed July 2026; old links redirect) to turn your own readings into student study guides, quizzes, and audio overviews---grounded in your sources
 5. Apply **backward design**: start from learning objectives and let AI help build aligned activities and assessments
@@ -34,7 +41,7 @@ By the end of this hour, you will be able to:
 |------|---------|
 | 0:00--0:08 | Overview: where AI fits in course design; which tools to use for what |
 | 0:08--0:23 | Ethics & Governance: integrity, accuracy, accessibility, and FERPA |
-| 0:23--0:42 | Activity 1: From objectives to an aligned session (ChatGPT Edu, Copilot Chat, or an agentic tool) |
+| 0:23--0:42 | Activity 1: From objectives to an aligned session (Copilot Premium, ChatGPT Edu, or an agentic tool) |
 | 0:42--0:57 | Activity 2: Turn your readings into student materials (Gemini Notebook) |
 | 0:57--1:00 | Wrap-up and what to build next |
 
@@ -46,8 +53,8 @@ By the end of this hour, you will be able to:
 
 **The tools, and what each is best at.**
 
-- **ChatGPT Edu** (Drexel-approved) --- open-ended drafting and refining: learning objectives, session outlines, case studies, discussion prompts, and rubrics. Build a **custom GPT** (from Core 3)---a "Lesson Planner" or "Rubric Builder"---once, and reuse and share it with colleagues. Use the current default model in the Drexel workspace.
-- **Copilot Chat** (Drexel-approved) --- the same kind of drafting, with output shaped for your Office files: a syllabus section to paste into Word, slide-by-slide text for PowerPoint, a rubric table for Excel. With Copilot Chat you paste or upload, then copy the result back. Faculty who opt in to **Copilot Premium** can run the same prompts in the Copilot pane inside Word and PowerPoint (see [Tools & Access](tools.qmd)).
+- **Copilot Premium** (main tool; free opt-in for faculty) --- drafting and refining right where the material lives: a syllabus section in Word, a deck in PowerPoint, a rubric table in Word or Excel. Build a reusable **Copilot agent** (from Core 3)---a "Lesson Planner" or "Rubric Builder"---once, and share it with colleagues. **No Premium?** Copilot Chat does the same drafting; you paste or upload, then copy the result back (see [Tools & Access](tools.qmd)).
+- **ChatGPT Edu** (Drexel-approved) --- open-ended drafting and refining: learning objectives, session outlines, case studies, discussion prompts, and rubrics. The same "Lesson Planner" can be a **ChatGPT Edu plugin** (Core 3). Use the current default model in the Drexel workspace. Not for FERPA-protected student records.
 - **Gemini Notebook** (Google) --- *source-grounded*: upload your own readings, lecture notes, or a chapter and generate study guides, quizzes, briefing docs, and **Audio Overviews**, all with inline citations to your sources. Excellent for student-facing materials---but a consumer/Google tool, so treat it as **Low Risk Data only** unless Drexel has approved it, and use public or non-sensitive sources. Confirm on Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 - **Agentic tools (optional)** --- **Claude Code**, **OpenAI Codex**, and the **Claude desktop app** can work with files in a folder: build a set of Canvas pages as HTML, check every link, and fix problems across many files at once. They are not Drexel-supported. Course materials with **no student data** (objectives, outlines, your own slides, public readings) are low-risk, so these tools are fine for curriculum work. Student data never goes in.
 
@@ -60,7 +67,7 @@ Objectives → assessment → activities → materials. Ask AI to help at each s
 
 ## Ethics & Governance: Integrity, Accuracy, Accessibility, and Student Data (15 min)
 
-*The ethics thread runs through the core sessions---how AI fails and who's accountable (Core 1), verifying and disclosing in daily work (Core 2), data and consent in shared use (Core 3)---and comes together in [Core 4: Verify, Disclose, Decide](workshop5.qmd). This elective applies that thread to teaching, which adds its own duties: you are handing materials to students who will trust them, and you are handling student data.*
+*The ethics thread runs through the core sessions---how AI fails and who's accountable (Core 1), checking before you use it (Core 2), guardrails when you set up an assistant others will use (Core 3)---and comes together in [Core 4: Verify, Disclose, Decide](workshop5.qmd). This elective applies that thread to teaching, which adds its own duties: you are handing materials to students who will trust them, and you are handling student data.*
 
 **Model the integrity you ask of students.** Set a clear AI policy for your course, and be transparent with students about where and how you used AI to build it. The standard you hold students to is more credible when your own use is open and intentional.
 
@@ -69,11 +76,11 @@ Objectives → assessment → activities → materials. Ask AI to help at each s
 Don't try to make every assignment AI-proof. Most of those designs depend on AI being bad at the task, and they erode as tools improve. Check understanding at a few secure points instead, such as a short oral about the student's own work, and let AI be used elsewhere. A "no AI" label holds only if a check like that sits behind it. The self-paced topic [Assessment That Holds Up to AI](tracks/secure-points-assessment.qmd) has five patterns, a checklist, and [the evidence behind them](tracks/secure-points-evidence.qmd).
 :::
 
-**Verify everything you hand to students.** AI invents facts, citations, statistics, and can misstate disciplinary content with confidence. Every figure, citation, and claim in a teaching material needs to be checked against the source---students will not catch errors you miss. The rule from Core 2 applies: *if you can't open it, you can't cite it.*
+**Verify everything you hand to students.** AI invents facts, citations, statistics, and can misstate disciplinary content with confidence. Every figure, citation, and claim in a teaching material needs to be checked against the source---students will not catch errors you miss. The rule from across this series (see [Core 4](workshop5.qmd)) applies: *if you can't open it, you can't cite it.*
 
 **Design for accessibility and equity.** AI can help here---alt text for images, plain-language versions, adjusting reading level, drafting captions. It can also bake in bias or produce materials that don't meet accessibility standards. Check that examples and images are inclusive and that what you publish is accessible to every student.
 
-**Protect student data (FERPA).** Protected student records---grades, rosters, identifiable student work---must not go into a tool that isn't approved for that data. Grading or giving feedback on identifiable student work requires an approved tool *and* an approved use case; otherwise de-identify first. For Gemini Notebook and other consumer tools, use **public or synthetic content only**.
+**Protect student data (FERPA).** Protected student records---grades, rosters, identifiable student work---go only into **Copilot** (Premium, or Copilot Chat signed in with your Drexel account), which Drexel's Microsoft agreement covers: anything you can store in your Drexel OneDrive can go into it. Even there, include only what the task needs. **ChatGPT Edu is not approved for FERPA-protected records**; de-identify first if you use it. For Gemini Notebook and other consumer tools, use **public or synthetic content only**.
 
 :::{.callout-important}
 ## Before You Publish a Teaching Material
@@ -88,12 +95,21 @@ Four checks before it reaches students: **Accurate?** (every fact and citation v
 
 ### Activity 1: From Objectives to an Aligned Session
 ::: {.activity-meta}
-Duration: ~19 minutes | Format: Hands-on, choose your track. Use non-sensitive content appropriate under Drexel's Terms of Use.
+Duration: ~19 minutes | Format: Hands-on, choose your track. Use non-sensitive course content.
 :::
 
 **Goal:** Go from a learning objective to an aligned session plan, an activity, and a draft assessment---backward design, with AI doing the drafting.
 
-#### Track A --- ChatGPT Edu (drafting and refining)
+#### Track A --- Copilot Premium (in Word and PowerPoint)
+
+1. Write **one or two learning objectives** for a session you teach in a new Word document saved to your Drexel OneDrive, then open the **Copilot** pane and ask: *"Draft a 50-minute session plan aligned to these objectives, with one active-learning activity and a short formative assessment. Use headings."*
+2. Ask for a syllabus section: *"Format this as a syllabus section with weekly topics, readings, and due dates."*
+3. Ask for a rubric: *"Build a grading rubric for the assessment as a table: criteria in rows, four performance levels in columns."*
+4. For slides, open PowerPoint, start a new presentation, open **Copilot**, and ask it to create a 10-slide deck from your Word file (choose the file with the paperclip or by typing `/` and its name). Then review every slide.
+
+**No Premium?** Open [Copilot Chat](https://m365.cloud.microsoft/chat) (signed in with your Drexel account) or ChatGPT Edu, paste or upload your outline, use the same prompts, and paste the results into Word. For slides, ask for *"slide-by-slide text: a title and 3 bullets per slide, plus speaker notes,"* paste it into PowerPoint, and use **Design → Designer** for layouts.
+
+#### Track B --- ChatGPT Edu (drafting and refining)
 
 1. Write **one or two learning objectives** for a session you teach (non-sensitive).
 2. Use a **PTCF prompt** (from Core 1):
@@ -101,12 +117,6 @@ Duration: ~19 minutes | Format: Hands-on, choose your track. Use non-sensitive c
    > **Persona:** You are an instructional designer for graduate public health courses. **Task:** Draft a 50-minute session plan aligned to these objectives, with one active-learning activity and a short formative assessment (a check for understanding). **Context:** [your objectives; the audience; any constraints]. **Format:** Objectives, timed outline, activity instructions, and the assessment, in plain language.
 
 3. **Iterate:** ask for a rubric for the assessment, a short case study, or three discussion questions. Push it: *"Make this more active,"* *"Does the assessment actually measure objective 2?"*
-
-#### Track B --- Copilot Chat (into your Office files)
-
-1. Open [Copilot Chat](https://m365.cloud.microsoft/chat), signed in with your Drexel account, and paste or upload your outline. Ask: *"Format this as a syllabus section with weekly topics, readings, and due dates. Use headings I can paste into Word."*
-2. Ask for slides: *"Write slide-by-slide text for a 10-slide deck from this outline: a title and 3 bullets per slide, plus speaker notes."* Paste it into PowerPoint, then use **Design → Designer** for layouts.
-3. Ask for a rubric: *"Build a grading rubric for the assessment as a table: criteria in rows, four performance levels in columns."* Paste the table into Excel or Word.
 
 #### Track C --- Agentic tools (optional: Claude Code, Codex, or the Claude desktop app)
 
@@ -136,7 +146,7 @@ For people who already use one of these (to set one up, see [Getting Started wit
 
 ### Activity 2: Turn Your Readings into Student Materials
 ::: {.activity-meta}
-Duration: ~13 minutes | Format: Hands-on, individual. **Use public or non-sensitive sources only.**
+Duration: ~15 minutes | Format: Hands-on, individual. **Use public or non-sensitive sources only.**
 :::
 
 **Goal:** Turn your own sources into student-facing study materials that are grounded in---and cite back to---those sources.
@@ -155,6 +165,8 @@ Gemini Notebook is a Google tool. Treat it as **Low Risk Data only** unless Drex
 
 #### Discussion
 
+In the Zoom chat:
+
 - Which student material saved you the most time to produce?
 - Where did *grounding in your own sources* beat a general chatbot's answer?
 
@@ -165,14 +177,14 @@ Gemini Notebook is a Google tool. Treat it as **Low Risk Data only** unless Drex
 ## Wrap-Up (3 min)
 
 - Start from **objectives**; let AI help build aligned activities, assessments, and materials---you keep the disciplinary judgment.
-- **ChatGPT Edu** for open drafting and reusable custom GPTs; **Copilot Chat** for content shaped for your Office files; **Gemini Notebook** for source-grounded student materials (public data only); **agentic tools** (optional) for building Canvas-ready HTML, never with student data.
+- **Copilot Premium** for drafting inside Word and PowerPoint, and reusable Copilot agents (Copilot Chat without Premium); **ChatGPT Edu** for open drafting and plugins; **Gemini Notebook** for source-grounded student materials (public data only); **agentic tools** (optional) for building Canvas-ready HTML, never with student data.
 - Teaching ethics: **integrity and disclosure, verified accuracy, accessibility, and FERPA**.
 
-**Try this before the term:** pick one session you teach, write its objectives, and use ChatGPT Edu to draft an aligned activity and a quick formative assessment. Verify it, then teach it.
+**Try this before the term:** pick one session you teach, write its objectives, and use Copilot Premium (or ChatGPT Edu) to draft an aligned activity and a quick formative assessment. Verify it, then teach it.
 
 :::{.callout-warning}
 ## Data Classification and Student Records
-Confirm the approved data level for each tool on Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools) before putting real material into it. Never enter protected student records (grades, rosters, identifiable student work) into a tool that isn't approved for that data. Gemini Notebook and other consumer tools: public or synthetic content only. Agentic tools (Claude Code, Codex, desktop apps): course materials only, and the Canvas API only in a sandbox course with no student data.
+Confirm the approved data level for each tool on Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools) before putting real material into it. Protected student records (grades, rosters, identifiable student work) go only into Copilot (Premium, or Copilot Chat signed in with your Drexel account)---never ChatGPT Edu or a consumer tool---and only what the task needs. Gemini Notebook and other consumer tools: public or synthetic content only. Agentic tools (Claude Code, Codex, desktop apps): course materials only, and the Canvas API only in a sandbox course with no student data.
 :::
 
 ---
@@ -180,9 +192,9 @@ Confirm the approved data level for each tool on Drexel's [AI Tools page](https:
 ## Related
 
 - [Core 1: Foundations & Capabilities](workshop1.qmd) --- prompting with PTCF and the Drexel data rules
-- [Core 3: Reusable Assistants](workshop3.qmd) --- custom GPTs and shared Projects, reusable here as a "Lesson Planner"
+- [Core 3: Set It Up Once](workshop3.qmd) --- Copilot agents and ChatGPT Edu plugins, reusable here as a "Lesson Planner"
 - [Assessment That Holds Up to AI](tracks/secure-points-assessment.qmd) --- check understanding at a few secure points; patterns, a checklist, and the evidence
-- [Moving a Course from Blackboard to Canvas](tracks/blackboard-to-canvas.qmd) --- export without student data, import into a sandbox, and clean up with AI and the Canvas API
+- [Moving a Course from Blackboard to Canvas](tracks/blackboard-to-canvas.qmd) --- Blackboard Learn Original goes read-only on December 31, 2026; export without student data, import into a sandbox, and clean up with AI and the Canvas API
 - [Setting Up Your Course with AI](tracks/course-setup-canvas.qmd) --- de-identified group formation and safe Canvas API scripts
 - [Tools & Access](tools.qmd) --- data classification for ChatGPT Edu, Copilot, and consumer tools
 

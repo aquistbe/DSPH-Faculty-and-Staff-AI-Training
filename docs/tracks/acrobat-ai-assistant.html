@@ -235,7 +235,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>Acrobat AI Assistant is available to Drexel faculty, staff, and students in Adobe Acrobat and Acrobat on the web. Drexel’s AI Tools page approves it for <strong>Moderate Risk Data</strong>. That covers most internal documents, but not High Risk Data such as PHI, protected student records, or identifiable research data.</p>
+<p>Acrobat AI Assistant is available to Drexel faculty, staff, and students in Adobe Acrobat and Acrobat on the web. Drexel’s AI Tools page approves it for <strong>Moderate Risk Data</strong>. That covers most internal documents, including FERPA-protected student information, personnel records, and coursework (all Moderate Risk in Drexel’s <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082/Data-Classification-Levels">data classification levels</a>), but not High Risk Data such as PHI, Social Security numbers, or identifiable research data.</p>
 <p>Its main advantage over a general chatbot: <strong>answers link to the passage they came from.</strong> Click the citation number and Acrobat jumps to the source text. That makes checking fast, which matters because summaries of long documents can still miss exceptions, merge requirements, or state something the document doesn’t say.</p>
 <p>What it does well:</p>
 <ul>
@@ -306,7 +306,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Answer these, then check — your score suggests whether to dive in or skim the activities first.</p>
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "What data classification is Acrobat AI Assistant approved for at Drexel?", "options": ["Moderate Risk Data", "High Risk Data", "Low Risk Data only", "Any data"], "answer": 0, "explain": "Moderate Risk covers most internal documents, but not PHI, protected student records, or identifiable research data."}, {"q": "AI Assistant says applications are limited to 12 pages. What's the fastest way to check?", "options": ["Click the citation and read the linked passage", "Ask the same question again", "Trust it; it read the document", "Search the web"], "answer": 0, "explain": "The linked citation is the main advantage of this tool. Use it for every answer that matters."}, {"q": "You ask about something the document doesn't cover. What's the best response from the tool?", "options": ["It says the document doesn't address it", "It gives a confident answer anyway", "It summarizes the whole document again", "It cites the table of contents"], "answer": 0, "explain": "A confident answer to a question the document doesn't cover is a hallucination. Test for this on purpose."}]}
+{"questions": [{"q": "What data classification is Acrobat AI Assistant approved for at Drexel?", "options": ["Moderate Risk Data", "High Risk Data", "Low Risk Data only", "Any data"], "answer": 0, "explain": "Moderate Risk covers most internal documents, including FERPA-protected student information, but not PHI or identifiable research data."}, {"q": "AI Assistant says applications are limited to 12 pages. What's the fastest way to check?", "options": ["Click the citation and read the linked passage", "Ask the same question again", "Trust it; it read the document", "Search the web"], "answer": 0, "explain": "The linked citation is the main advantage of this tool. Use it for every answer that matters."}, {"q": "You ask about something the document doesn't cover. What's the best response from the tool?", "options": ["It says the document doesn't address it", "It gives a confident answer anyway", "It summarizes the whole document again", "It cites the table of contents"], "answer": 0, "explain": "A confident answer to a question the document doesn't cover is a hallucination. Test for this on purpose."}]}
 </script>
 </div>
 </section>
@@ -334,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Acrobat AI Assistant is approved for <strong>Moderate Risk Data</strong>. Do not upload documents containing PHI, protected student records, identifiable research data, or other High Risk Data. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Acrobat AI Assistant is approved for <strong>Moderate Risk Data</strong>. FERPA-protected student information is fine at this level. Do not upload documents containing PHI, Social Security numbers, identifiable research data, or other High Risk Data. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
@@ -410,6 +410,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -422,10 +428,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

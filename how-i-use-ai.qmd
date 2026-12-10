@@ -8,7 +8,7 @@ title: "Elective · How I Use AI: Building This Course"
 One real project, three kinds of work: teaching, admin, and research
 :::
 ::: {.day-time}
-1 hour, live demo | Date to be announced by school email | No laptop needed; bring questions
+1 hour, live demo on Zoom | Date to be announced by school email | No laptop needed; bring questions
 :::
 :::
 
@@ -27,7 +27,7 @@ It is a useful example because one project covers the three kinds of work most o
 
 1. A concrete picture of what an agentic AI tool does well, and where it needs you
 2. Three patterns you can reuse with any tool: keep context in files, make the AI check its own work, and record what changed and why
-3. A clear sense of which work belongs in Drexel tools (ChatGPT Edu, Copilot Chat) and which can go in other tools
+3. A clear sense of which work belongs in Drexel tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and which can go in other tools
 
 ## Run of Show (planned)
 
@@ -74,7 +74,7 @@ It is a useful example because one project covers the three kinds of work most o
 
 ## Example 2 --- Admin: One Fact Changes, Ten Pages Need Fixing
 
-**The task.** The site told people to use Copilot inside Word and Excel. Drexel didn't have that license at the time (faculty and staff can now opt in to Copilot Premium). Every page that said so needed fixing, and Core 2 needed rebuilding around Copilot Chat. The same week, three topics moved into a new **Everyday Tools** track.
+**The task.** The site told people to use Copilot inside Word and Excel. Drexel didn't have that license at the time (faculty and staff can now opt in to Copilot Premium). Every page that said so needed fixing, and Core 2 needed rebuilding around Copilot Chat. The same week, three topics moved into a new **Everyday Tools** track. A few weeks later the fact changed again, when Drexel opened the Copilot Premium opt-in, and the same search-and-fix pass ran in reverse.
 
 | The AI did | I did |
 |---|---|
@@ -98,9 +98,9 @@ It is a useful example because one project covers the three kinds of work most o
 |---|---|
 | Research synthesis across agency reports, company disclosures, and journal articles | Traced every figure to a primary source before it went in |
 | Wrote the interactive tool, plus R and Stata starter scripts that use a public dataset | Decided which numbers to trust, which to leave out, and how to describe the disagreements |
-| Re-checked the figures against new sources every few months | Approved each refresh |
+| Re-checked the figures against new sources at each refresh | Approved each refresh |
 
-**What got caught.** The project keeps a public [changelog](https://github.com/aquistbe/DSPH-Faculty-and-Staff-AI-Training/blob/main/CHANGELOG.md) that records, for every changed figure, the old value, the new value, the source that forced the change, and why the old one was wrong. A few entries:
+**What got caught.** The project keeps a public [changelog](https://github.com/aquistbe/ai-footprint-explorer/blob/main/CHANGELOG.md) that records, for every changed figure, the old value, the new value, the source that forced the change, and why the old one was wrong. A few entries:
 
 - **A widely cited figure was superseded.** The often-quoted ~3 Wh per chatbot query came from a 2023 estimate. A 2026 study measured a median of about 0.3 Wh in production, so the high end was lowered.
 - **A true statement stopped being true.** "There is no authoritative estimate of AI's share of data-center electricity" was correct when written, and wrong after an April 2026 agency report.
@@ -110,9 +110,9 @@ It is a useful example because one project covers the three kinds of work most o
 
 ## Patterns You Can Reuse
 
-These work with ChatGPT Edu and Copilot Chat as well as with agentic tools.
+These work with Copilot Premium, ChatGPT Edu, and Copilot Chat as well as with agentic tools.
 
-1. **Keep context in files, not in your head.** A short "about this project" note and an end-of-session handoff note save you from re-explaining every time. In ChatGPT Edu, a shared Project does the same job ([Core 3](workshop3.qmd)).
+1. **Keep context in files, not in your head.** A short "about this project" note and an end-of-session handoff note save you from re-explaining every time. In Copilot Premium, an agent with your reference files does the same job; in ChatGPT Edu, a shared Project or plugin ([Core 3](workshop3.qmd)).
 2. **Make the AI check its own work, then check the check.** Ask for a link check, a count, a rule check, or a list of every place something appears. Then spot-check one or two yourself.
 3. **Give it the facts it can't know.** Licenses, local policy, what the screen really looks like, what your students need. Most corrections on this site came from facts only a person had.
 4. **Record what changed and why.** Old value, new value, source, reason. It's the difference between "updated" and something you can defend later.
@@ -128,11 +128,11 @@ This site already does the mechanical half: every change is rebuilt and every li
 - **Evidence for every finding.** Each problem quotes the passage and the source it conflicts with, so it can be checked in seconds.
 - **The author decides.** Every finding is read and accepted or rejected by a person.
 
-Code has a head start because it can be run and tested. Documents can't, which is why the "quote the evidence" step matters so much. [Core 4](workshop5.qmd#second-reviewer) has a version anyone can try with ChatGPT Edu or Copilot Chat.
+Code has a head start because it can be run and tested. Documents can't, which is why the "quote the evidence" step matters so much. [Core 4](workshop5.qmd#second-reviewer) has a version anyone can try with Copilot Premium or ChatGPT Edu.
 
 ## Try It Yourself
 
-**With ChatGPT Edu or Copilot Chat (everyone):** at the end of a work session on a long project, paste your notes and ask:
+**With Copilot Premium, ChatGPT Edu, or Copilot Chat (everyone):** at the end of a work session on a long project, paste your notes and ask:
 
 > Write a short handoff note for the next time I work on this: what I finished, what's waiting on someone else, and what I still need to decide. Use three headings and bullet points.
 
@@ -148,7 +148,7 @@ Review the list, then ask it to make the edits and show you what changed. Keep s
 
 ## Related
 
-- [Core 3: Set It Up Once](workshop3.qmd) --- plugins, shared Projects, and scheduled tasks, the Drexel-tool version of "context in files"
+- [Core 3: Set It Up Once](workshop3.qmd) --- Copilot agents, ChatGPT Edu plugins, and scheduled tasks, the Drexel-tool version of "context in files"
 - [Technical & Agentic track](tracks/technical-agentic.qmd) --- self-paced topics on agentic tools, skills, and connecting tools
 - [Tools & Access](tools.qmd) --- which data can go into which tool
 

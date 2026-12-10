@@ -221,11 +221,11 @@ ul.task-list li input[type="checkbox"] {
 <p>Work through AI topics on your own — organized by theme, with practice activities, readings, and a readiness check on every page</p>
 </div>
 </section>
-<p>These tracks turn the workshop catalog into self-paced learning. Each topic page has a short overview, <strong>two hands-on practice activities</strong>, a <strong>readiness quiz</strong> with instant feedback, <strong>recommended readings</strong>, and <strong>useful resources</strong>. Pick a track, start at your level, and go at your own pace.</p>
+<p>These tracks turn the workshop catalog into self-paced learning. Each topic page has a short overview, <strong>hands-on practice activities</strong> (usually two to four), a <strong>readiness quiz</strong> with instant feedback, and <strong>useful resources</strong>; most also list <strong>recommended readings</strong>. Pick a track, start at your level, and go at your own pace.</p>
 <p>Everything builds on <strong><a href="./workshop1.html">Core 1 · Foundations &amp; Capabilities</a></strong> — prompting and the Drexel data rules. Keep practice data <strong>non-sensitive</strong>; see <a href="./tools.html">Tools &amp; Access</a>.</p>
 <section id="difficulty-levels" class="level2">
 <h2 class="anchored" data-anchor-id="difficulty-levels">Difficulty levels</h2>
-<p><span class="level-badge level-novice">Novice</span> &nbsp; getting started — no prior experience needed. <span class="level-badge level-moderate">Moderate</span> &nbsp; comfortable with some coding or analysis. <span class="level-badge level-advanced">Advanced</span> &nbsp; experienced users auditing AI-built work.</p>
+<p><span class="level-badge level-novice">Novice</span> &nbsp; getting started — no prior experience needed. <span class="level-badge level-moderate">Moderate</span> &nbsp; comfortable using AI tools; some topics expect basic coding or analysis. <span class="level-badge level-advanced">Advanced</span> &nbsp; experienced users building, automating, or auditing AI-assisted work.</p>
 </section>
 <section id="tracks" class="level2">
 <h2 class="anchored" data-anchor-id="tracks">Tracks</h2>
@@ -275,7 +275,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>That’s <strong>45 self-paced topics</strong> across seven tracks. Pick the track that fits your work, start at your level, and go at your own pace.</p>
+<p>That’s <strong>46 self-paced topics</strong> across seven tracks. Pick the track that fits your work, start at your level, and go at your own pace.</p>
 <p>The <strong>Teaching &amp; Learning</strong> track has two sides: topics 1–3, 6, and 7 are written for instructors, topics 4–5 for graduate students. Reading the other side is worth the twenty minutes — policies get clearer when you’ve seen them from the seat they’re read in.</p>
 <p>Not sure where to start? Try the <a href="./paths.html"><strong>Learning Paths</strong></a> page — it maps topics to your role (admin, research, teaching, practice, mentoring, or graduate student).</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -345,6 +345,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -357,10 +363,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

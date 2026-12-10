@@ -115,7 +115,7 @@ No published account describes students auditing their own instructor's dated le
 |---|---|---|
 | Check at a few points, not everywhere | TEQSA's [2023 propositions](https://www.teqsa.gov.au/sites/default/files/2023-09/assessment-reform-age-artificial-intelligence-discussion-paper.pdf) ("security at meaningful points across a program") and [2025 follow-up](https://www.teqsa.gov.au/sites/default/files/2025-09/enacting-assessment-reform-in-a-time-of-artificial-intelligence.pdf) (at least one secure task per course, as a hurdle); Sydney's [two-lane model](https://educational-innovation.sydney.edu.au/teaching@sydney/embracing-the-future-of-assessment-at-the-university-of-sydney/) | Strong consensus; policy and argument, not trials |
 | Reduce workload and time pressure | [Abbas et al. (2024)](https://doi.org/10.1186/s41239-024-00444-7): a three-wave survey of 494 students. Higher workload and time pressure predicted more ChatGPT use | One longitudinal study; observational |
-| No AI detectors | [Weber-Wulff et al. (2023)](https://doi.org/10.1007/s40979-023-00146-z): 14 tools, including Turnitin, "neither accurate nor reliable." [Perkins et al. (2024)](https://doi.org/10.1186/s41239-024-00487-w): simple edits cut accuracy by 17.4%. [Liang et al. (2023)](https://doi.org/10.1016/j.patter.2023.100779): seven detectors flagged 61.3% of TOEFL essays as AI-written on average | Strong on unreliability; the bias finding is disputed (below) |
+| No AI detectors | [Weber-Wulff et al. (2023)](https://doi.org/10.1007/s40979-023-00146-z): 14 tools, including Turnitin, "neither accurate nor reliable." [Perkins et al. (2024)](https://doi.org/10.1186/s41239-024-00487-w): simple edits cut average detector accuracy by 17.4 percentage points (from 39.5% to about 22%). [Liang et al. (2023)](https://doi.org/10.1016/j.patter.2023.100779): seven detectors flagged 61.3% of TOEFL essays as AI-written on average | Strong on unreliability; the bias finding is disputed (below) |
 | State the AI-use level on every assignment | The [AI Assessment Scale](https://doi.org/10.53761/q3azde36) is a widely used model. [Corbin et al. (2025)](https://doi.org/10.1080/02602938.2025.2503964) argue such scales are rules, not controls, and create an "enforcement illusion" | Useful for clarity; not a control |
 
 **Two findings worth knowing**
@@ -152,7 +152,7 @@ Three other 2026 papers look relevant but are not summarized here, because their
 
 ## Sources
 
-Checked against the publisher, Crossref, or Scite on 10 November 2026. No retractions or expressions of concern were found. One item is a preprint and is marked.
+Checked against the publisher, Crossref, or Scite on 10 November 2026. The Perkins et al. detector figure was rechecked against the paper on 10 December 2026. No retractions or expressions of concern were found. One item is a preprint and is marked.
 
 **Peer-reviewed**
 

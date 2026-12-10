@@ -22,7 +22,7 @@ Grant administration involves a lot of recurring, structured work: tracking dead
 
 A note on how this page differs from [Grant & Proposal Development](grant-proposal-development.qmd): that page covers drafting the scientific content of grant *applications*, where funder policies like NIH's NOT-OD-25-132 apply and the stakes of AI use are much higher. The administrative and progress-report work covered here is a lower-risk category — but progress report narratives are still official submissions to a federal sponsor, so verify every fact before you submit, and disclose your AI use if your sponsor or institution asks. See the proposal-development page for the fuller discussion of funder AI policies.
 
-The boundary is clear: AI can help with formatting and summarizing public or non-sensitive grant information. It should not be used with identifiable personnel data (salaries, effort allocations with names), real budget numbers that are confidential, or anything involving sponsored program compliance decisions (those require human judgment and institutional sign-off).
+The boundary depends on the tool. In ChatGPT Edu and consumer tools, stick to public or non-sensitive grant information: no identifiable personnel data (salaries, effort allocations with names) and no confidential budget numbers. Copilot Premium (or Copilot Chat signed in with your Drexel account) is covered by Drexel's enterprise agreement with Microsoft, so anything you can store in your Drexel OneDrive can go into it, including real budget and personnel details; include only what the task needs. Whatever the tool, sponsored program compliance decisions stay with people: they require human judgment and institutional sign-off.
 
 ## Practice activities
 
@@ -30,29 +30,29 @@ The boundary is clear: AI can help with formatting and summarizing public or non
 <details class="activity"><summary>Activity 1 · Novice — Summarize sponsor requirements</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Extract and organize key requirements from a funding announcement.
 
-**Setup.** Use a real, publicly posted funding opportunity announcement (FOA). Here's one to use:
+**Setup.** Use a real, publicly posted notice of funding opportunity (NOFO; NIH's older term was FOA). Here's one to use:
 
-> Go to [NIH Guide](https://grants.nih.gov/funding/searchguide/index.html) and find any current R21 or R01 FOA in injury prevention, environmental health, or a topic in your area. Copy the "Application and Submission Information" section.
+> Go to [NIH Guide](https://grants.nih.gov/funding/searchguide/index.html) and find any current R21 or R01 NOFO in injury prevention, environmental health, or a topic in your area. Copy the "Application and Submission Information" section.
 
 Alternatively, use this summary of typical NIH requirements:
 
-> **Funding Opportunity:** PA-24-XXX, NIH R21 Exploratory/Developmental Research Grant. Page limits: Specific Aims (1 page), Research Strategy (6 pages for R21), Budget (modular up to $275,000 direct costs over 2 years). Required sections: Specific Aims, Significance, Innovation, Approach, Protection of Human Subjects (if applicable), Data Management and Sharing Plan (required per 2023 policy), Authentication of Key Biological/Chemical Resources (if applicable). Letters of support required from subaward sites. Biosketch format: NIH format (5 pages). Submission via Grants.gov with eRA Commons validation. Due dates: standard NIH cycles (February 5, June 5, October 5 for new R21s).
+> **Funding Opportunity:** PA-24-XXX, NIH R21 Exploratory/Developmental Research Grant. Page limits: Specific Aims (1 page), Research Strategy (6 pages for R21), Budget (modular up to $275,000 direct costs over 2 years). Required sections: Specific Aims, Significance, Innovation, Approach, Protection of Human Subjects (if applicable), Data Management and Sharing Plan (required per 2023 policy), Authentication of Key Biological/Chemical Resources (if applicable). Letters of support required from subaward sites. Biosketch: Common Form Biographical Sketch plus NIH Supplement, completed in SciENcv (required for due dates on or after January 25, 2026; ORCID iD linked). Submission via Grants.gov with eRA Commons validation. Due dates: standard NIH cycles (February 16, June 16, October 16 for new R21s).
 
 **Steps.**
 
 1. Extract the key requirements:
 
-   > From this FOA summary, create a pre-submission checklist organized by: (a) documents to prepare, (b) page/format limits for each, (c) institutional approvals needed, and (d) key dates. Flag anything that's easy to miss.
+   > From this NOFO summary, create a pre-submission checklist organized by: (a) documents to prepare, (b) page/format limits for each, (c) institutional approvals needed, and (d) key dates. Flag anything that's easy to miss.
 
-2. Verify each item against the actual FOA — AI may miss recent policy changes (e.g., the 2023 Data Management and Sharing Plan requirement).
+2. Verify each item against the actual NOFO — AI may miss recent policy changes (e.g., the 2023 Data Management and Sharing Plan requirement, or the 2026 move to the Common Form biosketch in SciENcv).
 
 3. Save the checklist as a reusable template for your next submission.
 
-**Expected result.** A clean pre-submission checklist you can reuse. The AI should catch most items but may miss institution-specific requirements (e.g., Drexel's internal routing deadline, which is typically 5 business days before the sponsor deadline).
+**Expected result.** A clean pre-submission checklist you can reuse. The AI should catch most items but may miss institution-specific requirements (e.g., Drexel's internal routing deadline before the sponsor deadline; ask your grants office for the exact lead time).
 
 **Check your work.** Compare to your grants office's checklist if they have one. The AI version is a starting point, not a replacement for institutional guidance.
 
@@ -68,7 +68,7 @@ Alternatively, use this summary of typical NIH requirements:
 <details class="activity"><summary>Activity 2 · Novice — Draft a progress report narrative</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu
+**Time** ~18 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Use AI to draft a progress report narrative from bullet points, then verify it against what actually happened.
 
@@ -80,13 +80,13 @@ Alternatively, use this summary of typical NIH requirements:
 > - Geocoded 14,200 crash records from PennDOT 2018-2023 files
 > - Linked crash data to road-segment characteristics (lanes, speed limit, crosswalk presence) from PennDOT and OpenStreetMap
 > - Completed missing speed-limit imputation (nearest-neighbor method, validated against 500 manually checked segments)
-> - Submitted IRB continuing review (approved March 2026)
-> - Published 1 paper (Injury Prevention, accepted January 2026)
-> - Presented at APHA annual meeting (November 2025)
+> - Submitted IRB continuing review (approved)
+> - Published 1 paper (Injury Prevention)
+> - Presented at APHA annual meeting
 >
 > **In progress:**
 > - Multilevel models for KSI outcome — preliminary results show 2.3x odds on 4+ lane roads
-> - Hiring replacement research coordinator (previous coordinator left February 2026)
+> - Hiring replacement research coordinator (previous coordinator left mid-year)
 >
 > **Challenges:**
 > - 2023 PennDOT file format change broke ingestion script — 3 weeks to fix
@@ -120,11 +120,11 @@ Alternatively, use this summary of typical NIH requirements:
 
 **Time** ~25 min · **Tools** Claude Code (personal/PI-purchased — not Drexel-supported; **Low Risk Data only**)
 
-**Goal.** Instead of re-running the Activity 1 prompt every time you add a funding opportunity, have Claude Code build a small script you can rerun forever: it reads a list of FOA deadlines from a file and prints a sorted deadline calendar.
+**Goal.** Instead of re-running the Activity 1 prompt every time you add a funding opportunity, have Claude Code build a small script you can rerun forever: it reads a list of funding-opportunity deadlines from a file and prints a sorted deadline calendar.
 
-**Setup.** Claude Code runs in your computer's *terminal* — the text-based window where you type commands (Terminal on Mac, PowerShell or Windows Terminal on Windows). Unlike a chat window, Claude Code can read and write real files on your computer and run code, which is what makes a *reusable* tool possible. Install it from [Anthropic's Claude Code page](https://docs.anthropic.com/en/docs/claude-code) and open a terminal in an empty folder (e.g., `foa-tracker`).
+**Setup.** Claude Code runs in your computer's *terminal* — the text-based window where you type commands (Terminal on Mac, PowerShell or Windows Terminal on Windows). Unlike a chat window, Claude Code can read and write real files on your computer and run code, which is what makes a *reusable* tool possible. New to Claude Code? Follow [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd) to install it (or see [Anthropic's setup page](https://code.claude.com/docs/en/setup)), then open a terminal in an empty folder (e.g., `foa-tracker`).
 
-Data reminder: Claude Code is approved for **Low Risk data only** — use public FOA information and the fabricated data below, never real budget figures or personnel names/salaries.
+Data reminder: Claude Code is approved for **Low Risk data only** — use public funding-opportunity information and the fabricated data below, never real budget figures or personnel names/salaries.
 
 Create a file called `foas.csv` in that folder (any text editor works — or ask Claude Code to create it for you) with this fabricated sample:
 
@@ -136,7 +136,7 @@ Create a file called `foas.csv` in that folder (any text editor works — or ask
 > Heat Resilience Planning for Older Adults,RWJF,8,2027-01-15
 > ```
 
-The dates above were written in summer 2026. Before you start, edit the `due_date` values so that one is already past, one falls within the next 60 days, and the rest are further out — the past-due row is deliberate; step 3 checks how your script handles it.
+The dates above are examples and may already be past. Before you start, edit the `due_date` values so that one is already past, one falls within the next 60 days, and the rest are further out — the past-due row is deliberate; step 3 checks how your script handles it.
 
 **Steps.**
 
@@ -144,9 +144,9 @@ The dates above were written in summer 2026. Before you start, edit the `due_dat
 
    > I'm a grants administrator tracking multiple funding opportunities. Read foas.csv in this folder — it has columns title, sponsor, page_limit, due_date. Write a simple Python script called deadline_tracker.py that reads this file and prints a table of all opportunities sorted by due date (soonest first), showing title, sponsor, page limit, due date, and days remaining from today. Flag anything due within 60 days. Keep the script simple enough for a non-programmer to rerun, and tell me the exact command to run it.
 
-2. Claude Code will show you what it plans to create and ask permission before writing files or running anything — read each request before approving. When it finishes, run the command it gives you (typically `python deadline_tracker.py`).
+2. Claude Code will show you what it plans to create and ask permission before writing files or running anything — read each request before approving. When it finishes, run the command it gives you (typically `python3 deadline_tracker.py` on a Mac, `python deadline_tracker.py` on Windows).
 
-3. Test that it's genuinely reusable: add a fifth made-up FOA row to `foas.csv` yourself, rerun the script, and confirm the new opportunity appears in the right sorted position. Then look at the past-due row: does the script print a clear "PAST DUE" flag, or a confusing negative days-remaining number? If the latter, ask for a fix in plain English.
+3. Test that it's genuinely reusable: add a fifth made-up row to `foas.csv` yourself, rerun the script, and confirm the new opportunity appears in the right sorted position. Then look at the past-due row: does the script print a clear "PAST DUE" flag, or a confusing negative days-remaining number? If the latter, ask for a fix in plain English.
 
 4. Ask for one refinement in plain English:
 
@@ -171,7 +171,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "Grant admin tasks safe for AI include…", "options": ["Summarizing public FOAs, formatting checklists, drafting from non-sensitive notes", "Entering budget numbers with personnel names", "Making compliance decisions", "Submitting applications"], "answer": 0, "explain": "AI helps with formatting and summarizing non-sensitive information."}, {"q": "An AI-drafted progress report needs you to add…", "options": ["Your assessment of progress and any changes to scientific direction", "More adjectives", "Nothing — it's ready to submit", "A longer methods section"], "answer": 0, "explain": "Your judgment about the project's trajectory is the part AI can't provide."}, {"q": "AI doesn't know your institution's…", "options": ["Internal routing deadlines and F&A rate", "The NIH page limits", "The sponsor's name", "Standard due dates"], "answer": 0, "explain": "Institutional details must come from your grants office."}]}
+{"questions": [{"q": "Grant admin tasks safe for AI include…", "options": ["Summarizing public funding announcements, formatting checklists, drafting from non-sensitive notes", "Entering budget numbers with personnel names into ChatGPT Edu", "Making compliance decisions", "Submitting applications"], "answer": 0, "explain": "AI helps with formatting and summarizing non-sensitive information."}, {"q": "An AI-drafted progress report needs you to add…", "options": ["Your assessment of progress and any changes to scientific direction", "More adjectives", "Nothing — it's ready to submit", "A longer methods section"], "answer": 0, "explain": "Your judgment about the project's trajectory is the part AI can't provide."}, {"q": "AI doesn't know your institution's…", "options": ["Internal routing deadlines and F&A rate", "The NIH page limits", "The sponsor's name", "Standard due dates"], "answer": 0, "explain": "Institutional details must come from your grants office."}]}
 </script>
 </div>
 
@@ -185,20 +185,20 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [NIH Grants Guide](https://grants.nih.gov/funding/searchguide/index.html) — funding opportunities and submission guidance.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules.
 - [Funder AI-disclosure policy (NIH/NSF)](grant-proposal-development.qmd) — read this before drafting an application (not required for routine progress reports, but useful context).
 
 ---
 
 ## Navigate
 
-**Back to track overview:** [Communication & Dissemination](communication.qmd)
+**Next in this track:** [AI for Slides & Presentations](ai-slides-presentations.qmd)
 
 **Related topics:** [Grant & Proposal Development](grant-proposal-development.qmd) · [Data Security & Classification Deep-Dive](data-security-classification.qmd)
 
 ::: {.callout-warning}
 ## Data rules
-Use **non-sensitive** grant information only — public FOAs, de-identified milestones, generic templates. Do not paste real budget numbers with personnel names and salaries. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+For practice, use **non-sensitive** grant information — public funding announcements, de-identified milestones, generic templates. For real work, budget numbers with personnel names and salaries go only into Copilot (Premium, or Copilot Chat signed in with your Drexel account), never into ChatGPT Edu or consumer tools like Claude Code. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

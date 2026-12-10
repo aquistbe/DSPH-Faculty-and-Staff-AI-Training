@@ -65,7 +65,7 @@ Say:
 
 - "For Drexel work, our main tool is Copilot Premium. Faculty and staff opt in for free. Students and anyone without it use ChatGPT Edu."
 - "Personal accounts and other tools are for public information only."
-- "The rule: sensitive information goes only into a tool approved for it. Copilot Premium is approved for PHI when used per University policy; ChatGPT Edu is not. Research data also needs your PI's OK and the IRB protocol. Today, fictional material only."
+- "The rule: sensitive information goes only into a tool approved for it. Copilot is covered by Drexel's Microsoft agreement: anything you can store in your Drexel OneDrive can go into it, including PHI and student records. ChatGPT Edu is not approved for PHI, restricted data, or FERPA-protected student records. Research data also needs your PI's OK and the IRB protocol. Today, fictional material only."
 
 If asked "So I can put patient data in Copilot now?": only if your job already involves that data, University policy allows it, and you use the minimum needed. Work IQ can pull other content in, so turn it off for that work.
 
@@ -145,7 +145,7 @@ Not in this session. In general, only when the tool and use case are approved fo
 Check anything that matters. Treat citations as unverified until you find the source yourself.
 
 **Should I use ChatGPT Edu or Copilot?**  
-Copilot Premium if you have it; it's our main tool and the only one approved for PHI. ChatGPT Edu if you don't (all students). Core 2 uses Copilot inside Word, Outlook, and Excel.
+Copilot Premium if you have it; it's our main tool, and Drexel's Microsoft agreement covers anything you can store in your Drexel OneDrive, including PHI and student records. ChatGPT Edu if you don't (all students). Core 2 uses Copilot inside Word, Outlook, and Excel.
 
 **I opted in but don't see Premium.**  
 The license may not be active yet. Use ChatGPT Edu today. If it's still missing after a few days, contact the IT Help Desk.

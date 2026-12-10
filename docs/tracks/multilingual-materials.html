@@ -241,7 +241,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Moderate — Translate with back-translation QA</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu (or an approved translation tool)</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)</p>
 <p><strong>Goal.</strong> Translate an outreach message and catch errors before it goes public.</p>
 <p><strong>Setup.</strong> Use this pedestrian-safety outreach message and translate it into <strong>Spanish</strong> (the most common non-English language in Philadelphia):</p>
 <blockquote class="blockquote">
@@ -274,7 +274,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Ask which sentences are most likely to be misunderstood in the target language.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Culturally adapt, not just translate</summary>
-<p><strong>Time</strong> ~13 min · <strong>Tools</strong> ChatGPT Edu</p>
+<p><strong>Time</strong> ~13 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)</p>
 <p><strong>Goal.</strong> Adapt framing and examples for a specific community, not just the words.</p>
 <p><strong>Setup.</strong> Your Spanish translation from Activity 1, plus this community context: the target audience is Spanish-speaking residents of North Philadelphia, many of whom are originally from Puerto Rico or the Dominican Republic. The neighborhood has high pedestrian crash rates, limited sidewalk infrastructure, and several schools within walking distance.</p>
 <p><strong>Steps.</strong></p>
@@ -295,7 +295,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Make two variants and plan a quick community feedback check.</p>
 </details>
 <details class="activity"><summary>Activity 3 · Moderate — Scale translation QA across languages with Claude Cowork</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Cowork (consumer/PI-purchased — not Drexel-supported; <strong>Low Risk Data only</strong>)</p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Cowork (Anthropic’s desktop agent, not Microsoft’s Copilot Cowork; consumer/PI-purchased — not Drexel-supported; <strong>Low Risk Data only</strong>)</p>
 <p><strong>Goal.</strong> Run the same translate-then-back-translate QA check from Activity 1 across three languages at once, the way a real multilingual campaign actually goes out.</p>
 <p><strong>Setup.</strong> Real outreach rarely ships in one language. Spanish is Philadelphia’s most common non-English language, but DSPH projects often also need Vietnamese, Chinese, or others — and each version needs the same QA check. Instead of re-prompting a chat window three times, connect a folder and let Cowork work across all the files at once. Create a folder containing one file, <code>original-message.txt</code>, with the same pedestrian-safety message from Activity 1 (it’s already public and non-sensitive — keep it that way; nothing above Low Risk goes into Cowork). Connect that folder to a Cowork session.</p>
 <p><strong>Steps.</strong></p>
@@ -341,13 +341,13 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
 <li><a href="https://www.cdc.gov/healthliteracy/">CDC Health Literacy</a> — clear-communication and audience guidance.</li>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.</li>
 </ul>
 <hr>
 </section>
 <section id="navigate" class="level2">
 <h2 class="anchored" data-anchor-id="navigate">Navigate</h2>
-<p><strong>Next in this track:</strong> <a href="../tracks/design-visual-communication.html">AI for Design &amp; Visual Communication</a></p>
+<p><strong>Next in this track:</strong> <a href="../tracks/manuscript-peer-review.html">Manuscript Preparation &amp; Peer Review</a></p>
 <p><strong>Related topics:</strong> <a href="../tracks/science-communication.html">Science Communication &amp; Plain-Language Translation</a> · <a href="../tracks/bias-equity-audit.html">AI Bias &amp; Health Equity Audit</a></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -435,6 +435,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -447,10 +453,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

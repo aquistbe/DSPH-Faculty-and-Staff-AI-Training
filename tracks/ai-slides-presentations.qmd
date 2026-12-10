@@ -13,7 +13,7 @@ title: "AI for Slides & Presentations"
 ## What you'll be able to do
 
 - Turn an outline or document into a first-draft slide deck with an AI tool
-- Compare three routes on the same content: Copilot Chat plus PowerPoint Designer, Adobe Express, and Claude Design
+- Compare three routes on the same content: Copilot in PowerPoint (or Copilot Chat plus PowerPoint Designer), Adobe Express, and Claude Design
 - Pick a tool based on what's in the slides, not just how they look
 - Check an AI-built deck for wrong numbers, invented content, and accessibility problems
 
@@ -25,7 +25,8 @@ AI slide tools are good at structure and layout: turning an outline into slides,
 
 | Tool | Drexel data rule | Best for | Notes |
 |---|---|---|---|
-| **Copilot Chat** (Drexel account) | High Risk Data when signed in with your Drexel account | Outlines, slide text, and speaker notes for internal decks | Writes the content; you paste it into PowerPoint. Copilot inside PowerPoint needs **Copilot Premium**, an opt-in for faculty and staff. |
+| **Copilot Premium in PowerPoint** (faculty and staff, opt-in) | High Risk Data | Building a whole internal deck from an outline or a Word document, inside PowerPoint | The first choice if you have it: Copilot works in the file, so there's no copying and pasting. |
+| **Copilot Chat** (Drexel account) | High Risk Data when signed in with your Drexel account | Outlines, slide text, and speaker notes for internal decks | The **No Premium?** route: writes the content; you paste it into PowerPoint. |
 | **PowerPoint Designer** | Part of Drexel's Microsoft 365 | Layouts for slides you've already written | Not Copilot, and available to everyone. Suggests layouts, not content. |
 | **Adobe Express** | Moderate Risk Data | Public-facing talks, event and outreach presentations | Strong templates and images; approved by Drexel. |
 | **Claude Design** (and similar tools such as Gamma) | **Low Risk Data only**; not Drexel-supported | Talks on published or public material | Often the most polished design. Never use it for internal, student, or unpublished research content. |
@@ -45,12 +46,16 @@ Every activity uses the same public outline, built from published pedestrian-saf
 > 6. Call to action: prioritize street design in Vision Zero plans.
 
 ```{=html}
-<details class="activity"><summary>Activity 1 · Novice — Write the slides in Copilot Chat, then lay them out with Designer</summary>
+<details class="activity"><summary>Activity 1 · Novice — Build the deck with Copilot in PowerPoint</summary>
 ```
 
-**Time** ~15 min · **Tools** Copilot Chat (Drexel account) or ChatGPT Edu, and PowerPoint with Designer
+**Time** ~15 min · **Tools** Copilot Premium in PowerPoint (No Premium? Copilot Chat or ChatGPT Edu, and PowerPoint with Designer)
 
-**Goal.** Build the deck with Drexel's own tools: AI writes the slide text, you paste it into PowerPoint, and Designer handles the layout.
+**Goal.** Build the deck with Drexel's own tools.
+
+**With Copilot Premium:** save the outline as a Word document in your OneDrive. In PowerPoint, start a blank presentation, open **Copilot**, and ask it to create a presentation from that file, using the prompt below. Then review each slide, fix anything wrong, and try **Designer** on slides that need a better layout. Save as `version-powerpoint.pptx` and skip to **Check your work**.
+
+**No Premium?** AI writes the slide text, you paste it into PowerPoint, and Designer handles the layout:
 
 **Steps.**
 
@@ -136,7 +141,7 @@ Every activity uses the same public outline, built from published pedestrian-saf
 2. Run PowerPoint's **Review → Check Accessibility** on each. Look for missing alt text, low color contrast, and slides without titles.
 3. Decide which tool you'd use for (a) an internal department update, (b) a conference talk on published results, and (c) a community presentation.
 
-**Expected result.** A tool choice driven by the content and data rules first, and design second. For internal content, that means Copilot Chat with PowerPoint, or Adobe Express.
+**Expected result.** A tool choice driven by the content and data rules first, and design second. For internal content, that means Copilot in PowerPoint (or Copilot Chat with PowerPoint Designer), or Adobe Express.
 
 ```{=html}
 </details>
@@ -148,7 +153,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "You need slides for an internal budget update to the department. Which tool fits the data rules?", "options": ["Copilot Chat for the slide text and PowerPoint Designer for layout, or Adobe Express", "Claude Design, because it looks best", "Any tool, since slides aren't sensitive", "A personal ChatGPT account"], "answer": 0, "explain": "Internal budget information isn't public. Use Drexel-approved tools: Copilot Chat signed in with your Drexel account (High Risk Data) with PowerPoint Designer, or Adobe Express (Moderate Risk Data). Claude Design and similar consumer tools are Low Risk Data only."}, {"q": "An AI tool adds a chart with ten years of data. You gave it two numbers. What do you do?", "options": ["Remove or replace the chart; the other eight values are invented", "Keep it; the tool must have found the data", "Keep it but add a footnote", "Ask the tool if the numbers are real"], "answer": 0, "explain": "AI slide tools fill gaps with plausible-looking numbers. Every value on a slide needs a source you checked."}, {"q": "What's the most common problem with AI-chosen images in public health slides?", "options": ["They look right but misrepresent the setting or the people affected", "They are too large", "They are always copyrighted", "They slow down the presentation"], "answer": 0, "explain": "Check every image against what the slide claims, especially images of communities and people."}]}
+{"questions": [{"q": "You need slides for an internal budget update to the department. Which tool fits the data rules?", "options": ["Copilot Premium in PowerPoint (or Copilot Chat plus PowerPoint Designer), or Adobe Express", "Claude Design, because it looks best", "Any tool, since slides aren't sensitive", "A personal ChatGPT account"], "answer": 0, "explain": "Internal budget information isn't public. Use Drexel-approved tools: Copilot Premium in PowerPoint, or Copilot Chat signed in with your Drexel account with PowerPoint Designer (both approved for High Risk Data), or Adobe Express (Moderate Risk Data). Claude Design and similar consumer tools are Low Risk Data only."}, {"q": "An AI tool adds a chart with ten years of data. You gave it two numbers. What do you do?", "options": ["Remove or replace the chart; the other eight values are invented", "Keep it; the tool must have found the data", "Keep it but add a footnote", "Ask the tool if the numbers are real"], "answer": 0, "explain": "AI slide tools fill gaps with plausible-looking numbers. Every value on a slide needs a source you checked."}, {"q": "What's the most common problem with AI-chosen images in public health slides?", "options": ["They look right but misrepresent the setting or the people affected", "They are too large", "They are always copyrighted", "They slow down the presentation"], "answer": 0, "explain": "Check every image against what the slide claims, especially images of communities and people."}]}
 </script>
 </div>
 
@@ -168,7 +173,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 ::: {.callout-warning}
 ## Data rules
-Match the tool to what's in the slides. Copilot Chat signed in with your Drexel account is approved for High Risk Data; Adobe Express for Moderate Risk Data; Claude Design and other consumer tools for Low Risk Data only. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Match the tool to what's in the slides. Copilot (Copilot Premium, or Copilot Chat signed in with your Drexel account) is approved for High Risk Data; Adobe Express for Moderate Risk Data; Claude Design and other consumer tools for Low Risk Data only. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

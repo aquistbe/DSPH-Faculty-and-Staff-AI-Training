@@ -20,7 +20,7 @@ title: "AI in Mentoring & Advising"
 
 Mentoring and advising are relationship-based. An AI can draft a recommendation letter, summarize a student's milestones, or compile resources for a career question — but it cannot replace the trust, judgment, and personal knowledge that make advising work.
 
-The data rules matter here more than in most topics: student records are FERPA-protected, advising conversations are often sensitive, and recommendation letters are confidential. Never paste identifiable student information into any tool unless it's approved for that classification.
+The data rules matter here more than in most topics: student records are FERPA-protected, advising conversations are often sensitive, and recommendation letters are confidential. Real student information goes only into **Copilot** (Copilot Premium, or Copilot Chat signed in with your Drexel account): Drexel's enterprise agreement with Microsoft covers what you can store in your Drexel OneDrive, including FERPA-protected records. **Not ChatGPT Edu**, which isn't approved for FERPA-protected records, and never a consumer tool. Even in Copilot, include only what the task needs.
 
 Use AI for the **administrative** parts of advising (drafting, formatting, compiling) and keep the **relational** parts (listening, judging readiness, delivering difficult feedback) human.
 
@@ -30,7 +30,7 @@ Use AI for the **administrative** parts of advising (drafting, formatting, compi
 <details class="activity"><summary>Activity 1 · Moderate — Draft a recommendation letter with guardrails</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Use AI to draft a recommendation letter while protecting student privacy and keeping your voice authentic.
 
@@ -55,7 +55,7 @@ Use AI for the **administrative** parts of advising (drafting, formatting, compi
 
 **Check your work.** Read the letter aloud. If it could be about any student, it's too generic. The specific details (lead exposure project, City Council brief, community partner skills) should be front and center.
 
-**Common pitfalls.** AI-drafted recommendation letters tend toward inflation ("exceptional," "outstanding," "one of the best") and sameness. Tone them down and add the specific, personal details that only a mentor can provide. Never paste real student records — use fabricated profiles or de-identified details.
+**Common pitfalls.** AI-drafted recommendation letters tend toward inflation ("exceptional," "outstanding," "one of the best") and sameness. Tone them down and add the specific, personal details that only a mentor can provide. For practice, use fabricated profiles. For a real letter, work in Copilot only, and include only the details the letter needs — never ChatGPT Edu or a consumer tool.
 
 **Stretch (optional).** Draft a second letter for a different opportunity (e.g., a PhD program) and notice how the emphasis should shift.
 
@@ -67,7 +67,7 @@ Use AI for the **administrative** parts of advising (drafting, formatting, compi
 <details class="activity"><summary>Activity 2 · Moderate — Sort advising tasks: AI-appropriate vs. human-only</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Draw a clear line between advising tasks where AI helps and situations where it has no place.
 
@@ -110,7 +110,7 @@ Use AI for the **administrative** parts of advising (drafting, formatting, compi
 <details class="activity"><summary>Activity 3 · Moderate — Catch the sameness problem across multiple letters with Claude Cowork</summary>
 ```
 
-**Time** ~25 min · **Tools** Claude Cowork (personal/consumer account — not Drexel-supported)
+**Time** ~25 min · **Tools** Claude Cowork (Anthropic's desktop agent, not Microsoft's Copilot Cowork; personal/consumer account — not Drexel-supported; **Low Risk Data only**)
 
 **Goal.** Use Cowork's ability to work across a whole folder of files to draft several recommendation letters at once — then make the AI expose the "sameness" problem that a one-letter-at-a-time workflow (like Activity 1) can never reveal.
 
@@ -173,7 +173,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [FERPA Basics (US Dept of Education)](https://studentprivacy.ed.gov/faq) — what's protected and what isn't.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 
 ---
 
@@ -185,7 +185,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ::: {.callout-warning}
 ## Data rules
-**Never** paste identifiable student information into any AI tool unless it is approved for that data classification. Use fabricated profiles for practice. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Identifiable student information goes **only into Copilot** (Premium, or Copilot Chat signed in with Drexel), never into ChatGPT Edu or a consumer tool, and only what the task needs. Use fabricated profiles for practice. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

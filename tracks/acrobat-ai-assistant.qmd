@@ -19,7 +19,7 @@ title: "Acrobat AI Assistant for Long Documents"
 
 ## Overview
 
-Acrobat AI Assistant is available to Drexel faculty, staff, and students in Adobe Acrobat and Acrobat on the web. Drexel's AI Tools page approves it for **Moderate Risk Data**. That covers most internal documents, but not High Risk Data such as PHI, protected student records, or identifiable research data.
+Acrobat AI Assistant is available to Drexel faculty, staff, and students in Adobe Acrobat and Acrobat on the web. Drexel's AI Tools page approves it for **Moderate Risk Data**. That covers most internal documents, including FERPA-protected student information, personnel records, and coursework (all Moderate Risk in Drexel's [data classification levels](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082/Data-Classification-Levels)), but not High Risk Data such as PHI, Social Security numbers, or identifiable research data.
 
 Its main advantage over a general chatbot: **answers link to the passage they came from.** Click the citation number and Acrobat jumps to the source text. That makes checking fast, which matters because summaries of long documents can still miss exceptions, merge requirements, or state something the document doesn't say.
 
@@ -120,7 +120,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "What data classification is Acrobat AI Assistant approved for at Drexel?", "options": ["Moderate Risk Data", "High Risk Data", "Low Risk Data only", "Any data"], "answer": 0, "explain": "Moderate Risk covers most internal documents, but not PHI, protected student records, or identifiable research data."}, {"q": "AI Assistant says applications are limited to 12 pages. What's the fastest way to check?", "options": ["Click the citation and read the linked passage", "Ask the same question again", "Trust it; it read the document", "Search the web"], "answer": 0, "explain": "The linked citation is the main advantage of this tool. Use it for every answer that matters."}, {"q": "You ask about something the document doesn't cover. What's the best response from the tool?", "options": ["It says the document doesn't address it", "It gives a confident answer anyway", "It summarizes the whole document again", "It cites the table of contents"], "answer": 0, "explain": "A confident answer to a question the document doesn't cover is a hallucination. Test for this on purpose."}]}
+{"questions": [{"q": "What data classification is Acrobat AI Assistant approved for at Drexel?", "options": ["Moderate Risk Data", "High Risk Data", "Low Risk Data only", "Any data"], "answer": 0, "explain": "Moderate Risk covers most internal documents, including FERPA-protected student information, but not PHI or identifiable research data."}, {"q": "AI Assistant says applications are limited to 12 pages. What's the fastest way to check?", "options": ["Click the citation and read the linked passage", "Ask the same question again", "Trust it; it read the document", "Search the web"], "answer": 0, "explain": "The linked citation is the main advantage of this tool. Use it for every answer that matters."}, {"q": "You ask about something the document doesn't cover. What's the best response from the tool?", "options": ["It says the document doesn't address it", "It gives a confident answer anyway", "It summarizes the whole document again", "It cites the table of contents"], "answer": 0, "explain": "A confident answer to a question the document doesn't cover is a hallucination. Test for this on purpose."}]}
 </script>
 </div>
 
@@ -141,7 +141,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 ::: {.callout-warning}
 ## Data rules
-Acrobat AI Assistant is approved for **Moderate Risk Data**. Do not upload documents containing PHI, protected student records, identifiable research data, or other High Risk Data. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Acrobat AI Assistant is approved for **Moderate Risk Data**. FERPA-protected student information is fine at this level. Do not upload documents containing PHI, Social Security numbers, identifiable research data, or other High Risk Data. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

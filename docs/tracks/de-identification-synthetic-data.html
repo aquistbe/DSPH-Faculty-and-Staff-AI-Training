@@ -235,13 +235,13 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>De-identification removes identifiers so data can be used more freely; synthetic data generates realistic but fake records. Both let you teach, demo, and prototype without exposing real people — your course already uses synthetic crash data this way.</p>
+<p>De-identification removes identifiers so data can be used more freely; synthetic data generates realistic but fake records. Both let you teach, demo, and prototype without exposing real people — these workshops already use synthetic crash data this way.</p>
 <p>Neither is magic. De-identified data can sometimes be re-identified by combining fields, and synthetic data can leak patterns or miss real structure. Check both before relying on them.</p>
 </section>
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Moderate — De-identify a sample</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu (fabricated data only)</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) (fabricated data only)</p>
 <p><strong>Goal.</strong> Apply Safe Harbor-style de-identification and test re-identification risk.</p>
 <p><strong>Setup.</strong> Use this <strong>fabricated</strong> emergency department visit table:</p>
 <table class="caption-top table">
@@ -271,7 +271,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Maria Santos</td>
 <td>1992-04-15</td>
-<td>34</td>
+<td>33</td>
 <td>F</td>
 <td>19134</td>
 <td>2026-03-10</td>
@@ -320,7 +320,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>This is entirely fabricated — no real patients. But it contains the full range of HIPAA identifiers: names, dates of birth, exact ages, ZIP codes, visit dates, and provider names.</p>
+<p>This is entirely fabricated — no real patients. But it contains several HIPAA Safe Harbor identifiers (names, dates of birth, visit dates, and ZIP codes) plus quasi-identifiers that can help re-identify someone (exact ages, sex, rare diagnoses, and provider names). Under Safe Harbor, ages under 90 and provider names aren’t identifiers on their own, but they still add re-identification risk.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>De-identify:</p>
@@ -339,7 +339,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Generalize further (age bands, 3-digit ZIP) and re-assess.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Generate and stress-test synthetic data</summary>
-<p><strong>Time</strong> ~13 min · <strong>Tools</strong> ChatGPT Edu + R/Python</p>
+<p><strong>Time</strong> ~13 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R/Python</p>
 <p><strong>Goal.</strong> Make realistic synthetic data and check its fidelity.</p>
 <p><strong>Setup.</strong> Describe a dataset’s structure (columns, ranges, relationships). You can mirror the Philadelphia crash data structure.</p>
 <p><strong>Steps.</strong></p>
@@ -412,7 +412,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
 <li><a href="https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html">HHS De-identification Guidance</a> — HIPAA Safe Harbor and Expert Determination.</li>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).</li>
 </ul>
 <hr>
 </section>
@@ -430,7 +430,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Generate/transform on <strong>non-sensitive</strong> samples in unapproved tools; real PHI needs an approved tool and method. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Practice on <strong>fabricated or non-sensitive</strong> samples. Real PHI goes only into a tool approved for it — at Drexel, <strong>Copilot</strong> (Copilot Premium, or Copilot Chat signed in with your Drexel account; approved for High Risk Data, including PHI per University policy), within your IRB protocol and any data use agreement. Never put real PHI into ChatGPT Edu, Claude, or other consumer tools, even to de-identify it. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
@@ -506,6 +506,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -518,10 +524,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

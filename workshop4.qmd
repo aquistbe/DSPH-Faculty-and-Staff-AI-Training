@@ -17,13 +17,20 @@ Adobe Creative Cloud Pro --- Acrobat AI Assistant for PDFs and Firefly for commu
 This is an **elective**, offered once a year by demand. Dates are announced by school email and posted on the [home page](index.qmd#schedule).
 :::
 
+:::{.callout-tip}
+## How This Session Works on Zoom
+- Put **Zoom and your browser side by side** so you can follow the shared screen and work in your own Adobe apps.
+- **React with 👍** in Zoom when you finish a step. **Stuck? Say so in the Zoom chat.**
+- Have a **non-sensitive PDF** ready for Activity 1 (a public report or article works well).
+:::
+
 ## What You'll Leave With
 
 By the end of this hour, you will be able to:
 
 1. Use **Acrobat AI Assistant** to summarize, query, and pull from long PDFs
 2. Use **Firefly / Adobe Express** to make a clean communication graphic without design software experience
-3. Know what Drexel's **Moderate Risk Data** classification does and doesn't allow for Adobe tools
+3. Know what Drexel's **Moderate Risk Data** classification means for Adobe tools, and which documents need a different tool
 4. Decide when an AI-generated visual is appropriate for published public health materials
 5. Spot representation bias in generated images and disclose AI-made visuals responsibly
 
@@ -46,9 +53,9 @@ By the end of this hour, you will be able to:
 - **Acrobat AI Assistant** --- works inside a PDF to summarize it, answer questions about it, and generate text (a summary, an email, key points) with links back to the source passages.
 - **Firefly / Adobe Express** --- generative image tools (text-to-image, generative fill and expand) and templates for flyers, infographics, social posts, and slide visuals. Drexel's tool page notes monthly generative-credit limits.
 
-**Data rule for these tools.** Drexel lists Acrobat AI Assistant, PDF Spaces, Creative Cloud, and Express as usable with **Moderate Risk Data**. Confirm the current classification on Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools) before putting real documents into Acrobat AI Assistant.
+**Data rule for these tools.** Drexel lists Acrobat AI Assistant, **PDF Spaces** (a collection of PDFs and other files you can ask questions across at once), Creative Cloud, and Express as usable with **Moderate Risk Data**. Under Drexel's [data classification levels](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082/Data-Classification-Levels), Moderate Risk includes FERPA-protected student information, personnel records, and coursework, so those can go into Adobe's AI tools. It is a step below High Risk, so it does **not** cover PHI, Social Security numbers, or identifiable human research data: use Copilot for those (anything you can store in your Drexel OneDrive can go into Copilot). Public reports, published articles, funder guidelines, and routine internal documents are a good fit for Adobe. [Data Security & Classification](tracks/data-security-classification.qmd) explains the levels, and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools) has the current classification for each tool.
 
-**"Commercially safe" generation.** Adobe trains Firefly on licensed and public-domain content and positions its output as commercially safe to use. That matters when a graphic ends up in a published report, grant, or public campaign. Still review any generated image for accuracy and appropriateness---generative tools can produce misleading or off-tone visuals.
+**"Commercially safe" generation.** Adobe trains its own **Firefly** models on licensed and public-domain content and positions their output as commercially safe to use. That matters when a graphic ends up in a published report, grant, or public campaign. **The caveat:** Firefly and Express also offer **partner models** from other companies (such as Google and OpenAI) in the model picker. Adobe's terms exclude partner models from its standard Firefly protections ([Adobe partner-model terms](https://helpx.adobe.com/legal/product-descriptions/partner-model.html)), so for anything you'll publish, choose an **Adobe Firefly** model. Still review any generated image for accuracy and appropriateness---generative tools can produce misleading or off-tone visuals.
 
 :::{.callout-tip}
 ## The Split
@@ -67,7 +74,7 @@ Reach for **Acrobat AI Assistant** when the work is trapped in a PDF. Reach for 
 
 **Dignity and consent.** Avoid generating images that resemble identifiable real people or specific community members, and take extra care depicting vulnerable groups. The communities in your materials should be represented with accuracy and respect---ideally informed by the people themselves, the "nothing about us without us" principle.
 
-**Copyright and "commercially safe."** Adobe trains Firefly on licensed and public-domain content and positions output as commercially safe---a real advantage for published reports and campaigns. That is not a blank check: still review each image, don't prompt to mimic a living artist's style or real logos and brands, and confirm usage rights for anything consequential.
+**Copyright and "commercially safe."** The "commercially safe" label applies to Adobe's own Firefly models, not partner models (see the Overview). Even with Firefly, it is not a blank check: still review each image, don't prompt to mimic a living artist's style or real logos and brands, and confirm usage rights for anything consequential.
 
 **Disclosure.** Label AI-generated visuals according to Drexel and your unit's norms, especially for public-facing materials. Audiences increasingly expect to know when an image was AI-made.
 
@@ -95,7 +102,7 @@ Duration: ~19 minutes | Format: Individual, hands-on. Use a non-sensitive PDF or
 2. Open **AI Assistant** and try each:
 
    - **Summarize:** "Give me a one-paragraph summary and then 5 key takeaways."
-   - **Ask:** Ask a specific question the document should answer ("What is the eligibility criteria?" / "What does it say about data sharing?"). Notice it cites the passage.
+   - **Ask:** Ask a specific question the document should answer ("What are the eligibility criteria?" / "What does it say about data sharing?"). Notice it cites the passage.
    - **Extract:** "List every deadline and requirement mentioned, as a table."
    - **Repurpose:** "Draft a 4-sentence email to my team summarizing what they need to know from this."
 
@@ -127,6 +134,7 @@ Duration: ~15 minutes | Format: Individual, hands-on
 2. In **Adobe Express**, start from a template that fits the format (social, flyer, presentation).
 3. Use **generative tools** where they help:
 
+   - **Choose an Adobe Firefly model** in the model picker if you might publish the result (partner models don't carry the same protections).
    - **Text-to-image** for a background or illustration ("a diverse group of community members at an outdoor health fair, warm daylight, flat illustration style").
    - **Generative fill / expand** to adjust an existing image to the frame.
    - Express's text and layout tools to add your headline and key message.
@@ -134,6 +142,8 @@ Duration: ~15 minutes | Format: Individual, hands-on
 4. Keep it readable: one clear message, legible text, accessible color contrast. Generative AI fills space; the communication discipline is still yours.
 
 #### Reflection
+
+In the Zoom chat:
 
 - Is this good enough to use, or a starting point for a designer?
 - Did any generated image misrepresent the community or topic? (A real risk worth naming.)
@@ -160,5 +170,7 @@ Generated images can include inaccurate or stereotyped depictions. For anything 
 
 - [Tools & Access](tools.qmd) --- full data rules and the Adobe section
 - [Core 2: Workflow Enhancement](workshop2.qmd) --- the document-summarizing patterns that pair with Acrobat AI Assistant
+- [Acrobat AI Assistant for Long Documents](tracks/acrobat-ai-assistant.qmd) --- the self-paced topic, with more practice
+- [AI for Design & Visual Communication](tracks/design-visual-communication.qmd) and [Image Generation & Annotation](tracks/image-generation-annotation.qmd) --- more on visuals
 
 {{< include /_feedback-workshop.qmd >}}

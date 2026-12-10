@@ -390,7 +390,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>No AI detectors</td>
-<td><a href="https://doi.org/10.1007/s40979-023-00146-z">Weber-Wulff et al.&nbsp;(2023)</a>: 14 tools, including Turnitin, “neither accurate nor reliable.” <a href="https://doi.org/10.1186/s41239-024-00487-w">Perkins et al.&nbsp;(2024)</a>: simple edits cut accuracy by 17.4%. <a href="https://doi.org/10.1016/j.patter.2023.100779">Liang et al.&nbsp;(2023)</a>: seven detectors flagged 61.3% of TOEFL essays as AI-written on average</td>
+<td><a href="https://doi.org/10.1007/s40979-023-00146-z">Weber-Wulff et al.&nbsp;(2023)</a>: 14 tools, including Turnitin, “neither accurate nor reliable.” <a href="https://doi.org/10.1186/s41239-024-00487-w">Perkins et al.&nbsp;(2024)</a>: simple edits cut average detector accuracy by 17.4 percentage points (from 39.5% to about 22%). <a href="https://doi.org/10.1016/j.patter.2023.100779">Liang et al.&nbsp;(2023)</a>: seven detectors flagged 61.3% of TOEFL essays as AI-written on average</td>
 <td>Strong on unreliability; the bias finding is disputed (below)</td>
 </tr>
 <tr class="even">
@@ -466,7 +466,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="sources" class="level2">
 <h2 class="anchored" data-anchor-id="sources">Sources</h2>
-<p>Checked against the publisher, Crossref, or Scite on 10 November 2026. No retractions or expressions of concern were found. One item is a preprint and is marked.</p>
+<p>Checked against the publisher, Crossref, or Scite on 10 November 2026. The Perkins et al.&nbsp;detector figure was rechecked against the paper on 10 December 2026. No retractions or expressions of concern were found. One item is a preprint and is marked.</p>
 <p><strong>Peer-reviewed</strong></p>
 <ul>
 <li>Abbas, M., Jam, F. A., &amp; Khan, T. I. (2024). Is it harmful or helpful? Examining the causes and consequences of generative AI usage among university students. <em>International Journal of Educational Technology in Higher Education, 21</em>, 10. <a href="https://doi.org/10.1186/s41239-024-00444-7" class="uri">https://doi.org/10.1186/s41239-024-00444-7</a></li>
@@ -595,6 +595,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -607,10 +613,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

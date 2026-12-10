@@ -28,30 +28,32 @@ Interpretation and assumptions are exactly where your expertise matters most; th
 <details class="activity"><summary>Activity 1 · Moderate — Translate a model across Stata, R, and Python</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu + Stata and/or R/Python
+**Time** ~20 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + Stata and/or R/Python
 
 **Goal.** Move a model between languages and confirm the translation is faithful.
 
-**Setup.** Download the [Philadelphia Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1). Key columns you'll use:
+**Setup.** Download the [Philadelphia Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) and save it as `crashes.csv`. It's large (about 36,000 rows and 230 columns; column names are lowercase). Key columns you'll use:
 
 | Column name | Description | Values |
 |------------|-------------|--------|
-| `FATAL_COUNT` | Number of fatalities | 0, 1, 2, … (create a binary indicator: 1 if > 0) |
-| `SPEED_RELATED` | Was speeding a factor? | 0 = No, 1 = Yes |
-| `INTERSECT_TYPE` | Intersection type | 0 = Non-intersection, 1–9 = various intersection types (recode to binary: 0 vs. any) |
-| `ILLUMINATION` | Lighting conditions | 1 = Daylight, 2 = Dark (no street lights), 3 = Dark (street lights), 4 = Dusk, 5 = Dawn, 8 = Other, 9 = Unknown (recode to binary: dark vs. light) |
-| `PEDESTRIAN` | Pedestrian involved? | 0 = No, 1 = Yes |
-| `BICYCLE` | Bicycle involved? | 0 = No, 1 = Yes |
-| `CRASH_MONTH` | Month of crash | 1–12 |
-| `DAY_OF_WEEK` | Day of week | 1 = Sunday … 7 = Saturday |
+| `fatal_count` | Number of people killed | 0, 1, 2, … (make a binary indicator: 1 if > 0) |
+| `fatal` | Ready-made fatal-crash flag | 0 = No, 1 = Yes (use it to check your own indicator) |
+| `speeding_related` | Was speeding a factor? | 0 = No, 1 = Yes |
+| `intersect_type` | Intersection type | 0 = not at an intersection, 1–13 = types of intersection (recode to binary: 0 vs. any) |
+| `intersection` | Ready-made intersection flag | 0 = No, 1 = Yes (should match your recode) |
+| `illumination_dark` | Crash happened in the dark | 0 = No, 1 = Yes (the raw `illumination` column is empty in this download, so use this one) |
+| `pedestrian` | Pedestrian involved? | 0 = No, 1 = Yes |
+| `bicycle` | Bicycle involved? | 0 = No, 1 = Yes |
+| `crash_year` | Year of crash | 2020–2024 |
+| `crash_month` | Month of crash | 1–12 |
 
-Outcome: a **fatal-crash indicator** (`FATAL_COUNT > 0`). Predictors: `SPEED_RELATED`, intersection (binary from `INTERSECT_TYPE`), and a dark/light indicator (binary from `ILLUMINATION`). Optionally restrict to pedestrian-involved crashes (`PEDESTRIAN == 1`).
+Outcome: a **fatal-crash indicator** (`fatal_count > 0`). Predictors: `speeding_related`, intersection (binary from `intersect_type`), and `illumination_dark`. Optionally restrict to pedestrian-involved crashes (`pedestrian == 1`, about 5,200 rows).
 
 **Steps.**
 
 1. Start in your home language (Stata, if that's yours):
 
-   > Write Stata code for a logistic regression of a fatal-crash indicator on speeding, intersection, and a light/dark indicator using this Philadelphia crash data. Then give the exact equivalent in R (`glm`) and Python (`statsmodels`), and interpret the output in plain language.
+   > Write Stata code for a logistic regression of a fatal-crash indicator on speeding_related, an intersection binary made from intersect_type, and illumination_dark, using crashes.csv (Philadelphia crash data; column names are lowercase). Then give the exact equivalent in R (`glm`) and Python (`statsmodels`), and interpret the output in plain language.
 
 2. Run at least two of the three.
 
@@ -75,7 +77,7 @@ Outcome: a **fatal-crash indicator** (`FATAL_COUNT > 0`). Predictors: `SPEED_REL
 <details class="activity"><summary>Activity 2 · Moderate — Interrogate the output</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu + R or Stata
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + R or Stata
 
 **Goal.** Decide what the model actually supports — and what it doesn't.
 
@@ -109,16 +111,16 @@ Outcome: a **fatal-crash indicator** (`FATAL_COUNT > 0`). Predictors: `SPEED_REL
 <details class="activity"><summary>Activity 3 · Moderate — Translate and verify with Claude Code</summary>
 ```
 
-**Time** ~25 min · **Tools** Claude Code
+**Time** ~25 min · **Tools** Claude Code (consumer/PI-purchased — Low Risk Data only; this CSV is public). New to it? See [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
 **Goal.** Have an agent translate the same logistic regression across Stata, R, and Python — and actually run the R and Python versions to prove the results match, instead of you comparing outputs by hand.
 
-**Setup.** Download the [Philadelphia Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) into a working folder and open a terminal there. You'll need Claude Code installed plus R and/or Python on your machine — Claude Code can run whatever you have. One honest caveat: it can *write* the Stata `.do` file, but it can't *run* Stata unless you have a licensed copy with command-line access configured, so the Stata version stays code-on-paper here.
+**Setup.** Download the [Philadelphia Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) into a working folder, save it as `crashes.csv`, and open a terminal there. You'll need Claude Code installed plus R and/or Python on your machine — Claude Code can run whatever you have. One honest caveat: it can *write* the Stata `.do` file, but it can't *run* Stata unless you have a licensed copy with command-line access configured, so the Stata version stays code-on-paper here.
 
 **Steps.**
 
 1. Start Claude Code in the folder with the CSV and give it the full task in one prompt:
-   > In this folder is crashes.csv, Philadelphia crash data. Build a logistic regression predicting a fatal-crash indicator (FATAL_COUNT > 0) from SPEED_RELATED, an intersection binary derived from INTERSECT_TYPE, and a dark/light binary derived from ILLUMINATION. Write three scripts: Stata (.do), R (glm), and Python (statsmodels). Use identical variable coding and reference categories in all three.
+   > In this folder is crashes.csv, Philadelphia crash data. Column names are lowercase. Build a logistic regression predicting a fatal-crash indicator (fatal_count > 0) from speeding_related, an intersection binary derived from intersect_type (0 vs. any other value), and illumination_dark. Write three scripts: Stata (.do), R (glm), and Python (statsmodels). Use identical variable coding and reference categories in all three.
 2. Then have it verify rather than just generate:
    > Run the R and Python scripts. Report the N, coefficients, and odds ratios from each side by side, and tell me explicitly whether they match. Don't tell me the code "should" be equivalent — show me the actual output.
 3. If it reports a mismatch (common culprits: R and Python defaulting to different reference categories, or dropping missing rows differently), ask it to diagnose and fix:
@@ -126,11 +128,11 @@ Outcome: a **fatal-crash indicator** (`FATAL_COUNT > 0`). Predictors: `SPEED_REL
 
 **Expected result.** Three scripts on disk, plus a side-by-side comparison where the agent has run the R and Python versions itself and confirmed identical Ns, coefficients, and odds ratios — with any discrepancy diagnosed and resolved, not eyeballed. The Stata script should mirror the same coding, verified by you in Stata if you have it.
 
-**Check your work.** Open the scripts and read the variable derivations yourself — did it code "dark" and "intersection" the way you intended, and does the missing-data rule make sense for these variables? The agent can prove the two scripts agree with each other; only you can confirm they both answer the right question. If you have Stata, run the `.do` file and check it matches too.
+**Check your work.** Open the scripts and read the variable derivations yourself — did it code the fatal indicator and "intersection" the way you intended (compare them with the ready-made `fatal` and `intersection` columns), and does the missing-data rule make sense for these variables? The agent can prove the two scripts agree with each other; only you can confirm they both answer the right question. If you have Stata, run the `.do` file and check it matches too.
 
 **Common pitfalls.** Agreement between R and Python is not the same as correctness — both scripts can share the same wrong recoding, which is exactly why you read the derivation code. And the standing rule: Claude Code is not Drexel-supported and is approved for Low Risk Data only — fine for this public crash CSV, not for anything with identifiable or restricted data.
 
-**Stretch (optional).** Ask Claude Code to add a robustness check to both scripts — for example, refit treating ILLUMINATION as a multi-category factor instead of a binary — and report whether the SPEED_RELATED odds ratio holds up.
+**Stretch (optional).** Ask Claude Code to add a robustness check to both scripts — for example, refit treating `intersect_type` as a multi-category factor (grouping the rare types) instead of a binary — and report whether the `speeding_related` odds ratio holds up.
 
 ```{=html}
 </details>
@@ -157,7 +159,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [Stata](https://www.stata.com) — your primary statistical environment.
+- [Stata](https://www.stata.com) — statistical software many DSPH researchers use.
 - [R Project](https://www.r-project.org) — open-source statistics and graphics.
 - [statsmodels (Python)](https://www.statsmodels.org) — statistical models in Python.
 
@@ -165,13 +167,13 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Navigate
 
-**Next in this track:** [Qualitative Data Analysis](qualitative-analysis.qmd)
+**Next in this track:** [AI-Assisted Web & Dashboards](web-and-dashboards.qmd)
 
 **Related topics:** [Coding with AI](coding-with-ai.qmd) · [Data Analysis Advanced](data-analysis-advanced.qmd)
 
 ::: {.callout-warning}
 ## Data rules
-Keep model data **non-sensitive** unless using an approved tool cleared for it. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Keep model data **non-sensitive** in chat tools and Claude Code. Study data with identifiers goes only into Copilot Premium, with the PI's approval — not ChatGPT Edu or a consumer tool. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

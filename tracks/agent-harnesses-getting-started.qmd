@@ -222,7 +222,7 @@ This setting matters most for safety. Every harness has a range of modes, from "
 
 | What it means | Claude Code | Codex | Antigravity |
 |---|---|---|---|
-| **Plan only.** Reads and proposes, changes nothing. | **Plan mode** | (ask it to plan; see Step 6) | **Plan** (CLI) |
+| **Plan only.** Reads and proposes, changes nothing. | **Plan mode** | **Plan mode** (`/plan`; for a hard guarantee of no changes, also set `/permissions` to read-only) | **Plan** (CLI) |
 | **Ask before edits and commands.** The safest working mode. | **Default** (asks for permission) | **Ask for approval** (recommended start) | **Request Review** (app) / **default** (CLI) |
 | **Edits OK, ask before commands** | **Accept edits** | (custom) | **accept-edits** (CLI) |
 | **Mostly automatic.** Low-risk actions run without asking; risky ones are checked or blocked. | **Auto** | **Approve for me** | **Default** or **Auto** (app, sandboxed) / **auto** (CLI) |
@@ -374,7 +374,7 @@ You can run the same harness against an open model on your own computer, using *
 **What you need.** Ollama suggests at least **8 GB of free graphics memory, or a Mac with Apple silicon and enough unified memory.** Agent work needs much more than chat because of the long context. Ollama's guidance for coding agents is a context length of **at least 64,000 tokens**. By default, Ollama uses only 4,000 tokens on machines with less than 24 GB of graphics memory, so you must raise it:
 
 - **In the Ollama app:** Settings → move the context-length slider to 64k or more.
-- **From the terminal:** `OLLAMA_CONTEXT_LENGTH=64000 ollama serve`
+- **From the terminal:** quit the Ollama app first (it already runs a server), then run `OLLAMA_CONTEXT_LENGTH=64000 ollama serve` and leave that window open.
 
 Run `ollama ps` while a model is loaded. The PROCESSOR column shows whether it's running on your GPU (fast) or spilling onto the CPU (slow).
 
@@ -446,7 +446,7 @@ All activities use public data: Philadelphia's [Crash Data 2020–2024 (CSV)](ht
 
    Note what it decided for you: which column, which tool (R? Python?), where it saved the file, whether it touched `data/raw/`.
 
-2. Undo the changes (`git restore .` and delete any new files, or `git clean -n` to preview and `git clean -f` to remove them).
+2. Undo the changes (`git restore .` and delete any new files, or `git clean -nd` to preview and `git clean -fd` to remove them, including new folders).
 3. Run `/init` (Claude Code or Codex) and read the draft. Then replace it with your own **`AGENTS.md`**, based on the template in Step 5a: your definitions, the read-only rule for `data/raw/`, the folder layout, and "Use R" (or Python).
 4. If you use Claude Code, also create `CLAUDE.md` containing only `@AGENTS.md`. (Claude Code reads `AGENTS.md` on its own when there's no `CLAUDE.md`, so this step only matters once you add Claude-specific notes.)
 5. Start a **fresh** session and ask the same question from step 1, word for word.
@@ -508,7 +508,7 @@ All activities use public data: Philadelphia's [Crash Data 2020–2024 (CSV)](ht
 
 **Goal.** See what changes when the harness runs on an open model on your own computer.
 
-**Setup.** Install Ollama (Step 1). Set the context length to at least 64k (Step 7). Pull a model your machine can handle. Ollama's integration pages list current suggestions, and smaller Gemma or Qwen models are a reasonable start on a laptop. Copy the `crash-summary` folder as it was after Activity 2 (before Activity 3).
+**Setup.** Install Ollama (Step 1). Set the context length to at least 64k (Step 7). Pull a model your machine can handle. Ollama's integration pages list current suggestions, and smaller Gemma or Qwen models are a reasonable start on a laptop. You need the `crash-summary` folder as it was after Activity 2. If you saved a copy before Activity 3, use it. If not, copy the folder now and, in the copy, run `git log --oneline` and `git checkout <commit>` with the last commit from Activity 2 (or simply delete `AGENTS.md` and `CLAUDE.md` from the copy).
 
 **Steps.**
 

@@ -40,6 +40,8 @@ Connect with least privilege: give the narrowest access that does the job, prefe
 
 **The least-privilege version:** You connect Claude to only the `Pedestrian Safety Study / Public Data` subfolder, read-only access, no access to any other folder including the parent `Pedestrian Safety Study` folder (which contains identified data, IRB documents, and personnel files).
 
+**This scenario is hypothetical.** Claude Desktop is a consumer tool approved for Low Risk Data only, so in real life it should not connect to a Drexel OneDrive at all. Drexel's approved way to let AI read your OneDrive files is **Copilot Premium with Work IQ**, which sees only what you can already open. The least-privilege thinking below applies to any connection, including that one.
+
 **Steps.**
 
 1. Map out what each version can access:
@@ -125,7 +127,9 @@ Connect with least privilege: give the narrowest access that does the job, prefe
 }
 ```
 
-That last line is Activity 1's least-privilege table row, now as real configuration: one specific folder path — not your whole drive, not a parent folder.
+That last line is Activity 1's least-privilege table row, now as real configuration: one specific folder path — not your whole drive, not a parent folder. On Windows, the path looks like `C:\\Users\\you\\Desktop\\mcp-practice` (JSON needs each backslash doubled).
+
+New to Claude Code? Install and sign-in steps are in [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
 **Steps.**
 
@@ -178,7 +182,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [Model Context Protocol](https://modelcontextprotocol.io) — the open MCP standard.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 
 ---
 

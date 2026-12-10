@@ -8,7 +8,7 @@ title: "Core 1 · Foundations & Capabilities"
 What generative AI is, which Drexel tools to use, and how to prompt for useful results
 :::
 ::: {.day-time}
-One hour on Zoom | Have your browser open next to Zoom | Runs weekly in the fall term and repeats in spring --- dates announced by school email
+One hour on Zoom | Have your browser open next to Zoom | Runs in the fall and repeats in winter quarter --- dates on the [home page](index.qmd#schedule)
 :::
 :::
 
@@ -63,7 +63,7 @@ No experience needed. If you have never opened Copilot or ChatGPT, this session 
 
 - **Microsoft 365 Copilot Premium** is our main tool. It's built into Word, Excel, PowerPoint, Outlook, and Teams, and it's free for faculty and professional staff who [opt in](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request).
 - **ChatGPT Edu** is our second tool, and the main one for **students**, who can't get Copilot Premium.
-- **Copilot Chat** is the free version of Copilot that everyone at Drexel has.
+- **Copilot Chat** is the basic version of Copilot that everyone at Drexel has, including students. (Premium is also free, but you have to opt in.)
 
 Other tools, including personal ChatGPT, Claude, and Gemini, are for public or low-risk information only. Full details are on the [Tools & Access](tools.qmd) page.
 
@@ -71,7 +71,7 @@ Other tools, including personal ChatGPT, Claude, and Gemini, are for public or l
 ## The One Data Rule
 Sensitive information goes **only into a tool approved for it**, and only when your job and University policy allow it. That means health information about a person, student records, Social Security numbers, and identifiable research data.
 
-- **Copilot Premium** is approved for protected health information. ChatGPT Edu is not. Personal AI tools never are.
+- **Copilot** (Premium, or Copilot Chat signed in with your Drexel account) is covered by Drexel's Microsoft agreement: anything you can store in your Drexel OneDrive can go into it, including health information and student records. **ChatGPT Edu is not** approved for PHI, restricted data, or FERPA-protected student records. Personal AI tools never are.
 - **Research study data** also needs your PI's OK and must follow the IRB protocol and any data use agreement.
 - **In these sessions, use only fictional or non-sensitive material.** When in doubt, leave it out or make the details up.
 :::
@@ -109,11 +109,11 @@ Agentic tools can open files, run code, and check their own work across many ste
 
 ---
 
-## How AI Gets Things Wrong, and Who Is Responsible (7 min)
+## How AI Gets Things Wrong, and Who Is Responsible (6 min)
 
 **It makes things up.** Because it predicts likely-sounding text, it can invent facts, numbers, and citations. Check anything that matters before you use it.
 
-**It can be biased.** It learned from writing that reflects society's inequities, so its answers can repeat stereotypes. In public health, that matters: our work affects real communities. (For a well-known health-care example, see the [Bias & Equity Audit](tracks/bias-equity-audit.qmd) track.)
+**It can be biased.** It learned from writing that reflects society's inequities, so its answers can repeat stereotypes. In public health, that matters: our work affects real communities. (For a well-known health-care example, see the [Bias & Equity Audit](tracks/bias-equity-audit.qmd) topic in the Governance, Ethics & Equity track.)
 
 **You are responsible.** If your name is on it, you own it: accuracy, fairness, and tone. "The AI wrote it" is never the answer. We return to these rules in [Core 4: Verify, Disclose, Decide](workshop5.qmd).
 
@@ -148,7 +148,7 @@ React with 👍 in Zoom after each step.
 5. **Copy the answer.** Hover over the response and click the copy icon, then paste it anywhere.
 6. **Start a new chat.** Click "New chat." The new chat does not remember the old one.
 7. **Find your history.** Your past chats are listed on the left. You can rename or delete them there.
-8. **Find the Work IQ switch.** Work IQ lets Copilot use your Drexel email, files, chats, and meetings to answer. Leave it **off** for today's activities; you don't need your own content, and the answers will be easier to compare.
+8. **Find the Work switch (Work IQ).** Near the message box, the **Work / Web** switch turns Work IQ on and off. Work IQ lets Copilot use your Drexel email, files, chats, and meetings to answer. Leave it **off** for today's activities; you don't need your own content, and the answers will be easier to compare.
 
 :::
 
@@ -246,12 +246,12 @@ If you run the same prompt twice, you may get slightly different answers. That i
 - For Drexel work, use **Copilot Premium** (or **ChatGPT Edu** if you don't have Premium) and follow the data rule.
 - Before you type, ask the four questions: **Persona, Task, Context, Format**.
 
-**Try this before Core 2:** pick one task you do every week---an email, a summary, a set of notes---and do it once with Copilot or ChatGPT Edu using PTCF. Faculty and staff: if you haven't opted in to Copilot Premium, [do it now](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request) so it's active for Core 2. Bring it to the next session.
+**Try this before Core 2:** pick one task you do every week---an email, a summary, a set of notes---and do it once with Copilot or ChatGPT Edu using PTCF. Bring that task to Core 2. Faculty and staff: if you haven't opted in to Copilot Premium, [do it now](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request) so it's active for Core 2.
 
 ---
 
 ## Looking Ahead
 
-**Core 2: Workflow Enhancement** --- we take the one task you tried this week and make it part of your routine: summarizing, rewriting, and making tables with Copilot inside Word, Outlook, and Excel, and saving the prompts that work.
+**Core 2: Workflow Enhancement** --- we take the one task you tried this week and make it part of your routine: plan first, then decide whether AI drafts or refines, with Copilot inside Word, Outlook, and Excel working as your editor.
 
 {{< include /_feedback-workshop.qmd >}}

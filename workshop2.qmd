@@ -8,7 +8,7 @@ title: "Core 2 · Workflow Enhancement"
 Start from your own plan, then let Copilot draft or refine, right inside Word, Outlook, and Excel
 :::
 ::: {.day-time}
-One hour on Zoom | Have your browser open next to Zoom, plus one real (non-sensitive) task | Runs weekly in the fall term and repeats in spring --- dates announced by school email
+One hour on Zoom | Have your browser open next to Zoom, plus one real (non-sensitive) task | Runs in the fall and repeats in winter quarter --- dates on the [home page](index.qmd#schedule)
 :::
 :::
 
@@ -64,7 +64,7 @@ This session picks up where [Core 1](workshop1.qmd) left off. If you can sign in
 - **Upload (attach):** adding a file to the chat with the **+** or paperclip button, so the AI can read it.
 - **Recipe:** a prompt that worked, saved with blanks so you can reuse it.
 - **Copilot pane:** the panel that opens when you click the **Copilot** button in Word, Excel, PowerPoint, or Outlook. You type requests there, and Copilot works on the file you have open.
-- **Copilot Premium vs. Copilot Chat:** Premium is the version inside your Office apps, free for faculty and staff who opt in. Copilot Chat is the free browser version everyone has; it can't work inside your files.
+- **Copilot Premium vs. Copilot Chat:** Premium is the version inside your Office apps, free for faculty and staff who opt in. Copilot Chat is the basic browser version everyone has, including students; it can't work inside your files.
 :::
 
 ---
@@ -85,7 +85,7 @@ At the end of Core 1 you were asked to do one weekly task with Copilot or ChatGP
 |---|---|---|
 | **AI drafts from your outline** | Routine, low stakes, and you know the content | Meeting recaps, reminders, announcements, status updates, turning notes into a table |
 | **You write, AI refines** | Your expertise, judgment, or voice is the point, or the stakes are high | Grant aims, manuscript sections, recommendation letters, performance feedback, policy language |
-| **Leave AI out** | Sensitive information, or the decision itself | Student records or health information, deciding who gets hired or funded, sources you haven't opened |
+| **Leave AI out** | Sensitive information in a tool not approved for it, or the decision itself | Student records or health information in ChatGPT Edu or a personal tool, deciding who gets hired or funded, sources you haven't opened |
 
 **AI as your editor.** For the middle row, and for anything you've written, these three prompts do the most good:
 
@@ -111,7 +111,7 @@ Students and some staff accounts can't get Copilot Premium. Every prompt today w
 
 :::{.callout-important}
 ## Same Data Rule as Core 1
-Sensitive information goes only into a tool approved for it. Copilot Premium is approved for protected health information when used per University policy; ChatGPT Edu is not. **Today, use the demo files or non-sensitive material.** With **Work IQ** on, Copilot can also pull from your email and files, so leave it off for this session. Full details are on the [Tools & Access](tools.qmd) page.
+Sensitive information goes only into a tool approved for it. Copilot (Premium, or Copilot Chat signed in with your Drexel account) is covered by Drexel's Microsoft agreement: anything you can store in your Drexel OneDrive can go into it, including health information and student records. ChatGPT Edu is not approved for PHI, restricted data, or FERPA-protected student records. **Today, use the demo files or non-sensitive material.** With **Work IQ** on, Copilot can also pull from your email and files, so leave it off for this session. Full details are on the [Tools & Access](tools.qmd) page.
 :::
 
 ---
@@ -120,7 +120,7 @@ Sensitive information goes only into a tool approved for it. Copilot Premium is 
 
 Core 1 showed that AI can sound sure and still be wrong. Once AI is part of your weekly work, that turns into three quick questions before anything leaves your hands:
 
-1. **Verified? Is it right?** Check it against your plan and the original. Names, dates, and numbers are where AI slips most.
+1. **Verified? Is it right?** Check it against your plan and the original. Names, dates, and numbers are where AI slips most. And if AI gives you a source: *if you can't open it, you can't cite it.*
 2. **Disclosed? Should I say AI helped?** For official documents, anything research-related, and anything going outside the school, be open about AI help. Follow [Drexel's AI guidance](https://drexel.edu/provost/ai/pedagogy-guidance/policies) and ask your supervisor or PI if you're unsure.
 3. **Yours? Does it sound like me?** Cut generic phrases and put your own voice back in. If it doesn't say what you mean, it isn't ready.
 
@@ -201,7 +201,7 @@ Open [Workshop2_Demo_SeminarAttendance.xlsx](demo-materials/Workshop2_Demo_Semin
 2. *"Add a column E that says 'Over' when cost per attendee is more than $12."*
 3. *"Which months had the lowest attendance? Make a chart that shows the trend."*
 
-Copilot shows what it will add before it changes the sheet; read the formula, then accept it. (No Premium? Ask ChatGPT Edu to *write* the formula, and paste it into cell E2 yourself.) **Check it:** work out one row by hand (October, EOH: $402 ÷ 29 people = about $13.86, so it should say "Over"). How many rows are flagged?
+Copilot shows what it will add before it changes the sheet; read the formula, then accept it. (No Premium? Ask ChatGPT Edu to *write* the formula, and paste it into cell E2 yourself.) **Check it:** work out one row by hand (October, EOH: $402 ÷ 29 people = about $13.86, so it should say "Over"). How many rows are flagged? (Answer: 17 of 60. One row, November HMP, is exactly $12.00, so "more than $12" correctly leaves it out. Did Copilot treat it the same way?)
 
 #### Quick Reflection
 

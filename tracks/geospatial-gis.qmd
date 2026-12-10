@@ -28,7 +28,7 @@ Spatial work has its own traps: projection errors, edge effects, and the ecologi
 <details class="activity"><summary>Activity 1 · Advanced — Scaffold and validate a spatial join</summary>
 ```
 
-**Time** ~22 min · **Tools** ChatGPT Edu/Claude + R (sf) or Python (geopandas)
+**Time** ~22 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu; Claude also works for public data, Low Risk Data only) + R (sf) or Python (geopandas)
 
 **Goal.** Build and validate a spatial analysis with AI help.
 
@@ -48,7 +48,7 @@ Spatial work has its own traps: projection errors, edge effects, and the ecologi
 
 **Expected result.** A crashes-per-area count and a validation against a known pattern.
 
-**Check your work.** CRS mismatches silently produce wrong joins — confirm both layers share a projection.
+**Check your work.** Confirm both layers share a projected CRS before joining. If the CRSs differ, R's sf stops with an error and geopandas warns. The silent failures are a layer with the wrong CRS *assigned* (`st_set_crs()` or `set_crs()` used where a transform was needed) and buffers or distances computed in degrees — those run without complaint and give wrong answers.
 
 **Common pitfalls.** Don’t infer individual risk from area rates (the ecological fallacy). AI won’t catch spatial traps for you.
 
@@ -62,11 +62,11 @@ Spatial work has its own traps: projection errors, edge effects, and the ecologi
 <details class="activity"><summary>Activity 2 · Advanced — Interpret street imagery carefully</summary>
 ```
 
-**Time** ~15 min · **Tools** a multimodal AI + public Street View
+**Time** ~15 min · **Tools** Copilot Premium or ChatGPT Edu (both accept images) + public street imagery
 
 **Goal.** Use AI on street imagery while respecting its limits.
 
-**Setup.** A few **public** Google Street View images of Philadelphia intersections (faces and plates are already blurred).
+**Setup.** A few **public** street-level images of Philadelphia intersections: your own photos, open-licensed imagery from [Mapillary](https://www.mapillary.com), or Google Street View views (faces and plates are blurred; check Google's terms before saving or uploading Street View images).
 
 **Steps.**
 
@@ -98,7 +98,7 @@ Spatial work has its own traps: projection errors, edge effects, and the ecologi
 
 **Goal.** Watch an AI agent write, run, and validate the spatial join itself — including catching the CRS mismatch that Activity 1 could only warn you about.
 
-**Setup.** The same two public layers as Activity 1 — Philadelphia crash points (the [Philadelphia Crashes data](https://opendataphilly.org/datasets/crashes/) GeoJSON) and a neighborhood or Census-tract boundary file — downloaded to a working folder. Claude Code is a consumer/PI-purchased tool, not Drexel-supported: Low Risk (public) Data only, which these layers are.
+**Setup.** The same two public layers as Activity 1 — Philadelphia crash points (the [Philadelphia Crashes data](https://opendataphilly.org/datasets/crashes/) GeoJSON) and a neighborhood or Census-tract boundary file — downloaded to a working folder. Claude Code is a consumer/PI-purchased tool, not Drexel-supported: Low Risk (public) Data only, which these layers are. New to Claude Code? Start with [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
 **Steps.**
 
@@ -122,7 +122,7 @@ Spatial work has its own traps: projection errors, edge effects, and the ecologi
 
 **Common pitfalls.** An agent that runs code can still validate against the wrong expectation — you supply the known pattern, it only checks it. Agreeable confirmation ("yes, that corridor shows up") isn't validation; make it show the numbers. The ecological fallacy still applies to area rates, agent or no agent.
 
-**Stretch (optional).** Ask Claude Code to deliberately re-run the join with the reprojection step removed and compare the two result tables — seeing how a CRS mismatch silently fails (zero or garbage matches, no error) is the whole lesson.
+**Stretch (optional).** Ask Claude Code to re-run the join two wrong ways and compare: (1) with the reprojection step removed (sf should stop with an error; geopandas warns), and (2) with one layer's CRS *assigned* instead of transformed. The second runs without error and returns zero or garbage matches — that silent failure is the whole lesson.
 
 ```{=html}
 </details>
@@ -150,7 +150,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 - [QGIS](https://qgis.org) — free, open-source GIS.
 - [geopandas](https://geopandas.org) — spatial analysis in Python.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium first; ChatGPT Edu for students).
 
 ---
 

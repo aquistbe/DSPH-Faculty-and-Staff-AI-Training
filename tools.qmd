@@ -17,17 +17,17 @@ Drexel's official hub is **[AI at Drexel](https://drexel.edu/provost/ai)** (Offi
 
 | Tool | Drexel access | Drexel data classification | Best for |
 |------|---------------|----------------------------|----------|
-| **Microsoft 365 Copilot Premium** (Copilot built into Word, Excel, PowerPoint, Outlook, Teams) | **Opt-in** for faculty and professional staff with Drexel's full Microsoft 365 suite; not students | **Approved for protected health information** when used per University policy | Copilot inside your Office apps, answers that draw on your email and files (Work IQ), Researcher and Analyst agents, GPT and Claude models |
-| **ChatGPT Edu** | Faculty, staff, and students, Drexel workspace | Governed by **Drexel ChatGPT Edu Terms of Use** | Writing, summarizing, analysis, plugins, scheduled tasks |
-| **Microsoft Copilot Chat with Enterprise Data Protection** | Students, faculty, and staff | **High Risk Data** when signed in with Drexel account; **Low Risk Data** otherwise | Web-based AI chat, drafting, summarizing |
-| **Zoom AI Companion** | Faculty, staff, and students | **High Risk Data** when not recorded/transcribed; **Low Risk Data** when recorded/transcribed | Meeting summaries, recaps, action items |
+| **Microsoft 365 Copilot Premium** (Copilot built into Word, Excel, PowerPoint, Outlook, Teams) | **Opt-in** for faculty and professional staff with Drexel's full Microsoft 365 suite; not students | **High Risk Data** (enterprise agreement): anything you can store in your Drexel OneDrive, including **PHI** and **FERPA-protected student records**, per University policy. Not Restricted data. | Copilot inside your Office apps, answers that draw on your email and files (Work IQ), Researcher and Analyst agents, GPT and Claude models |
+| **ChatGPT Edu** | Faculty, staff, and students, Drexel workspace | Governed by **Drexel ChatGPT Edu Terms of Use**: **no PHI, restricted data, or FERPA-protected student records** | Writing, summarizing, analysis, plugins, scheduled tasks |
+| **Microsoft Copilot Chat with Enterprise Data Protection** | Students, faculty, and staff | **High Risk Data** (same OneDrive rule as Premium) when signed in with Drexel account; **Low Risk Data** otherwise | Web-based AI chat, drafting, summarizing |
+| **Zoom AI Companion** | Faculty, staff, and students | **High Risk Data** when not recorded/transcribed (a meeting summary alone isn't a transcript); **Low Risk Data** when recorded/transcribed | Meeting summaries, recaps, action items |
 | **Adobe Acrobat AI Assistant / PDF Spaces** | Faculty, staff, and students | **Moderate Risk Data** | PDF summarizing, Q&A, cited answers |
 | **Adobe Creative Cloud / Express with Firefly** | Faculty, staff, and students; some licenses are extra cost | **Moderate Risk Data** | Graphics, infographics, communication visuals |
-| **ChatGPT personal, Claude (claude.ai and apps), Gemini, Perplexity, other no-cost tools** | Personal or public access | **Low Risk Data only**; not Drexel-supported | Public or synthetic information only |
+| **ChatGPT personal, Claude (claude.ai, apps, Claude Code), Codex outside Drexel's workspace, Gemini, Antigravity, Perplexity, other no-cost tools** | Personal or public access | **Low Risk Data only**; not Drexel-supported | Public or synthetic information only |
 
 :::{.callout-important}
 ## The One Rule to Remember
-Regulated or sensitive information --- PHI, non-directory PII, confidential HR information, protected student records, identifiable human-subjects data, contract-protected data, or export-controlled data --- goes **only** into a tool and use case explicitly approved for it. When unsure, do not enter it. Use de-identified or synthetic data and ask for guidance.
+Drexel sorts data into four levels: **Low**, **Moderate** (for example, FERPA-protected student information, personnel records, coursework), **High** (for example, PHI, Social Security numbers, human research data, export-controlled information), and **Restricted** (data that must stay on a computer not connected to Drexel's network). See Drexel's [Data Classification Levels](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082/Data-Classification-Levels) page, which Drexel marks as interim. Regulated or sensitive information --- PHI, non-directory PII, confidential HR information, protected student records, identifiable human-subjects data, contract-protected data, or export-controlled data --- goes **only** into a tool and use case explicitly approved for it. In practice: **Copilot** (Premium, or Copilot Chat signed in with your Drexel account) for up to **High Risk Data**, meaning anything you could store in your Drexel OneDrive; **never any AI tool** for Restricted data; **never ChatGPT Edu** for PHI, restricted data, or FERPA-protected student records; **never a consumer tool** for anything but Low Risk Data. When unsure, do not enter it. Use de-identified or synthetic data and ask for guidance.
 :::
 
 :::{.callout-important}
@@ -38,7 +38,7 @@ Regulated or sensitive information --- PHI, non-directory PII, confidential HR i
 
 ## Students: What You Have Access To
 
-- **ChatGPT Edu --- yes.** Students were added in August 2026; sign in with your Drexel account.
+- **ChatGPT Edu --- yes.** Sign in with your Drexel account. No PHI, restricted data, or FERPA-protected student records (see the data rules below).
 - **Copilot Chat with Enterprise Data Protection --- yes.** Sign in with your Drexel account and confirm EDP is active.
 - **Zoom AI Companion and the Adobe AI tools --- yes**, at the classifications listed in the table above.
 - **Microsoft 365 Copilot Premium (Copilot inside Word, Excel, PowerPoint, Outlook, and Teams) --- no.** The opt-in is for faculty and professional staff only. Copilot Premium is the main tool in the sessions, so every activity has a **No Premium?** note: use **ChatGPT Edu** (or Copilot Chat in the browser) and paste or upload your content.
@@ -49,8 +49,8 @@ Regulated or sensitive information --- PHI, non-directory PII, confidential HR i
 
 Drexel offers two versions of Copilot. They look similar, so it helps to know which one you have.
 
-- **Microsoft 365 Copilot Premium** --- the **main tool in these sessions**. A free **opt-in** for faculty and professional staff who have Drexel's full Microsoft 365 suite (announced December 2026). It puts Copilot inside Word, Excel, PowerPoint, Outlook, Teams, and OneNote. Opting in doesn't change your ChatGPT Edu access.
-- **Copilot Chat with Enterprise Data Protection** --- the free version everyone at Drexel has, including students. It can't work inside your files; you paste or upload instead.
+- **Microsoft 365 Copilot Premium** --- the **main tool in these sessions**. A free **opt-in** for faculty and professional staff who have Drexel's full Microsoft 365 suite. It puts Copilot inside Word, Excel, PowerPoint, Outlook, Teams, and OneNote. Opting in doesn't change your ChatGPT Edu access.
+- **Copilot Chat with Enterprise Data Protection** --- the basic version everyone at Drexel has, including students. It can't work inside your files; you paste or upload instead.
 
 ### Microsoft 365 Copilot Premium (opt-in, faculty and staff)
 
@@ -69,11 +69,11 @@ Faculty and professional staff whose Drexel job includes the **full Microsoft 36
 
 **Data rules**
 
-Prompts, responses, and data are **not used to train AI models**, and Drexel has approved Copilot Premium for **protected health information (PHI)** when used in accordance with University policies. That approval is the floor, not a free pass: **IRB protocols, data use agreements, and sponsor terms still apply** (see the Research Data callout above), and the minimum-necessary rule still applies to PHI.
+Drexel has an **enterprise agreement** with Microsoft. Per Drexel's **[Get Started with Microsoft Copilot Premium](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20300/Get-Started-with-Microsoft-Copilot-Premium)** page, when you use Copilot with your Drexel account your prompts, responses, and work content are protected by Microsoft's enterprise data protection and are **not used to train foundation models**, and Copilot Premium is **approved for protected health information (PHI)** when used in accordance with University policies and applicable requirements. Copilot Premium is approved for **High Risk Data**, the level that includes PHI, in Drexel's [Data Classification Levels](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082/Data-Classification-Levels) (FERPA-protected student information is Moderate Risk, so it's covered too). Drexel has also told us that **anything you can store in your Drexel OneDrive can go into Copilot**, which includes student records such as grades and student work. **Restricted** data (the highest level, which must stay off Drexel's network) never goes into Copilot or any AI tool. That approval is the floor, not a free pass: **IRB protocols, data use agreements, and sponsor terms still apply** (see the Research Data callout above), and use only the minimum necessary: a rubric rarely needs a student's name.
 
 **Work IQ cuts both ways.** It respects your existing Microsoft 365 permissions, so it only sees what you can already open. But that's a lot: with it on, Copilot can pull from any email, chat, or file you can open. Answers may quote sensitive messages you didn't mean to include, and a draft may carry details from one thread into a reply on another. Turn Work IQ off for tasks that don't need your own content, and read every draft before it leaves your hands.
 
-**Choosing a model.** Copilot picks a model for you ("Auto"), or you can choose one from the model menu near the prompt box, including Claude. Microsoft says Claude in Copilot runs under the same Microsoft data terms and Enterprise Data Protection as the GPT models ([Microsoft's Copilot overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview?tabs=microsoft-365-copilot-premium%2Cmicrosoft-copilot-chat-basic-training)). The exception: any model labeled **"with Data Retention"** is stored by Anthropic under Anthropic's own terms, so don't use those with Drexel data. Microsoft's pages don't mention PHI for Claude specifically; for PHI, confirm with the [IT Help Desk](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/Service/10737/IT-Help-Desk/Request) before relying on it.
+[]{#choosing-a-model}**Choosing a model.** Copilot picks a model for you ("Auto"), or you can choose one from the model menu near the prompt box, including Claude. Microsoft says Claude in Copilot runs under the same Microsoft data terms and Enterprise Data Protection as the GPT models ([Microsoft's Copilot overview](https://learn.microsoft.com/en-us/copilot/plan/copilot-overview?tabs=microsoft-365-copilot-premium%2Cmicrosoft-copilot-chat-basic-training)). The exception: any model labeled **"with Data Retention"** is stored by Anthropic under Anthropic's own terms, so don't use those with Drexel data. Microsoft's pages don't mention PHI for Claude specifically; for PHI, confirm with the [IT Help Desk](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/Service/10737/IT-Help-Desk/Request) before relying on it.
 
 ### Copilot Chat (everyone)
 
@@ -86,11 +86,11 @@ Prompts, responses, and data are **not used to train AI models**, and Drexel has
 
 **How to get access**
 
-Sign in with your Drexel account at [m365.cloud.microsoft/chat](https://m365.cloud.microsoft/chat) or open the Copilot pane in Outlook. Confirm that Enterprise Data Protection is active before using it with Drexel content.
+Sign in with your Drexel account at [m365.cloud.microsoft/chat](https://m365.cloud.microsoft/chat) or open the Copilot pane in Outlook. Confirm that Enterprise Data Protection is active before using it with Drexel content. Since April 2026, the in-app Copilot button in Word, Excel, and PowerPoint requires a paid license; without Copilot Premium, use Copilot Chat in the browser or Outlook instead ([details](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20230)).
 
 **Data rules**
 
-Drexel's AI Tools page lists Copilot Chat with Enterprise Data Protection as usable with **High Risk Data** when signed in with a Drexel account, and **Low Risk Data** otherwise. Since April 2026, the in-app Copilot button in Word, Excel, and PowerPoint requires a paid license; without Copilot Premium, use Copilot Chat in the browser or Outlook instead ([details](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20230)). Do not use a personal Microsoft account for Drexel work.
+Drexel's AI Tools page lists Copilot Chat with Enterprise Data Protection as usable with **High Risk Data** when signed in with a Drexel account, and **Low Risk Data** otherwise. Signed in with Drexel, it's covered by the same enterprise agreement as Premium: what you can store in your Drexel OneDrive can go into it, with the same IRB, data-use, and minimum-necessary limits. Do not use a personal Microsoft account for Drexel work.
 
 ## ChatGPT Edu (Second Tool; Main Tool for Students)
 
@@ -101,16 +101,16 @@ ChatGPT Edu is Drexel's institutionally supported version of ChatGPT. In these s
 - Access to current OpenAI models in a Drexel-managed workspace. In these materials, "**the current default model**" means whatever model the Drexel ChatGPT Edu workspace selects by default (model names change too often to hard-code); "**the smaller/faster model**" means the lighter option in the picker.
 - Prompts and uploaded content are **not used to train OpenAI's models**
 - Higher message limits than the free tier
-- The ability to build and share **plugins** (reusable assistants with your own instructions and files) inside the Drexel workspace. Plugins replace custom GPTs, which OpenAI stopped creating on October 26, 2026 and plans to retire on December 11, 2026. See [Core 3](workshop3.qmd).
+- The ability to build and share **plugins** (reusable assistants with your own instructions and files) inside the Drexel workspace. Plugins replace custom GPTs, which OpenAI has retired. If you had a custom GPT, rebuild it as a plugin or a Copilot Premium agent from your saved instructions. See [Core 3](workshop3.qmd).
 - **Scheduled tasks**: prompts that run on their own at a set time (up to 10 active per person)
 
 **How to get access**
 
-ChatGPT Edu is **available to Drexel faculty, professional staff, and students** — access rolled out in phases through 2026, reaching students in August 2026, and is provisioned automatically based on an active Drexel affiliation ([Drexel AI Tools page](https://drexel.edu/provost/ai/tools), [FAQ](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20193)). Request access and read the feature details through the IT service catalog: **[ChatGPT Edu Features and Access](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceDet?ID=10760)**. Review the [ChatGPT Terms of Use](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/ArticleDet?ID=20194) before you start. Bring any access questions to Core 1 or the monthly AI Clinic.
+ChatGPT Edu is **available to Drexel faculty, professional staff, and students**. Access is provisioned automatically based on an active Drexel affiliation ([Drexel AI Tools page](https://drexel.edu/provost/ai/tools), [FAQ](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20193)); if you can't sign in, request access through the IT service catalog. Feature details are on the same page: **[ChatGPT Edu Features and Access](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceDet?ID=10760)**. Review the [ChatGPT Terms of Use](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/ArticleDet?ID=20194) before you start. Bring any access questions to Core 1 or the monthly AI Clinic.
 
 **Data rules**
 
-Use is governed by the [Drexel ChatGPT Edu Terms of Use](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/ArticleDet?ID=20194). Drexel data is not used to train OpenAI models, but the Terms prohibit sensitive information that Drexel must protect by law, contract, or policy. Do **not** enter PHI, non-directory PII, confidential HR information, protected contracts, export-controlled data, or other restricted information. Student directory information may be used when not marked confidential, but use caution with student work and records. ChatGPT Edu does not override IRB protocols, data use agreements, HIPAA, FERPA, or University policy.
+Use is governed by the [Drexel ChatGPT Edu Terms of Use](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/ArticleDet?ID=20194). Drexel data is not used to train OpenAI models, but the Terms prohibit sensitive information that Drexel must protect by law, contract, or policy. Do **not** enter PHI, non-directory PII, confidential HR information, protected contracts, export-controlled data, or other restricted information. ChatGPT Edu is **not acceptable for FERPA-protected student records**: grades, student work tied to a name, advising notes, or accommodations. Student directory information may be used when not marked confidential. For any of that sensitive work, use Copilot (see above). ChatGPT Edu does not override IRB protocols, data use agreements, HIPAA, FERPA, or University policy.
 
 ## Zoom AI Companion (Meetings)
 
@@ -129,16 +129,16 @@ It's included with Drexel's Zoom license at no extra cost. The meeting host turn
 
 **Data rules**
 
-Zoom states it does **not use your meeting audio, video, chat, or shared content to train Zoom's or third-party AI models**. Drexel lists Zoom AI Companion as usable with **High Risk Data** when a meeting is not recorded or transcribed, and **Low Risk Data** when it is recorded or transcribed. Notify participants when AI Companion is active and be careful with meetings that involve regulated or confidential information.
+Zoom states it does **not use your meeting audio, video, chat, or shared content to train Zoom's or third-party AI models**. Drexel lists Zoom AI Companion as usable with **High Risk Data** when a meeting is not recorded or transcribed, and **Low Risk Data** when it is recorded or transcribed. An AI Companion **meeting summary on its own does not count as transcribed**; "recorded or transcribed" means you turned on Zoom's recording or saved transcript. Notify participants when AI Companion is active and be careful with meetings that involve regulated or confidential information.
 
-## Adobe Creative Cloud Pro (Documents & Visuals)
+## Adobe Creative Cloud / Express (Documents & Visuals)
 
 Drexel provides Adobe tools with AI features. Acrobat AI Assistant and PDF Spaces are useful for document work; Creative Cloud and Express use Firefly for visuals.
 
 **What it gives you**
 
 - **Acrobat AI Assistant** --- summarize long PDFs, ask questions about them, and draft text (summaries, emails, key points) with citations back to the source passages.
-- **Firefly / Adobe Express** --- generative image tools (text-to-image, generative fill and expand) and templates for flyers, infographics, social posts, and slide visuals. Drexel's tool page notes monthly generative-credit limits. Adobe trains Firefly on licensed and public-domain content and positions output as commercially safe.
+- **Firefly / Adobe Express** --- generative image tools (text-to-image, generative fill and expand) and templates for flyers, infographics, social posts, and slide visuals. Drexel's tool page notes monthly generative-credit limits. Adobe trains its own Firefly models on content it has permission to use and positions their output as commercially safe. That assurance covers **Adobe's Firefly models only**: the model picker also offers partner models from other companies, and for those you have to check yourself whether the output is safe to publish ([Adobe on partner models](https://www.adobe.com/products/firefly/partner-models.html)).
 
 **How to get access**
 
@@ -152,9 +152,11 @@ These tools are the focus of the [Documents & Visuals with Adobe](workshop4.qmd)
 
 ## Consumer and PI-Purchased Tools
 
-Claude, personal ChatGPT, Gemini, Perplexity, Consensus, OpenEvidence, Midjourney, and similar tools may be useful for public information, learning, and fully synthetic examples. They are **not Drexel-supported tools** unless separately approved through Drexel's review process.
+Claude (including Claude Code and Cowork), personal ChatGPT, Gemini and Antigravity, Perplexity, Consensus, OpenEvidence, Midjourney, and similar tools may be useful for public information, learning, and fully synthetic examples. They are **not Drexel-supported tools** unless separately approved through Drexel's review process.
 
 **The model is not the tool.** Claude models are available inside Copilot Premium, under Drexel's data protections. That doesn't make claude.ai, the Claude app, or Claude Code approved for Drexel data. The data rules follow the product you sign in to, not the model's name.
+
+**Codex** (OpenAI's coding agent) is turned on in Drexel's ChatGPT Edu workspace for only a few people so far; anywhere else, treat it like the tools above.
 
 Use these tools with **Low Risk Data only**. Drexel notes that data shared with no-cost tools may be used for model training. If you want to purchase or use a tool at a higher data classification level, complete Drexel's Third Party Risk Assessment process first.
 

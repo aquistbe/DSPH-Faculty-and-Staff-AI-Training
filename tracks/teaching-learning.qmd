@@ -3,14 +3,14 @@ title: "Teaching & Learning Track"
 ---
 
 ::: {.topic-badges}
-Self-paced track · 7 topics · novice → advanced
+Self-paced track · 7 topics · novice → moderate
 :::
 
 [← All self-paced tracks](../tracks.qmd){.track-back}
 
 Two sides of the same classroom. Topics 1–3, 6, and 7 are for **instructors**: writing a course AI policy students can actually follow, designing assignments that build competence whether or not students use AI, checking what students understand at a few secure points, moving a course from Blackboard to Canvas, and setting up a course (groups, pages, due dates) with AI and the Canvas API. Topics 4–5 are for **graduate students**: reading those policies accurately and disclosing use specifically, then carrying the same habits into a thesis or dissertation that will become papers and fellowship applications.
 
-Read the other side. The clearest instructors are the ones who have seen what a syllabus policy looks like from the seat it's read in, and the students who read policies best are the ones who understand how they get written. Every page assumes you've done **[Core 1](../workshop1.qmd)** (prompting and the Drexel data rules); instructors will also want the **[AI for Curriculum Development](../workshop6.qmd)** elective. ChatGPT Edu is available to Drexel faculty, staff, and students — see [Tools & Access](../tools.qmd) for what each group has.
+Read the other side. The clearest instructors are the ones who have seen what a syllabus policy looks like from the seat it's read in, and the students who read policies best are the ones who understand how they get written. Every page assumes you've done **[Core 1](../workshop1.qmd)** (prompting and the Drexel data rules); instructors will also want the **[AI for Curriculum Development](../workshop6.qmd)** elective. Instructors: Copilot Premium is the main tool (free opt-in for faculty). Students: ChatGPT Edu is your main tool, and Copilot Chat is also available. See [Tools & Access](../tools.qmd) for what each group has.
 
 ## Difficulty levels
 
@@ -42,7 +42,7 @@ Answer a few questions to find your starting point in this track.
 
 ::: {.callout-warning}
 ## Data rules apply throughout
-Instructors: use fabricated examples — never put real student submissions, grades, or advising notes into an AI tool. Students: your unpublished thesis work and any practicum or assistantship data belong in an approved tool, not a consumer one. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Instructors: practice with fabricated examples. Real student submissions, grades, or advising notes go only into **Copilot** (Premium, or Copilot Chat signed in with Drexel) — never ChatGPT Edu or a consumer tool — and only what the task needs. Students: your unpublished thesis work belongs in ChatGPT Edu or Copilot Chat, not a consumer tool; practicum or assistantship data follows your supervisor's rules and the data's own agreement (no PHI in ChatGPT Edu). See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

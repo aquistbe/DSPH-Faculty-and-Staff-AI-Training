@@ -241,7 +241,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Advanced — Audit a modeling pipeline</summary>
-<p><strong>Time</strong> ~25 min · <strong>Tools</strong> ChatGPT Edu (or Claude) + R or Python</p>
+<p><strong>Time</strong> ~25 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu; Claude for Low Risk Data only) + R or Python</p>
 <p><strong>Goal.</strong> Build a pipeline, then rigorously audit it for the errors that scale.</p>
 <p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 (CSV)</a>. Outcome: a <strong>serious-crash indicator</strong> (fatal or suspected-serious injury). Use only fields known at the time of the crash.</p>
 <p><strong>Steps.</strong></p>
@@ -267,7 +267,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Add calibration (are the predicted probabilities trustworthy?) and report it.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Advanced — Compare a baseline to a complex model</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> ChatGPT Edu (or Claude) + R or Python</p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu; Claude for Low Risk Data only) + R or Python</p>
 <p><strong>Goal.</strong> Decide whether model complexity actually earns its place.</p>
 <p><strong>Setup.</strong> Same outcome and temporal split as Activity 1.</p>
 <p><strong>Steps.</strong></p>
@@ -282,17 +282,17 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Expected result.</strong> A side-by-side comparison and your reasoned decision.</p>
 <p><strong>Check your work.</strong> Is the performance gap real and meaningful, or within noise? Would you trust the complex model in practice?</p>
 <p><strong>Common pitfalls.</strong> A higher AUC doesn’t automatically justify complexity. Recent evidence shows classic methods often match boosting and “foundation” models on tabular data.</p>
-<p><strong>Stretch (optional).</strong> Log your prompts, package versions, and a random seed so a colleague could reproduce the comparison (see the Reproducible AI topic).</p>
+<p><strong>Stretch (optional).</strong> Log your prompts, package versions, and a random seed so a colleague could reproduce the comparison.</p>
 </details>
 <details class="activity"><summary>Activity 3 · Advanced — Build, run, and audit the pipeline in one Claude Code session</summary>
 <p><strong>Time</strong> ~30 min · <strong>Tools</strong> Claude Code</p>
 <p><strong>Goal.</strong> Have Claude Code build the serious-crash pipeline, actually execute it, and then audit the <em>fitted</em> model — coefficients, splits, metrics — instead of auditing code by eye.</p>
-<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 CSV</a> into a working folder, <code>cd</code> into it, and start <code>claude</code>. Same outcome as Activity 1: a serious-crash indicator (fatal or suspected-serious injury), predicted only from fields known at the time of the crash.</p>
+<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 CSV</a> into a working folder, save it as <code>crashes.csv</code>, <code>cd</code> into it, and start <code>claude</code> (new to Claude Code? see <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>). Same outcome as Activity 1: a serious-crash indicator (fatal or suspected-serious injury), predicted only from fields known at the time of the crash.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Ask for the pipeline — and insist it runs, not just writes:</p>
 <blockquote class="blockquote">
-<p>Read crash_data.csv and inspect the columns. Write a Python script that builds a logistic regression predicting a serious-crash indicator (fatal or suspected-serious injury) using only fields knowable at the time of the crash. Split, fit, and evaluate — then run the script and show me the output. If it errors, fix it and re-run until it works.</p>
+<p>Read crashes.csv and inspect the columns. Write a Python script that builds a logistic regression predicting a serious-crash indicator (fatal or suspected-serious injury) using only fields knowable at the time of the crash. Split, fit, and evaluate — then run the script and show me the output. If it errors, fix it and re-run until it works.</p>
 </blockquote></li>
 <li><p>Interrogate the fitted model, not the source code:</p>
 <blockquote class="blockquote">
@@ -428,6 +428,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -440,10 +446,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

@@ -19,7 +19,7 @@ title: "Copilot for Email in Outlook"
 
 ## Overview
 
-Email is where most staff and faculty time goes, and it is where Copilot is most useful day to day. Copilot runs inside Drexel's Microsoft 365, so you work on the email where it already is. **Copilot Premium** is approved for protected health information when used per University policy, and **Copilot Chat** for **High Risk Data** when you are signed in with your Drexel account. ChatGPT Edu or a personal tool would mean copying messages out of Outlook.
+Email is where most staff and faculty time goes, and it is where Copilot is most useful day to day. Copilot runs inside Drexel's Microsoft 365, so you work on the email where it already is. **Copilot** (Copilot Premium, or Copilot Chat signed in with your Drexel account) is approved for **High Risk Data**, including protected health information when used per University policy: anything you can store in your Drexel OneDrive. ChatGPT Edu or a personal tool would mean copying messages out of Outlook.
 
 **Which Copilot you have matters.** Drexel offers two versions, and they look similar in Outlook. The activities are written for **Copilot Premium**, free for faculty and professional staff who [opt in](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request). If you don't have it, each activity has a **No Premium?** note for **Copilot Chat**, which everyone at Drexel has.
 
@@ -56,7 +56,7 @@ All activities use the synthetic committee thread from Core 2: [Workshop2_Demo_E
 2. Open any email thread. You should see a **Summarize** (or **Summary by Copilot**) bar at the top. Everyone with a Drexel account has this.
 3. Look for the **Copilot** icon in the toolbar and open the Copilot pane. This is where you type requests.
 4. Start a new email. With Copilot Premium, you'll see **Draft with Copilot** in the message window, and **Coaching by Copilot** once you've written something. You'll use both in Activities 3 and 4.
-5. Find the **Work IQ** switch in Copilot. Leave it off for these activities.
+5. Find the **Work / Web** switch (Work IQ) in the Copilot pane. Set it to **Web** (Work IQ off) for these activities.
 
 **No Premium?** You won't see Draft with Copilot or Coaching. Use the Copilot pane for Activities 3 and 4 instead.
 
@@ -76,7 +76,7 @@ All activities use the synthetic committee thread from Core 2: [Workshop2_Demo_E
 
 **Goal.** Catch up on a long thread in one minute, without missing what you owe people.
 
-**Setup.** Open the demo thread file, or forward the text to yourself so it sits in your inbox as one email. With a real thread, open it in Outlook.
+**Setup.** The demo thread is a Word file, and the Summarize button only appears on email. Open the file, copy the whole thread, and paste it into a new email to yourself, then open that email in Outlook. With a real thread, just open it in Outlook.
 
 **Steps.**
 
@@ -196,13 +196,13 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 ## Navigate
 
-**Back to track overview:** [Everyday Tools](everyday-tools.qmd)
+**Next in this track:** [Zoom AI Companion for Meetings](zoom-ai-companion.qmd)
 
 **Related topics:** [Verifying AI Output](verifying-output.qmd) · [Data Security & Classification Deep-Dive](data-security-classification.qmd) · [Grant Administration with AI](grant-administration.qmd)
 
 ::: {.callout-warning}
 ## Data rules
-Copilot Chat signed in with your Drexel account is approved for **High Risk Data**, so it can work with your real email. That does not change the rules for what you forward or share: PHI, protected student records, and identifiable research data still follow HIPAA, FERPA, your IRB protocol, and any data use agreement. For practice, use the demo thread. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Copilot (Copilot Premium, or Copilot Chat signed in with your Drexel account) is approved for **High Risk Data**: anything you can store in your Drexel OneDrive, but never Restricted data. So it can work with your real email. That does not change the rules for what you forward or share: PHI, protected student records, and identifiable research data still follow HIPAA, FERPA, your IRB protocol, and any data use agreement. For practice, use the demo thread. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

@@ -597,7 +597,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><strong>Plan only.</strong> Reads and proposes, changes nothing.</td>
 <td><strong>Plan mode</strong></td>
-<td>(ask it to plan; see Step 6)</td>
+<td><strong>Plan mode</strong> (<code>/plan</code>; for a hard guarantee of no changes, also set <code>/permissions</code> to read-only)</td>
 <td><strong>Plan</strong> (CLI)</td>
 </tr>
 <tr class="even">
@@ -848,7 +848,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>What you need.</strong> Ollama suggests at least <strong>8 GB of free graphics memory, or a Mac with Apple silicon and enough unified memory.</strong> Agent work needs much more than chat because of the long context. Ollama’s guidance for coding agents is a context length of <strong>at least 64,000 tokens</strong>. By default, Ollama uses only 4,000 tokens on machines with less than 24 GB of graphics memory, so you must raise it:</p>
 <ul>
 <li><strong>In the Ollama app:</strong> Settings → move the context-length slider to 64k or more.</li>
-<li><strong>From the terminal:</strong> <code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve</code></li>
+<li><strong>From the terminal:</strong> quit the Ollama app first (it already runs a server), then run <code>OLLAMA_CONTEXT_LENGTH=64000 ollama serve</code> and leave that window open.</li>
 </ul>
 <p>Run <code>ollama ps</code> while a model is loaded. The PROCESSOR column shows whether it’s running on your GPU (fast) or spilling onto the CPU (slow).</p>
 <p><strong>Connect it.</strong> Ollama can start a harness already pointed at a local model, and install the harness if needed:</p>
@@ -892,7 +892,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Count pedestrian crashes by year and save the result as a table.</p>
 </blockquote>
 <p>Note what it decided for you: which column, which tool (R? Python?), where it saved the file, whether it touched <code>data/raw/</code>.</p></li>
-<li><p>Undo the changes (<code>git restore .</code> and delete any new files, or <code>git clean -n</code> to preview and <code>git clean -f</code> to remove them).</p></li>
+<li><p>Undo the changes (<code>git restore .</code> and delete any new files, or <code>git clean -nd</code> to preview and <code>git clean -fd</code> to remove them, including new folders).</p></li>
 <li><p>Run <code>/init</code> (Claude Code or Codex) and read the draft. Then replace it with your own <strong><code>AGENTS.md</code></strong>, based on the template in Step 5a: your definitions, the read-only rule for <code>data/raw/</code>, the folder layout, and “Use R” (or Python).</p></li>
 <li><p>If you use Claude Code, also create <code>CLAUDE.md</code> containing only <code>@AGENTS.md</code>. (Claude Code reads <code>AGENTS.md</code> on its own when there’s no <code>CLAUDE.md</code>, so this step only matters once you add Claude-specific notes.)</p></li>
 <li><p>Start a <strong>fresh</strong> session and ask the same question from step 1, word for word.</p></li>
@@ -929,7 +929,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="activity"><summary>Activity 4 · Advanced — Same task, local open model</summary>
 <p><strong>Time</strong> ~30 min (plus download time) · <strong>Tools</strong> Ollama + Claude Code or Codex</p>
 <p><strong>Goal.</strong> See what changes when the harness runs on an open model on your own computer.</p>
-<p><strong>Setup.</strong> Install Ollama (Step 1). Set the context length to at least 64k (Step 7). Pull a model your machine can handle. Ollama’s integration pages list current suggestions, and smaller Gemma or Qwen models are a reasonable start on a laptop. Copy the <code>crash-summary</code> folder as it was after Activity 2 (before Activity 3).</p>
+<p><strong>Setup.</strong> Install Ollama (Step 1). Set the context length to at least 64k (Step 7). Pull a model your machine can handle. Ollama’s integration pages list current suggestions, and smaller Gemma or Qwen models are a reasonable start on a laptop. You need the <code>crash-summary</code> folder as it was after Activity 2. If you saved a copy before Activity 3, use it. If not, copy the folder now and, in the copy, run <code>git log --oneline</code> and <code>git checkout &lt;commit&gt;</code> with the last commit from Activity 2 (or simply delete <code>AGENTS.md</code> and <code>CLAUDE.md</code> from the copy).</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li>In the copied folder, run <code>ollama launch claude</code> (or <code>ollama launch codex</code>) and choose your model.</li>
@@ -1169,6 +1169,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -1181,10 +1187,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

@@ -20,14 +20,14 @@ title: "Grant & Proposal Development"
 
 Use AI where it genuinely helps a proposal: brainstorming framings and angles, searching and organizing literature, and critiquing a draft *you* wrote — the way a study-section reviewer would. Do **not** use it to write the first draft of your science.
 
-This isn't just good practice; it's funder policy. NIH will not review applications substantially developed by AI, uses detection technology to identify AI-generated content, and can refer post-award discoveries to the Office of Research Integrity as a misconduct matter. NSF asks proposers to disclose in the project description the extent to which generative AI was used and how. The science, the feasibility, and the citations are yours to get right — and increasingly, funders require that the writing be yours too.
+This isn't just good practice; it's funder policy. NIH will not review applications substantially developed by AI, uses detection technology to identify AI-generated content, and can refer post-award discoveries to the Office of Research Integrity as a misconduct matter. NSF encourages proposers to say in the project description whether and how generative AI was used. The science, the feasibility, and the citations are yours to get right — and increasingly, funders require that the writing be yours too.
 
 ::: {.callout-important}
 ## Read before you draft: what NIH and NSF actually require
 
 **NIH** ([NOT-OD-25-132, "Supporting Fairness and Originality in NIH Research Applications"](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html)): Applications "substantially developed by AI," or containing sections substantially developed by AI, are not considered the applicant's original ideas and **will not be reviewed**. NIH uses detection technology to identify AI-generated content, and if it's discovered after an award, the matter can be referred to the Office of Research Integrity for a misconduct investigation — with possible consequences including disallowed costs, withheld future awards, suspension, and termination. The notice does allow AI "to assist in application preparation for limited aspects or in specific circumstances" (e.g., administrative tasks), but flags plagiarism and fabricated citations as risks. NIH does not require a disclosure form — its mechanism is prohibition plus detection. The policy is effective for applications submitted to the September 25, 2025 receipt date and beyond. (The same notice also caps PIs at 6 new/renewal/resubmission/revision applications per calendar year, excluding T awards and R13s.) Separately, NIH peer reviewers are prohibited from using AI to write their critiques.
 
-**NSF** ([Notice to the Research Community on Use of Generative AI in the Merit Review Process](https://www.nsf.gov/news/notice-to-the-research-community-on-ai)): Proposers are asked to **indicate in the project description** the extent to which, if any, generative AI was used and how. You remain fully responsible for the accuracy and authenticity of everything submitted, including any AI-generated content — NSF's existing fabrication, falsification, and plagiarism policies apply. (NSF reviewers, for their part, may not upload proposal content to non-approved AI tools — it becomes public-domain data.)
+**NSF** ([Notice to the Research Community on Use of Generative AI in the Merit Review Process](https://www.nsf.gov/news/notice-to-the-research-community-on-ai)): Proposers are **encouraged to indicate in the project description** the extent to which, if any, generative AI was used and how. It is a request, not a requirement, but disclosing is the safe default. You remain fully responsible for the accuracy and authenticity of everything submitted, including any AI-generated content — NSF's existing fabrication, falsification, and plagiarism policies apply. (NSF reviewers, for their part, may not upload proposal content to non-approved AI tools — it becomes public-domain data.)
 
 **Foundations and other agencies:** policy is inconsistent and evolving. Check the specific funding opportunity's instructions every time; when policy is silent or unclear, disclose anyway and never let AI write the substantive science.
 
@@ -40,7 +40,7 @@ Activity 1 below is the recommended workflow: brainstorm with AI, draft it yours
 <details class="activity"><summary>Activity 1 · Moderate — Brainstorm, draft it yourself, then get a reviewer's critique</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu
+**Time** ~20 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Use AI at the two ends of the process — brainstorming before you write, critiquing after — while the Aims draft itself is entirely your own writing.
 
@@ -76,7 +76,7 @@ Activity 1 below is the recommended workflow: brainstorm with AI, draft it yours
 <details class="activity"><summary>Activity 2 · Moderate — Fit a section to the funder's rules</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Tighten a section you've already written to the funder's guidelines and page limits without dropping required content.
 
@@ -98,7 +98,7 @@ Activity 1 below is the recommended workflow: brainstorm with AI, draft it yours
 
 **Check your work.** Re-read against the funder's actual instructions yourself — AI can miss a requirement.
 
-**Common pitfalls.** Trimming can quietly remove mandatory elements; verify. And disclose AI assistance per the funder's actual instructions — NSF, for example, asks proposers to state in the project description whether and how generative AI was used.
+**Common pitfalls.** Trimming can quietly remove mandatory elements; verify. And disclose AI assistance per the funder's actual instructions — NSF, for example, encourages proposers to state in the project description whether and how generative AI was used.
 
 **Stretch (optional).** Draft a cover-letter paragraph on the proposal's fit to the funding opportunity.
 
@@ -112,7 +112,7 @@ Activity 1 below is the recommended workflow: brainstorm with AI, draft it yours
 
 **Time** ~20 min · **Tools** Claude Cowork (consumer/PI-purchased — see below)
 
-**Data classification — read this first.** Claude Cowork is not a Drexel-supported tool and is approved for **Low Risk Data only** unless separately approved through Drexel's Third-Party Risk Assessment process. Real grant application content is normally unpublished and competitively sensitive — it is **not** low-risk. Do this activity only with the fabricated files below (or your own clearly fictional materials). Real proposal documents belong in an approved Drexel tool.
+**Data classification — read this first.** Claude Cowork is not a Drexel-supported tool and is approved for **Low Risk Data only** unless separately approved through Drexel's Third-Party Risk Assessment process. Real grant application content is normally unpublished and competitively sensitive — it is **not** low-risk. Do this activity only with the fabricated files below (or your own clearly fictional materials). Real proposal documents belong in Copilot Premium (or Copilot Chat signed in with your Drexel account).
 
 **Goal.** Use an agentic, folder-based tool to catch cross-document inconsistencies in an application package you wrote yourself — the kind a study section or grants office would flag, and a single-document chat review would miss. No drafting: AI reads, compares, and critiques; you make every fix.
 
@@ -146,7 +146,7 @@ Activity 1 below is the recommended workflow: brainstorm with AI, draft it yours
 
 **Check your work.** Verify each flag against the actual files yourself; agentic tools can misquote or over-flag. And confirm it caught all three planted problems — if it missed one, that's a useful lesson in why AI review supplements, never replaces, your grants office.
 
-**Common pitfalls.** Letting the tool "fix" the files for you — that crosses from critique into drafting, which NIH and NSF policy (and this course's rule) put squarely on you. Also, connecting Cowork to a folder that contains more than you intended — it can read everything in the folder, so keep practice materials isolated. And never repeat this workflow with real, unpublished proposal documents in Cowork; that requires an approved Drexel tool.
+**Common pitfalls.** Letting the tool "fix" the files for you — that crosses from critique into drafting, which NIH and NSF policy (and this course's rule) put squarely on you. Also, connecting Cowork to a folder that contains more than you intended — it can read everything in the folder, so keep practice materials isolated. And never repeat this workflow with real, unpublished proposal documents in Cowork; use Copilot Premium for real documents.
 
 **Stretch (optional).** Add a fourth fabricated file — a one-paragraph letter of support from a fictional partner — and ask Cowork whether every collaborator and resource named in the Aims now has corresponding documentation somewhere in the package.
 
@@ -161,7 +161,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "Who should write the first draft of your Specific Aims page?", "options": ["You — AI can brainstorm framings before and critique the draft after", "AI — you then reword it", "AI — reviewers can't tell", "Whoever has time"], "answer": 0, "explain": "NIH will not review applications substantially developed by AI, and uses detection technology. Use AI to brainstorm and critique; write the draft yourself."}, {"q": "Citations in a proposal touched by AI should be…", "options": ["Verified against the actual source", "Trusted if formatted correctly", "Left as-is", "Removed"], "answer": 0, "explain": "AI invents plausible citations — open and confirm each one."}, {"q": "NSF asks proposers to…", "options": ["Indicate in the project description whether and how generative AI was used", "Never use AI in any form", "Upload their proposal to a public AI tool", "Nothing — AI use is unregulated"], "answer": 0, "explain": "NSF asks for disclosure in the project description; you remain fully responsible for accuracy and authenticity."}]}
+{"questions": [{"q": "Who should write the first draft of your Specific Aims page?", "options": ["You — AI can brainstorm framings before and critique the draft after", "AI — you then reword it", "AI — reviewers can't tell", "Whoever has time"], "answer": 0, "explain": "NIH will not review applications substantially developed by AI, and uses detection technology. Use AI to brainstorm and critique; write the draft yourself."}, {"q": "Citations in a proposal touched by AI should be…", "options": ["Verified against the actual source", "Trusted if formatted correctly", "Left as-is", "Removed"], "answer": 0, "explain": "AI invents plausible citations — open and confirm each one."}, {"q": "NSF encourages proposers to…", "options": ["Indicate in the project description whether and how generative AI was used", "Never use AI in any form", "Upload their proposal to a public AI tool", "Nothing — AI use is unregulated"], "answer": 0, "explain": "NSF encourages disclosure in the project description; you remain fully responsible for accuracy and authenticity."}]}
 </script>
 </div>
 
@@ -178,7 +178,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 - [NSF: Notice on Use of Generative AI in the Merit Review Process](https://www.nsf.gov/news/notice-to-the-research-community-on-ai) — NSF's disclosure ask and reviewer rules.
 - [NIH How to Apply — Application Guide](https://grants.nih.gov/grants/how-to-apply-application-guide.html) — official NIH proposal guidance.
 - [NIH RePORTER](https://reporter.nih.gov) — find funded examples and language.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules.
 
 ---
 
@@ -190,7 +190,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ::: {.callout-warning}
 ## Data rules
-Keep unpublished ideas in an **approved** tool; verify all claims and citations before submission. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Keep unpublished ideas in a Drexel tool (Copilot Premium first; ChatGPT Edu is fine for non-sensitive drafts), never in consumer tools; verify all claims and citations before submission. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

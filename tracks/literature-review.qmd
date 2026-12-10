@@ -28,7 +28,7 @@ For a defensible review, keep AI in an assisting role: it speeds screening and s
 <details class="activity"><summary>Activity 1 · Moderate — Build and refine a search strategy</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu + PubMed
+**Time** ~18 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu) + PubMed
 
 **Goal.** Draft a reproducible search, then refine it against real results.
 
@@ -62,17 +62,16 @@ For a defensible review, keep AI in an assisting role: it speeds screening and s
 <details class="activity"><summary>Activity 2 · Moderate — Summarize and verify the evidence</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu + open-access papers
+**Time** ~15 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu) + PubMed abstracts
 
 **Goal.** Synthesize a few studies while checking every claim.
 
-**Setup.** Use these three open-access articles on pedestrian safety and the built environment (or substitute your own topic):
+**Setup.** Use these two articles on traffic safety in New York City in the Vision Zero era (or substitute your own topic):
 
-- **PMID 31783684** — DiMaggio et al. (2019). "Changes in Pedestrian and Bicyclist Injury Patterns in New York City After Adoption of Vision Zero." *JAMA Netw Open.* [PubMed](https://pubmed.ncbi.nlm.nih.gov/31783684/)
-- **PMID 31175717** — Stoker et al. (2019). "Pedestrian Safety and the Built Environment: A Review of the Risk Factors." *J Plan Lit.* [PubMed](https://pubmed.ncbi.nlm.nih.gov/31175717/)
-- **PMID 35238777** — Amram et al. (2022). "Association of the Built Environment with Pedestrian Crashes Along Arterial Roads." *Inj Prev.* [PubMed](https://pubmed.ncbi.nlm.nih.gov/35238777/)
+- **PMID 36881263** — Karaye et al. (2023). "Examining the Trends in Motor Vehicle Traffic Deaths in New York City, 1999-2020." *J Community Health.* [PubMed](https://pubmed.ncbi.nlm.nih.gov/36881263/)
+- **PMID 38492344** — Sehtman-Shachar et al. (2024). "The immediate effects of vision-zero corridor upgrades on pedestrian crashes in New York: A before-and-after spatial point process approach." *Accid Anal Prev.* [PubMed](https://pubmed.ncbi.nlm.nih.gov/38492344/)
 
-Open each abstract in PubMed before starting — you'll need the actual text to verify the AI's summary.
+Open each abstract in PubMed before starting — you'll need the actual text to verify the AI's summary. (The first paper is also free in full on PubMed Central.)
 
 **Steps.**
 
@@ -102,15 +101,15 @@ Open each abstract in PubMed before starting — you'll need the actual text to 
 <details class="activity"><summary>Activity 3 · Moderate — Verify citations programmatically with Claude Code</summary>
 ```
 
-**Time** ~20 min · **Tools** Claude Code (personal or PI-purchased license) + terminal
+**Time** ~20 min · **Tools** Claude Code (paid Claude plan, personal or PI-purchased) + terminal
 
 **Goal.** Catch fabricated or misattributed citations with a script instead of your eyeballs — check every PMID against PubMed's actual records.
 
-**Setup.** Claude Code is a consumer/PI-purchased tool, not Drexel-supported: **Low Risk (public) data only** — these citations are public PubMed records, so they qualify. Open Claude Code in an empty folder with no sensitive files. Use this reference list, which mixes the three real citations from Activity 2 with **two planted errors** (don't peek yet at which):
+**Setup.** Claude Code is a consumer/PI-purchased tool, not Drexel-supported: **Low Risk (public) data only** — these citations are public PubMed records, so they qualify. New to Claude Code? Start with [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd) for setup. Open Claude Code in an empty folder with no sensitive files. Use this reference list, which mixes the two real citations from Activity 2 with **two planted errors** (don't peek yet at which):
 
-- **PMID 31783684** — DiMaggio et al. (2019). "Changes in Pedestrian and Bicyclist Injury Patterns in New York City After Adoption of Vision Zero." *JAMA Netw Open.*
-- **PMID 31175717** — Stoker et al. (2019). "Pedestrian Safety and the Built Environment: A Review of the Risk Factors." *J Plan Lit.*
-- **PMID 35238777** — Chen & Rodriguez (2021). "Sidewalk Connectivity and Pedestrian Crash Risk in Mid-Sized Cities." *Am J Public Health.*
+- **PMID 36881263** — Karaye et al. (2023). "Examining the Trends in Motor Vehicle Traffic Deaths in New York City, 1999-2020." *J Community Health.*
+- **PMID 38492344** — Sehtman-Shachar et al. (2024). "The immediate effects of vision-zero corridor upgrades on pedestrian crashes in New York: A before-and-after spatial point process approach." *Accid Anal Prev.*
+- **PMID 31783684** — Chen & Rodriguez (2021). "Sidewalk Connectivity and Pedestrian Crash Risk in Mid-Sized Cities." *Am J Public Health.*
 - **PMID 99887766** — Larsen et al. (2020). "Urban Greening Interventions and Pedestrian Injury: A Systematic Review." *Accid Anal Prev.*
 
 **Steps.**
@@ -127,7 +126,7 @@ Open each abstract in PubMed before starting — you'll need the actual text to 
 
 4. Compare against Activity 2. Which planted error would you have caught by eye, and which might have slipped through under deadline pressure?
 
-**Expected result.** Two PASSes; PMID 99887766 flagged as nonexistent; PMID 35238777 flagged as a mismatch (PubMed's record is Amram et al., 2022, *Inj Prev* — the claimed title and authors belong to no paper at all).
+**Expected result.** Two PASSes (Karaye and Sehtman-Shachar); PMID 99887766 flagged as nonexistent; PMID 31783684 flagged as a mismatch (PubMed's record is Alma'aitah et al., 2019, *Sensors*, an engineering paper on tag localization — the claimed title and authors belong to no paper at all).
 
 **Check your work.** Open the two flagged PMIDs in PubMed yourself and confirm the script's verdicts. The script checks the AI; you check the script.
 
@@ -154,7 +153,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading Material**, and online where linked:
 
-- [**CoPaper.AI — Your AI Research Co-Author**](https://www.copaper.ai/landing) — what AI research assistants can and can't do.
+- [**CoPaper.AI — Your AI Research Co-Author**](https://www.copaper.ai/landing) — what AI research assistants can and can't do. (A product page for a consumer tool: Low Risk Data only.)
 - [**Read-Paper-Write-Code: Agentic Reproduction of Social-Science Results (Kohler et al.)**](https://arxiv.org/abs/2604.21965) — AI reproducing analyses — promise and limits.
 
 ## Useful resources

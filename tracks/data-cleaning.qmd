@@ -28,7 +28,7 @@ A **codebook** (what each variable means and how it's coded) is easy to skip and
 <details class="activity"><summary>Activity 1 · Novice — Diagnose the mess (Philadelphia 311)</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu + a browser
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + a browser
 
 **Goal.** Find data-quality problems *before* you analyze.
 
@@ -62,11 +62,11 @@ A **codebook** (what each variable means and how it's coded) is easy to skip and
 <details class="activity"><summary>Activity 2 · Novice — Recode and document (crash lighting categories)</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu + R or Python
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R or Python
 
 **Goal.** Standardize a messy category field and produce a codebook.
 
-**Setup.** Use this 18-row sample of fabricated pedestrian crash records (modeled on PennDOT crash data structure — the same file as Activity 1). It has the typical data-cleaning problems built in:
+**Setup.** Use this 18-row sample of fabricated pedestrian crash records (modeled on PennDOT crash data structure). It has the typical data-cleaning problems built in:
 
 ```
 crash_id,date,time,severity,ped_age,ped_sex,speed_limit,road_type,crosswalk,lighting
@@ -126,13 +126,13 @@ Issues planted: inconsistent capitalization (severity, road_type, crosswalk, lig
 
 If this is your first time hearing "command-line agent": Claude Code is a paid Anthropic tool that runs in your computer's terminal (the text-based window, not a browser) and, unlike a chat window, can read and write real files on your machine and run code directly — so when the script errors, it sees the error and fixes it without you copy-pasting anything.
 
-**Setup.** Save the fabricated crash sample from Activity 2 as `crashes_sample.csv` in an empty folder. Open your terminal, `cd` into that folder, and start `claude`. (Install instructions are at docs.anthropic.com; you need a Claude subscription or API access.)
+**Setup.** Save the fabricated crash sample from Activity 2 as `crashes_sample.csv` in an empty folder. Open your terminal, `cd` into that folder, and start `claude`. (New to Claude Code? Install and set it up with [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd); Anthropic's [setup page](https://code.claude.com/docs/en/setup) has the official steps. You need a paid Claude plan.)
 
 **Steps.**
 
 1. Ask it to diagnose first, then clean — and to actually run the code:
 
-   > Read crashes_sample.csv. First list every data quality problem you find, with the crash_id of each affected row. Then write a Python script that fixes them — standardize capitalization and Yes/No coding, normalize dates, recode "Female" to "F", remove exact duplicates, and set the impossible date to missing rather than guessing. Run the script and save the result as crashes_clean.csv. Don't delete rows with missing values — leave them missing.
+   > Read crashes_sample.csv. First list every data quality problem you find, with the crash_id of each affected row. Then write a Python script that fixes them — standardize capitalization and Yes/No coding, normalize dates, recode "Female" to "F", remove duplicate rows (rows identical in every field except crash_id; keep the first), and set the impossible date to missing rather than guessing. Run the script and save the result as crashes_clean.csv. Don't delete rows with missing values — leave them missing.
 
 2. Make it show its receipts:
 

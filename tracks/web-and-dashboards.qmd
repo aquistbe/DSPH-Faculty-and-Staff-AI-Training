@@ -28,11 +28,11 @@ Anything you publish should use non-sensitive data, and every displayed figure s
 <details class="activity"><summary>Activity 1 · Moderate — Describe a crash dashboard</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu (or Claude) + a browser
+**Time** ~20 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + a browser
 
 **Goal.** Turn data into a shareable, self-contained dashboard.
 
-**Setup.** Download the [Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) — it includes crash coordinates.
+**Setup.** Download the [Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) — it includes crash coordinates. The full file is large (about 36,000 rows, 230 columns), more than a chat tool handles well, so first filter it to pedestrian crashes (`pedestrian` = 1, about 5,200 rows) in Excel or R, keep only the columns you need (`crash_year`, `collision_type`, `dec_latitude`, `dec_longitude`), and upload that smaller file.
 
 **Steps.**
 
@@ -44,11 +44,11 @@ Anything you publish should use non-sensitive data, and every displayed figure s
 
 3. Check one number on the dashboard against the raw data.
 
-**Expected result.** A working local dashboard (map + chart + table), much like the crash-data explorers already in your course.
+**Expected result.** A working local dashboard (map + chart + table).
 
-**Check your work.** The "by year" totals should match your earlier counts, and all map points should fall within Philadelphia.
+**Check your work.** The "by year" totals should match the counts you get by filtering the CSV by year yourself, and all map points should fall within Philadelphia.
 
-**Common pitfalls.** Verify every displayed figure. Only use public data in anything you'll share. Watch for points at (0,0) caused by missing coordinates.
+**Common pitfalls.** Verify every displayed figure. Only use public data in anything you'll share. Watch for points that land outside Philadelphia: a sign the coordinates were read wrong (for example, latitude and longitude swapped).
 
 **Stretch (optional).** Ask AI to add a year filter that updates all three views at once.
 
@@ -92,7 +92,7 @@ Anything you publish should use non-sensitive data, and every displayed figure s
 <details class="activity"><summary>Activity 3 · Moderate — Same dashboard, built by an agent: Claude Code</summary>
 ```
 
-**Time** ~20 min · **Tools** Claude Code
+**Time** ~20 min · **Tools** Claude Code (consumer/PI-purchased — Low Risk Data only; this CSV is public). New to it? See [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
 **Goal.** Build the same crash dashboard as Activity 1, but let Claude Code read the real CSV, write the HTML file to disk, and verify its own numbers — no copy-pasting code out of a chat window.
 
@@ -111,7 +111,7 @@ Anything you publish should use non-sensitive data, and every displayed figure s
 
 **Expected result.** A working `dashboard.html` on disk with map, chart, and table — and the agent has verified at least one figure (the 2022 count) against the raw CSV itself.
 
-**Check your work.** Its self-check is a start, not a substitute: spot-check one more year's total against your earlier counts, confirm map points fall within Philadelphia, and skim the table for obviously miscoded collision types.
+**Check your work.** Its self-check is a start, not a substitute: spot-check one more year's total against your own count from the CSV, confirm map points fall within Philadelphia, and skim the table for obviously miscoded collision types.
 
 **Common pitfalls.** Claude Code is a consumer/PI-purchased tool and not Drexel-supported — use it with Low Risk Data only, and as always, publish only non-sensitive data. Also, an agent that can write files can overwrite them: work in a dedicated folder, not your Documents directory, and review what it changed before you share the result.
 
@@ -150,7 +150,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Navigate
 
-**Next in this track:** [Data Analysis Advanced](data-analysis-advanced.qmd)
+**Next in this track:** [Image Generation & Annotation](image-generation-annotation.qmd)
 
 **Related topics:** [Data Analysis Advanced](data-analysis-advanced.qmd) · [AI for Design & Visual Communication](design-visual-communication.qmd)
 

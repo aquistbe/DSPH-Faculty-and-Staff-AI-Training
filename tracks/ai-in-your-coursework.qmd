@@ -208,7 +208,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 - [Tools & Access](../tools.qmd) — what ChatGPT Edu and Copilot Chat give you as a Drexel student, and the data rules.
 - [Drexel Academic Integrity Policy](https://drexel.edu/studentlife/community-standards/code-of-conduct/) — the framework every course policy sits on.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).
 - [Writing Your Course AI Policy](course-ai-policy.qmd) — the instructor-facing mirror of this page.
 - [Keeping Your Judgment: Cognitive Offloading](judgment-and-offloading.qmd) — the full argument behind Activity 3.
 - [Verifying AI Output](verifying-output.qmd) — a fabricated citation in a course paper has your name on it.

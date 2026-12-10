@@ -30,7 +30,7 @@ You're in good company: funders (NIH, NSF) and journals (ICMJE, COPE) have recen
 <details class="activity"><summary>Activity 1 · Novice — Draft your course AI policy</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)
 
 **Goal.** Produce a syllabus-ready AI policy tailored to your course.
 
@@ -66,7 +66,7 @@ You're in good company: funders (NIH, NSF) and journals (ICMJE, COPE) have recen
 <details class="activity"><summary>Activity 2 · Novice — Stress-test and compare policies</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)
 
 **Goal.** Find the ambiguities in your policy before your students run into them.
 
@@ -120,7 +120,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 - [Drexel Academic Integrity Policy](https://drexel.edu/studentlife/community-standards/code-of-conduct/) — institutional framework.
 - [Generative AI and Teaching (Drexel Teaching and Learning Center)](https://drexel.edu/teaching-and-learning/resources/teaching-tech/GAI-and-teaching/) — Drexel's central guidance (updated July 2026): course-level policies with clear rationale; instructor autonomy. No final university-wide policy has been published as of this writing — check this page for the current version.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).
 - [AI in Your Coursework](ai-in-your-coursework.qmd) — the student-facing mirror of this page: how students read course AI policies, disclose their use, and ask when a policy is silent.
 - [Grant & Proposal Development](grant-proposal-development.qmd) and [Manuscript Preparation & Peer Review](manuscript-peer-review.qmd) — real funder and journal AI-disclosure policies (NIH, NSF, ICMJE, COPE) as concrete examples of specific, enforceable AI-use rules.
 

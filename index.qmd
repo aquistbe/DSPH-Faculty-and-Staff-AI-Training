@@ -16,11 +16,11 @@ A hands-on workshop series for faculty, staff, and graduate students
 
 This is a hands-on series introducing AI tools for everyone at the Dornsife School of Public Health---faculty, administrative and research staff, and graduate students. Each session runs **one hour**: a brief overview followed by activities you can complete in the session.
 
-For 2026--27 the series is organized into **four core sessions** plus a set of **electives** and a **monthly AI Clinic**. The four core sessions are the shared foundation: they run weekly in the fall term and repeat in spring, so you can catch them whenever they fit your year. Electives run once a year, by demand. The Clinic is a 45-minute drop-in for whatever you're actually stuck on.
+For 2026--27 the series is organized into **four core sessions** plus a set of **electives** and a **monthly AI Clinic**. The four core sessions are the shared foundation: they run every other week in the fall and repeat in winter quarter, so you can catch them whenever they fit your year. Electives run once a year, by demand. The Clinic is a 45-minute drop-in for whatever you're actually stuck on.
 
 No prior experience with AI is required. The focus is practical: what these tools can do, how to use them to save time on real work, and how to bring them into team projects and coursework.
 
-Prefer to learn at your own pace? The **[Self-Paced Tracks](tracks.qmd)** turn these topics into self-guided pages with practice activities, readiness quizzes, and curated readings---**43 topics across seven tracks**, from data analysis to governance and ethics.
+Prefer to learn at your own pace? The **[Self-Paced Tracks](tracks.qmd)** turn these topics into self-guided pages with practice activities, readiness quizzes, and curated readings---**46 topics across seven tracks**, from data analysis to governance and ethics.
 
 :::{.callout-important}
 ## Use AI to amplify your judgment, not replace it
@@ -32,25 +32,25 @@ The throughline across every workshop and track is the same: **AI is a productiv
 
 - **Format:** Four one-hour hands-on core sessions, plus electives and a monthly clinic, all on Zoom; join from a computer, not a phone
 - **Audience:** DSPH faculty, staff (administrative and research), and graduate students
-- **Cadence:** The four core sessions run **weekly in the fall term and repeat in spring**. Electives are offered once a year, by demand. The **AI Clinic** meets monthly in the same slot.
+- **Cadence:** The four core sessions run **every other week in the fall and repeat in winter quarter**. Electives are offered once a year, by demand. The **AI Clinic** meets monthly (dates to be announced).
 - **Dates and location:** Announced by school email and posted on this page
-- **Registration:** Required for core sessions and electives; the Clinic is drop-in, no registration
-- **Recording:** Core sessions are recorded and posted here afterward
+- **Joining:** Accept the Outlook invitation sent to the school; it has the Zoom link. The Clinic is drop-in.
+- **Recording:** Core sessions are recorded; ask the facilitator if you missed one and want the recording
 - **Facilitator:** D. Alex Quistberg, PhD, MPH ([daq26@drexel.edu](mailto:daq26@drexel.edu))
 :::
 
 ## Core Sessions
 
-Four one-hour sessions that everyone is welcome at, run **every fall and repeated every spring**. They build on each other, but each stands alone---come to all four, or drop into the ones most relevant to your work.
+Four one-hour sessions that everyone is welcome at, run **every fall and repeated in winter quarter**. They build on each other, but each stands alone---come to all four, or drop into the ones most relevant to your work.
 
 | # | Session | What You'll Do |
 |---|---------|----------------|
 | [Core 1](workshop1.qmd) | **Foundations & Capabilities** | What generative AI is, which Drexel-approved tools to use, and prompting that gets useful results |
-| [Core 2](workshop2.qmd) | **Workflow Enhancement** | Make AI part of your weekly routine: summarize, rewrite, and make tables with Copilot inside Word, Outlook, and Excel, and save the prompts that work |
+| [Core 2](workshop2.qmd) | **Workflow Enhancement** | Plan first, then decide whether AI drafts or refines; use Copilot inside Word, Outlook, and Excel as an editor, not an author |
 | [Core 3](workshop3.qmd) | **Set It Up Once** | Turn a prompt that works into a reusable assistant (a Copilot agent or a ChatGPT Edu plugin), test its guardrails, and choose tasks worth scheduling |
 | [Core 4](workshop5.qmd) | **Verify, Disclose, Decide** | A hands-on hour on verification, funder and journal policy, disclosure, and the judgment calls in between |
 
-Slides and materials for each session are linked at the top of its page.
+Slides for Cores 1--3 are linked at the top of each session page; Core 4 and the electives use the page itself.
 
 ## Electives
 
@@ -59,7 +59,7 @@ Offered **once a year, by demand**. Dates are announced by school email.
 | Elective | What You'll Do |
 |----------|----------------|
 | [**Documents & Visuals with Adobe**](workshop4.qmd) | Acrobat AI Assistant for PDFs and Firefly for infographics and communication graphics |
-| [**AI for Curriculum Development**](workshop6.qmd) | Design courses and build teaching materials with ChatGPT Edu, Copilot Chat, and Gemini Notebook, plus optional Canvas-ready pages with Claude Code or Codex |
+| [**AI for Curriculum Development**](workshop6.qmd) | Design courses and build teaching materials with Copilot Premium (or Copilot Chat), ChatGPT Edu, and Gemini Notebook, plus optional Canvas-ready pages with Claude Code or Codex |
 | [**How I Use AI: Building This Course**](how-i-use-ai.qmd) | A live demo of one real project, this website, as an example of AI in teaching, admin, and research work *(date to be announced)* |
 | **Data & Code for Research Staff** *(planned)* | AI for data cleaning, coding in Stata/R/Python, debugging, and reproducible analysis |
 | **AI for Grad Students** *(planned)* | Coursework, thesis and dissertation work, and the disclosure norms you'll be held to |
@@ -68,11 +68,11 @@ Until the two planned electives are scheduled, their material is already availab
 
 ## Monthly AI Clinic
 
-**New this year.** A 45-minute drop-in in the same slot each month. No registration, no agenda, no slides---**bring real work**: a prompt that isn't behaving, a document you want to speed up, a disclosure question, a workflow you'd like to build. We work on it together. Come with a question or come to listen.
+**New this year.** A 45-minute drop-in once a month (dates to be announced). No registration, no agenda, no slides---**bring real work**: a prompt that isn't behaving, a document you want to speed up, a disclosure question, a workflow you'd like to build. We work on it together. Come with a question or come to listen.
 
 :::{.callout-note}
 ## A thread through every session: ethics & governance
-Ethics and governance aren't a bolt-on module---they run through the whole series. **Cores 1--3** each open with a short beat tied to that day's work: how AI fails and who's accountable (Core 1), verifying and disclosing in daily workflows (Core 2), and data, consent, and oversight when assistants are shared (Core 3). **[Core 4](workshop5.qmd)** is where those beats come together into a full hands-on hour---verification you actually practice, what funders and journals now require, how to disclose, and how to decide what needs scrutiny. The electives apply the same thread to their own terrain (representation and bias in AI media; integrity, accessibility, and FERPA in teaching). Throughout, we work from Drexel policy and the [ASPPH](resources.qmd) and WHO frameworks.
+Ethics and governance aren't a bolt-on module---they run through the whole series. **Cores 1--3** each include a short segment tied to that day's work: how AI fails and who's accountable (Core 1), checking before you use it (Core 2), and guardrails and sharing when you set up a reusable assistant (Core 3). **[Core 4](workshop5.qmd)** is where those beats come together into a full hands-on hour---verification you actually practice, what funders and journals now require, how to disclose, and how to decide what needs scrutiny. The electives apply the same thread to their own terrain (representation and bias in AI media; integrity, accessibility, and FERPA in teaching). Throughout, we work from Drexel policy and the [ASPPH](resources.qmd) and WHO frameworks.
 :::
 
 ## Quick Links
@@ -108,7 +108,7 @@ Ethics and governance aren't a bolt-on module---they run through the whole serie
 :::
 
 ::: {.quick-link-card}
-[**Self-Paced Tracks**<br>43 topics, seven tracks, at your own pace](tracks.qmd){.card-day}
+[**Self-Paced Tracks**<br>46 topics, seven tracks, at your own pace](tracks.qmd){.card-day}
 :::
 
 ::: {.quick-link-card}
@@ -132,27 +132,25 @@ The four core sessions are **one shared foundation for the whole school**. The a
 - **Administrative staff** --- drafting, reformatting, summarizing, and the recurring documents that eat your week.
 - **Research staff and coordinators** --- recaps, protocols, reports, and the data work that surrounds an analysis. For coding and analysis specifically, the [Data & Analysis](tracks/data-analysis.qmd) and [Technical & Agentic](tracks/technical-agentic.qmd) tracks go deep, and a research-staff elective is planned.
 - **Faculty** --- writing, literature, methods, teaching materials, and the disclosure expectations attached to each.
-- **Graduate students** --- ChatGPT Edu became available to Drexel students in August 2026. Copilot Premium, our main tool, is for faculty and staff only, so each activity has a **No Premium?** note showing how to do it in ChatGPT Edu, and the norms around coursework, theses, and publication are shifting fast. The core sessions cover the tools and the rules; the [Learning Paths](paths.qmd) page has a graduate-student sequence for coursework and for thesis/dissertation work. Your course AI policies still come from your instructors---these sessions help you read and follow them, not replace them.
+- **Graduate students** --- ChatGPT Edu is available to Drexel students. Copilot Premium, our main tool, is for faculty and staff only, so each activity has a **No Premium?** note showing how to do it in ChatGPT Edu. The norms around coursework, theses, and publication are shifting fast. The core sessions cover the tools and the rules; the [Learning Paths](paths.qmd) page has a graduate-student sequence for coursework and for thesis/dissertation work. Your course AI policies still come from your instructors---these sessions help you read and follow them, not replace them.
 
 ## Schedule {#schedule}
 
-The **four core sessions run through the fall term and repeat in winter quarter** (winter dates to be announced). **Electives** are offered once a year. Sessions are held on **Zoom** --- links come with the Outlook invitations sent to the school.
+The **four core sessions ran this fall and repeat in winter quarter**; winter dates are to be announced. **Electives** are offered once a year. Sessions are held on **Zoom** --- links come with the Outlook invitations sent to the school.
 
-### Fall 2026
+### Coming up
 
 | Date | Time | Session |
 |------|------|---------|
-| Tue, Sept 29 | 1:00--2:00 PM | AI in the Classroom (faculty session) |
-| Tue, Oct 13 | 1:00--2:00 PM | [Core 1 · Foundations & Capabilities](workshop1.qmd) |
-| Thu, Oct 22 | 2:00--3:00 PM | AI in the Classroom (faculty session) |
-| Tue, Oct 27 | 1:00--2:00 PM | [Core 2 · Workflow Enhancement](workshop2.qmd) |
-| Tue, Nov 10 | 1:00--2:00 PM | [Core 3 · Set It Up Once](workshop3.qmd) |
-| Thu, Nov 19 | 1:00--2:00 PM | AI in the Classroom (faculty session) |
-| Tue, Nov 24 | 1:00--2:00 PM | [Core 4 · Verify, Disclose, Decide](workshop5.qmd) |
-| Thu, Dec 3 | 1:00--2:00 PM | [Elective · Documents & Visuals (Adobe)](workshop4.qmd) |
-| Tue, Dec 15 | 1:00--2:00 PM | AI in the Classroom (faculty session) |
+| Tue, Dec 15 | 1:00--2:00 PM | AI in the Classroom (faculty session on teaching with AI; Zoom link in the Outlook invitation) |
 
-The series continues in **winter quarter** --- the core sessions repeat and the [AI for Curriculum Development elective](workshop6.qmd) runs then; dates announced by school email and posted here.
+**Winter quarter:** the four core sessions repeat and the [AI for Curriculum Development elective](workshop6.qmd) runs; dates announced by school email and posted here. Missed a fall session? Every session page works on its own, and the [Self-Paced Tracks](tracks.qmd) cover the same ground.
+
+:::{.callout-tip}
+## This month
+- **Custom GPTs are retired.** OpenAI retired custom GPTs in December 2026. Rebuild yours as a Copilot agent or a ChatGPT Edu plugin; [Core 3](workshop3.qmd) shows how.
+- **Blackboard Learn Original goes read-only on December 31, 2026.** If you still have a course there, see [Moving a Course from Blackboard to Canvas](tracks/blackboard-to-canvas.qmd).
+:::
 
 <!-- SCHEDULE: winter dates pending -->
 
@@ -169,10 +167,10 @@ The series continues in **winter quarter** --- the core sessions repeat and the 
 
 Drexel-approved tools are not all equal on data:
 
-- **Microsoft 365 Copilot Premium** (our main tool; Copilot inside Word, Excel, PowerPoint, Outlook, and Teams) is free for **faculty and professional staff** who [opt in](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request). Drexel has approved it for **protected health information** when used per University policy. Prompts and your Drexel content are not used to train AI models. Students and web-only or email-only accounts aren't eligible.
-- **ChatGPT Edu** is licensed by Drexel and governed by Drexel's ChatGPT Edu Terms of Use. Your prompts are not used to train OpenAI models. Use **the current default model** in the Drexel workspace unless a session tells you otherwise. Do **not** enter sensitive information that Drexel must protect by law, contract, or policy, including PHI.
-- **Microsoft Copilot Chat** with Enterprise Data Protection is listed by Drexel as usable with **High Risk Data** when signed in with a Drexel account, and **Low Risk Data** otherwise.
-- **Zoom AI Companion** is listed by Drexel as usable with **High Risk Data** when a meeting is not recorded or transcribed, and **Low Risk Data** when it is recorded or transcribed. Notify participants when it is active.
+- **Microsoft 365 Copilot Premium** (our main tool; Copilot inside Word, Excel, PowerPoint, Outlook, and Teams) is free for **faculty and professional staff** who [opt in](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request). Drexel has an enterprise agreement with Microsoft: anything you can store in your Drexel OneDrive can go into Copilot, including **protected health information** and **FERPA-protected student records**, used per University policy. Prompts and your Drexel content are not used to train AI models. Students and web-only or email-only accounts aren't eligible.
+- **ChatGPT Edu** is licensed by Drexel and governed by Drexel's ChatGPT Edu Terms of Use. Your prompts are not used to train OpenAI models. Use **the current default model** in the Drexel workspace unless a session tells you otherwise. Do **not** enter PHI or other restricted information that Drexel must protect by law, contract, or policy, and do **not** use it for FERPA-protected student records (grades, student work tied to names, advising notes). Use Copilot for those.
+- **Microsoft Copilot Chat** with Enterprise Data Protection is covered by the same Microsoft agreement when you are signed in with your Drexel account (Drexel lists it for **High Risk Data**); with any other account it is **Low Risk Data** only.
+- **Zoom AI Companion** is listed by Drexel as usable with **High Risk Data** when a meeting is not recorded or transcribed (a meeting summary on its own doesn't count as a transcript), and **Low Risk Data** when it is recorded or transcribed. Notify participants when it is active.
 - **Adobe Acrobat AI Assistant, PDF Spaces, Creative Cloud, and Express** are listed by Drexel as usable with **Moderate Risk Data**.
 - **Research study data is stricter than the tiers**: none of it goes into commercial/consumer AI tools (PII and HIPAA data absolutely never), and even de-identified, aggregate, or public study data needs the **PI's approval** and must respect the IRB protocol, any data use agreement, and the data source's terms of use. See the Research Data callout on [Tools & Access](tools.qmd).
 - **Claude, ChatGPT personal, Gemini, Perplexity, and other consumer tools** are **Low Risk Data only** unless separately approved by Drexel. Use these only with public or fully synthetic information.

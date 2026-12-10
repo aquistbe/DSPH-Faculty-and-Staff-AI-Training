@@ -241,7 +241,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Moderate — Fix a drift with better context</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu or Claude</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat; Claude for Low Risk Data only)</p>
 <p><strong>Goal.</strong> Improve output by improving context, not by writing a longer prompt.</p>
 <p><strong>Setup.</strong> You will experience the problem firsthand, then fix it with one example.</p>
 <p><strong>The scenario:</strong> You need to write monthly progress updates for an NIH R01 grant. They should be brief, factual, and structured — but when you prompt generically, the AI produces something bloated and off-tone.</p>
@@ -266,10 +266,10 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Expected result.</strong> The first output drifts (too long, wrong tone, vague). The second matches your example’s format and style. This is the core lesson: one sharp example beats paragraphs of description.</p>
 <p><strong>Check your work.</strong> Remove the example and re-run with only the rules — quality should drop, confirming the example was doing the work.</p>
 <p><strong>Common pitfalls.</strong> More text isn’t better context; instructions alone often aren’t enough. The example is the anchor.</p>
-<p><strong>Stretch (optional).</strong> Turn the working context (role + rules + example) into a reusable custom GPT or Claude skill for monthly updates.</p>
+<p><strong>Stretch (optional).</strong> Turn the working context (role + rules + example) into a reusable Copilot agent, ChatGPT Edu plugin, or Claude skill for monthly updates.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Trim the context</summary>
-<p><strong>Time</strong> ~12 min · <strong>Tools</strong> ChatGPT Edu or Claude</p>
+<p><strong>Time</strong> ~12 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat; Claude for Low Risk Data only)</p>
 <p><strong>Goal.</strong> Cut noise so the signal lands.</p>
 <p><strong>Setup.</strong> A prompt with a lot of background.</p>
 <p><strong>Steps.</strong></p>
@@ -334,7 +334,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
 <li><a href="https://docs.anthropic.com/en/resources/prompt-library/library">Anthropic Prompt Library</a> — worked prompt/context examples.</li>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).</li>
 </ul>
 <hr>
 </section>
@@ -428,6 +428,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -440,10 +446,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

@@ -28,7 +28,7 @@ Cultural adaptation is more than translation: examples, framing, and imagery may
 <details class="activity"><summary>Activity 1 · Moderate — Translate with back-translation QA</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu (or an approved translation tool)
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Translate an outreach message and catch errors before it goes public.
 
@@ -74,7 +74,7 @@ Cultural adaptation is more than translation: examples, framing, and imagery may
 <details class="activity"><summary>Activity 2 · Moderate — Culturally adapt, not just translate</summary>
 ```
 
-**Time** ~13 min · **Tools** ChatGPT Edu
+**Time** ~13 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Adapt framing and examples for a specific community, not just the words.
 
@@ -108,7 +108,7 @@ Cultural adaptation is more than translation: examples, framing, and imagery may
 <details class="activity"><summary>Activity 3 · Moderate — Scale translation QA across languages with Claude Cowork</summary>
 ```
 
-**Time** ~20 min · **Tools** Claude Cowork (consumer/PI-purchased — not Drexel-supported; **Low Risk Data only**)
+**Time** ~20 min · **Tools** Claude Cowork (Anthropic's desktop agent, not Microsoft's Copilot Cowork; consumer/PI-purchased — not Drexel-supported; **Low Risk Data only**)
 
 **Goal.** Run the same translate-then-back-translate QA check from Activity 1 across three languages at once, the way a real multilingual campaign actually goes out.
 
@@ -163,13 +163,13 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [CDC Health Literacy](https://www.cdc.gov/healthliteracy/) — clear-communication and audience guidance.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 
 ---
 
 ## Navigate
 
-**Next in this track:** [AI for Design & Visual Communication](design-visual-communication.qmd)
+**Next in this track:** [Manuscript Preparation & Peer Review](manuscript-peer-review.qmd)
 
 **Related topics:** [Science Communication & Plain-Language Translation](science-communication.qmd) · [AI Bias & Health Equity Audit](bias-equity-audit.qmd)
 

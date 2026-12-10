@@ -24,14 +24,16 @@ You manage schedules, budgets, reports, events, accreditation documents, and com
 | Order | Topic | Type | Why it matters for you |
 |-------|-------|------|----------------------|
 | 1 | [Core 1: Foundations](workshop1.qmd) | Core session | Prompting basics and data rules — **start here** |
-| 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Summarize, rewrite, and make tables with Copilot inside Word, Outlook, and Excel; save reusable prompts |
+| 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Plan first, then draft or refine with Copilot inside Word and Outlook, using AI as your editor |
 | 3 | [Copilot for Email in Outlook](tracks/copilot-email.qmd) | Self-paced | Summarize threads, draft replies, and check tone where your email already lives |
-| 4 | [Data Security & Classification](tracks/data-security-classification.qmd) | Self-paced | You handle student records, budgets, and HR data — classification matters |
-| 5 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Catch errors before they reach a report or accreditation document |
-| 6 | [Core 3: Set It Up Once](workshop3.qmd) | Core session | Reusable prompts and shared templates for your team |
-| 7 | [Design & Visual Communication](tracks/design-visual-communication.qmd) | Self-paced | Flyers, event materials, and accessible visuals |
-| 8 | [Responsible AI](tracks/responsible-ai.qmd) | Self-paced | Disclosure norms and accountability for AI-assisted work |
-| 9 | [Grant Administration with AI](tracks/grant-administration.qmd) | Self-paced | Deadline tracking, compliance checks, and budget formatting |
+| 4 | [Zoom AI Companion for Meetings](tracks/zoom-ai-companion.qmd) | Self-paced | Meeting summaries and action items, and when to leave it off |
+| 5 | [Acrobat AI Assistant for Long Documents](tracks/acrobat-ai-assistant.qmd) | Self-paced | Questions and summaries of long PDFs, with answers that point back to the page |
+| 6 | [Data Security & Classification](tracks/data-security-classification.qmd) | Self-paced | You handle student records, budgets, and HR data — classification matters |
+| 7 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Catch errors before they reach a report or accreditation document |
+| 8 | [Core 3: Set It Up Once](workshop3.qmd) | Core session | Build an agent or plugin for a task you repeat, test its guardrails, and set up a scheduled task |
+| 9 | [Design & Visual Communication](tracks/design-visual-communication.qmd) | Self-paced | Flyers, event materials, and accessible visuals |
+| 10 | [Responsible AI](tracks/responsible-ai.qmd) | Self-paced | Disclosure norms and accountability for AI-assisted work |
+| 11 | [Grant Administration with AI](tracks/grant-administration.qmd) | Self-paced | Deadline tracking, compliance checks, and budget formatting |
 
 ::: {.callout-tip}
 ## Admin priority
@@ -52,10 +54,11 @@ You manage data, run analyses, coordinate IRB submissions, track grant deadlines
 | 4 | [Data Security & Classification](tracks/data-security-classification.qmd) | Self-paced | You work with identifiable data — know the boundaries |
 | 5 | [De-identification & Synthetic Data](tracks/de-identification-synthetic-data.qmd) | Self-paced | Make data safe for tools or sharing |
 | 6 | [Coding with AI](tracks/coding-with-ai.qmd) | Self-paced | Generate, debug, and translate code (R, Stata, Python) |
-| 7 | [Statistical Interpretation](tracks/statistical-interpretation.qmd) | Self-paced | Translate models across languages and interrogate output |
-| 8 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Catch fabricated citations and wrong statistics |
-| 9 | [Core 3: Set It Up Once](workshop3.qmd) | Core session | Reusable prompts for recurring research tasks |
-| 10 | [Literature Review](tracks/literature-review.qmd) | Self-paced | Search strategy and evidence synthesis |
+| 7 | [Getting Started with AI Agent Harnesses](tracks/agent-harnesses-getting-started.qmd) | Self-paced | Set up Claude Code, Codex, or Antigravity safely before the coding activities that use them (Low Risk Data only) |
+| 8 | [Statistical Interpretation](tracks/statistical-interpretation.qmd) | Self-paced | Interpret model output and translate code between Stata, R, and Python |
+| 9 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Catch fabricated citations and wrong statistics |
+| 10 | [Core 3: Set It Up Once](workshop3.qmd) | Core session | Build an agent or plugin for a task you repeat, test its guardrails, and set up a scheduled task for recurring research work |
+| 11 | [Literature Review](tracks/literature-review.qmd) | Self-paced | Search strategy and evidence synthesis |
 
 ::: {.callout-tip}
 ## Research staff priority
@@ -74,19 +77,20 @@ You design courses, write syllabi, create assignments, advise students, and comm
 | 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Drafting, summarizing, and formatting for teaching tasks |
 | 3 | [Science Communication](tracks/science-communication.qmd) | Self-paced | Translate findings for students and the public |
 | 4 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Model verification habits for your students |
-| 5 | [AI for Curriculum Development](workshop6.qmd) | Elective | Assignment design and AI policies for your courses |
-| 6 | [Writing Your Course AI Policy](tracks/course-ai-policy.qmd) | Self-paced | A clear policy for your syllabus, with checks behind the rules |
-| 7 | [Assignment & Assessment Design](tracks/assignment-assessment-design.qmd) | Self-paced | Assignments that work with or despite AI |
-| 8 | [Assessment That Holds Up to AI](tracks/secure-points-assessment.qmd) | Self-paced | Verify understanding at a few secure points; skip the AI detectors |
-| 9 | [Moving a Course from Blackboard to Canvas](tracks/blackboard-to-canvas.qmd) | Self-paced | Blackboard goes read-only Dec 31, 2026: export, import, and clean up with AI |
-| 10 | [Setting Up Your Course with AI](tracks/course-setup-canvas.qmd) | Self-paced | Groups from a survey and bulk Canvas updates, with student records de-identified first |
-| 11 | [Responsible AI](tracks/responsible-ai.qmd) | Self-paced | Disclosure norms — for you and your students |
-| 12 | [AI Bias & Health Equity Audit](tracks/bias-equity-audit.qmd) | Self-paced | Teach students to test AI across groups |
-| 13 | [Multilingual Materials](tracks/multilingual-materials.qmd) | Self-paced | Translate and adapt materials for diverse learners |
+| 5 | [AI for Slides & Presentations](tracks/ai-slides-presentations.qmd) | Self-paced | Lecture slides from your notes with Copilot in PowerPoint, checked before you teach from them |
+| 6 | [AI for Curriculum Development](workshop6.qmd) | Elective | Assignment design and AI policies for your courses |
+| 7 | [Writing Your Course AI Policy](tracks/course-ai-policy.qmd) | Self-paced | A clear policy for your syllabus, with checks behind the rules |
+| 8 | [Assignment & Assessment Design](tracks/assignment-assessment-design.qmd) | Self-paced | Assignments that work with or despite AI |
+| 9 | [Assessment That Holds Up to AI](tracks/secure-points-assessment.qmd) | Self-paced | Verify understanding at a few secure points; skip the AI detectors |
+| 10 | [Moving a Course from Blackboard to Canvas](tracks/blackboard-to-canvas.qmd) | Self-paced | Blackboard goes read-only Dec 31, 2026: export, import, and clean up with AI |
+| 11 | [Setting Up Your Course with AI](tracks/course-setup-canvas.qmd) | Self-paced | Groups from a survey and bulk Canvas updates, with student records de-identified first |
+| 12 | [Responsible AI](tracks/responsible-ai.qmd) | Self-paced | Disclosure norms — for you and your students |
+| 13 | [AI Bias & Health Equity Audit](tracks/bias-equity-audit.qmd) | Self-paced | Teach students to test AI across groups |
+| 14 | [Multilingual Materials](tracks/multilingual-materials.qmd) | Self-paced | Translate and adapt materials for diverse learners |
 
 ::: {.callout-tip}
 ## Teaching faculty priority
-Cores 1–2, then Science Communication and Verifying Output. Before fall semester, complete the Curriculum Development elective and the Course AI Policy topic.
+Cores 1–2, then Science Communication and Verifying Output. Before your next term, complete the Curriculum Development elective and the Course AI Policy topic.
 :::
 
 ---
@@ -101,12 +105,13 @@ You design studies, write grants, publish papers, and lead research teams. AI he
 | 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Drafting and summarizing in your daily tools |
 | 3 | [Literature Review](tracks/literature-review.qmd) | Self-paced | Search, synthesize, and verify — not fabricate |
 | 4 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Catch hallucinated citations before they reach a manuscript |
-| 5 | [Grant Proposal Development](tracks/grant-proposal-development.qmd) | Self-paced | Draft aims, abstracts, and reviews of your own work |
+| 5 | [Grant Proposal Development](tracks/grant-proposal-development.qmd) | Self-paced | Brainstorm and critique the aims and abstracts you write; review your own work as a reviewer would |
 | 6 | [Manuscript Preparation & Peer Review](tracks/manuscript-peer-review.qmd) | Self-paced | Tighten manuscripts and structure reviewer responses |
-| 7 | [Statistical Interpretation](tracks/statistical-interpretation.qmd) | Self-paced | Translate models and interrogate output |
+| 7 | [Statistical Interpretation](tracks/statistical-interpretation.qmd) | Self-paced | Interpret model output and check it before it goes in a paper |
 | 8 | [AI Bias & Health Equity Audit](tracks/bias-equity-audit.qmd) | Self-paced | Test for disparities in AI-assisted analyses |
 | 9 | [Responsible AI](tracks/responsible-ai.qmd) | Self-paced | Disclosure, accountability, and governance frameworks |
 | 10 | [Coding with AI](tracks/coding-with-ai.qmd) | Self-paced | Generate and debug analysis code |
+| 11 | [Collaborating on Projects](tracks/collaborating-on-projects.qmd) | Self-paced | Shared AI workspaces for your team, with sharing settings and data rules set up front |
 
 ::: {.callout-tip}
 ## Research faculty priority
@@ -148,11 +153,12 @@ You advise students, mentor junior colleagues, write recommendation letters, and
 | 1 | [Core 1: Foundations](workshop1.qmd) | Core session | Prompting basics and data rules — **start here** |
 | 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Drafting and summarizing for advising tasks |
 | 3 | [AI in Mentoring & Advising](tracks/mentoring-advising.qmd) | Self-paced | Where AI helps and where it has no place |
-| 4 | [Responsible AI](tracks/responsible-ai.qmd) | Self-paced | Disclosure norms — when to tell a student AI helped |
-| 5 | [Data Security & Classification](tracks/data-security-classification.qmd) | Self-paced | Student records are FERPA-protected — know the limits |
-| 6 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Don't pass AI errors along to advisees |
-| 7 | [Keeping Your Judgment](tracks/judgment-and-offloading.qmd) | Self-paced | Mentoring is a human relationship — keep it that way |
-| 8 | [Writing Your Course AI Policy](tracks/course-ai-policy.qmd) | Self-paced | Help students understand where AI is and isn't appropriate |
+| 4 | [Zoom AI Companion for Meetings](tracks/zoom-ai-companion.qmd) | Self-paced | Meeting summaries, and why to leave it off for sensitive advising conversations |
+| 5 | [Responsible AI](tracks/responsible-ai.qmd) | Self-paced | Disclosure norms — when to tell a student AI helped |
+| 6 | [Data Security & Classification](tracks/data-security-classification.qmd) | Self-paced | Student records are FERPA-protected — know the limits |
+| 7 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | Don't pass AI errors along to advisees |
+| 8 | [Keeping Your Judgment](tracks/judgment-and-offloading.qmd) | Self-paced | Mentoring is a human relationship — keep it that way |
+| 9 | [Writing Your Course AI Policy](tracks/course-ai-policy.qmd) | Self-paced | Help students understand where AI is and isn't appropriate |
 
 ::: {.callout-tip}
 ## Mentoring/advising priority
@@ -163,14 +169,14 @@ Cores 1–2, then Mentoring & Advising and Responsible AI. Data Security is esse
 
 ## Graduate Students
 
-You are writing papers, reading more than anyone can read, learning methods, and — if you're on a thesis or dissertation — producing work that will carry your name into the literature. ChatGPT Edu became available to Drexel students in August 2026, so the tools are there. What isn't automatic is knowing where they help, where they quietly cost you the skill you came here to build, and what your instructors, your committee, and eventually journals and funders expect you to disclose. Start with the coursework path; add the thesis path when your own project starts. One rule above all: AI use in any credit-bearing work — courses, the **APE**, the **ILE/capstone** — is set by the instructor or advisor responsible for it ([Drexel's guidance](https://drexel.edu/teaching-and-learning/resources/teaching-tech/GAI-and-teaching/) keeps that decision at the course level); when in doubt, ask first.
+You are writing papers, reading more than anyone can read, learning methods, and — if you're on a thesis or dissertation — producing work that will carry your name into the literature. ChatGPT Edu is available to all Drexel students, so the tools are there. What isn't automatic is knowing where they help, where they quietly cost you the skill you came here to build, and what your instructors, your committee, and eventually journals and funders expect you to disclose. Start with the coursework path; add the thesis path when your own project starts. One rule above all: AI use in any credit-bearing work — courses, the **APE**, the **ILE/capstone** — is set by the instructor or advisor responsible for it ([Drexel's guidance](https://drexel.edu/teaching-and-learning/resources/teaching-tech/GAI-and-teaching/) keeps that decision at the course level); when in doubt, ask first.
 
 ### Coursework (MPH / MS)
 
 | Order | Topic | Type | Why it matters for you |
 |-------|-------|------|----------------------|
 | 1 | [Core 1: Foundations](workshop1.qmd) | Core session | Prompting basics and the Drexel data rules — **start here** |
-| 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Summarize readings, rewrite drafts, and make tables with ChatGPT Edu and Copilot Chat; save the prompts that work for your courses |
+| 2 | [Core 2: Workflow Enhancement](workshop2.qmd) | Core session | Plan first, then draft or refine with ChatGPT Edu and Copilot Chat, using AI as your editor |
 | 3 | [AI in Your Coursework](tracks/ai-in-your-coursework.qmd) | Self-paced | Read your syllabus AI policies accurately, disclose specifically, and ask before you submit — do this in week one |
 | 4 | [Verifying AI Output](tracks/verifying-output.qmd) | Self-paced | A fabricated citation in a course paper is your name on it, not the model's |
 | 5 | [Keeping Your Judgment](tracks/judgment-and-offloading.qmd) | Self-paced | The skills you're here to build are exactly the ones easiest to hand away — this is the topic to read early, not late |
@@ -194,7 +200,7 @@ Everything in the coursework path, plus:
 | 2 | [Grant Proposal Development](tracks/grant-proposal-development.qmd) | Self-paced | F31s, dissertation awards, and training-grant sections — and the funder disclosure rules that come with them |
 | 3 | [Manuscript Preparation & Peer Review](tracks/manuscript-peer-review.qmd) | Self-paced | Build the habit now: **AI critiques your draft, it never writes it.** Learn that ethos here, before a journal or funder policy makes it a formal problem |
 | 4 | [Qualitative Analysis](tracks/qualitative-analysis.qmd) *or* [Statistical Interpretation](tracks/statistical-interpretation.qmd) | Self-paced | Pick by your methods — coding and thematic work, or interrogating model output you have to defend |
-| 5 | [Core 3: Set It Up Once](workshop3.qmd) | Core session | Turn the prompts that work into something you and your lab reuse across a multi-year project |
+| 5 | [Core 3: Set It Up Once](workshop3.qmd) | Core session | Turn the prompts that work into a plugin you and your lab reuse across a multi-year project, and set up a scheduled task |
 | 6 | [Core 4: Verify, Disclose, Decide](workshop5.qmd) | Core session | Verification you practice, what funders and journals now require, and how to disclose — go before your first submission, not after |
 
 ::: {.callout-tip}

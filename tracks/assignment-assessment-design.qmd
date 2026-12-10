@@ -28,7 +28,7 @@ The goal isn't to ban AI or to make assignments "AI-proof" — it's to design wo
 <details class="activity"><summary>Activity 1 · Moderate — Redesign an assignment for the AI era</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)
 
 **Goal.** Take an existing assignment and redesign it so AI assistance doesn't bypass the learning objective.
 
@@ -68,7 +68,7 @@ This assignment is easy to complete with AI in about 30 seconds. The learning ob
 <details class="activity"><summary>Activity 2 · Moderate — Build AI-use expectations into an assignment</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)
 
 **Goal.** Write clear, specific AI-use expectations for a single assignment — not a vague syllabus statement — and name what backs them up.
 
@@ -118,7 +118,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).
 - [Drexel Academic Integrity Policy](https://drexel.edu/studentlife/community-standards/code-of-conduct/) — the institutional framework for academic honesty.
 - [Assessment That Holds Up to AI](secure-points-assessment.qmd) — how to check understanding at a few secure points, and which designs will hold up as AI improves.
 - [AI in Your Coursework](ai-in-your-coursework.qmd) — the student-facing mirror of this page: how students read assignment AI-use rules and write a disclosure worth reading.

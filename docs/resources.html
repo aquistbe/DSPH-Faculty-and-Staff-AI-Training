@@ -238,9 +238,9 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong><a href="https://drexel.edu/provost/ai">AI at Drexel</a></strong> — the university’s central AI hub (start here).</li>
 <li><strong><a href="https://drexel.edu/provost/ai/tools">AI Tools + data classification</a></strong> — which tools are approved for which data (authoritative).</li>
-<li><strong>Microsoft 365 Copilot Premium</strong> — the <strong>main tool for the workshops</strong>. Copilot inside Word, Excel, PowerPoint, Outlook, Teams, and OneNote, with GPT and Claude models, Work IQ (your email and files as context), and the Researcher and Analyst agents. Free <strong>opt-in</strong> for faculty and professional staff with the full Microsoft 365 suite; not available to students. Approved for <strong>protected health information</strong> when used per University policy. <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20300/Get-Started-with-Microsoft-Copilot-Premium">Get started</a> · <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request">Opt in</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/">Microsoft’s Copilot help &amp; learning</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot">Writing prompts in Copilot</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-researcher-in-microsoft-365-copilot">Researcher</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/what-information-does-copilot-use-to-answer-my-prompt">What Copilot uses to answer</a></li>
-<li><strong>ChatGPT Edu</strong> — university-licensed; the second tool in the workshops and the main one for students, available to faculty, professional staff, and students. Use <strong>the current default model</strong> in the Drexel workspace. <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceDet?ID=10760">Request access</a>. See also <a href="./tools.html">Tools &amp; Access</a>.</li>
-<li><strong>Microsoft Copilot Chat with Enterprise Data Protection</strong> — sign in with your Drexel M365 account; Drexel lists it as usable with <strong>High Risk Data</strong> when Enterprise Data Protection is active.</li>
+<li><strong>Microsoft 365 Copilot Premium</strong> — the <strong>main tool for the workshops</strong>. Copilot inside Word, Excel, PowerPoint, Outlook, Teams, and OneNote, with GPT and Claude models, Work IQ (your email and files as context), and the Researcher and Analyst agents. Free <strong>opt-in</strong> for faculty and professional staff with the full Microsoft 365 suite; not available to students. Covered by Drexel’s <strong>enterprise agreement</strong>: anything you can store in your Drexel OneDrive, including PHI and FERPA-protected student records, can go into it, per University policy. New to it? Start with the <strong><a href="./copilot-features.html">Copilot Features tour</a></strong>. <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20300/Get-Started-with-Microsoft-Copilot-Premium">Get started</a> · <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request">Opt in</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/">Microsoft’s Copilot help &amp; learning</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-writing-prompts-in-microsoft-365-copilot">Writing prompts in Copilot</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-researcher-in-microsoft-365-copilot">Researcher</a> · <a href="https://support.microsoft.com/en-us/microsoft-365-copilot/what-information-does-copilot-use-to-answer-my-prompt">What Copilot uses to answer</a></li>
+<li><strong>ChatGPT Edu</strong> — university-licensed; the second tool in the workshops and the main one for students, available to faculty, professional staff, and students. Use <strong>the current default model</strong> in the Drexel workspace. <strong>No PHI, restricted data, or FERPA-protected student records.</strong> <a href="https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceDet?ID=10760">Request access</a>. See also <a href="./tools.html">Tools &amp; Access</a>.</li>
+<li><strong>Microsoft Copilot Chat with Enterprise Data Protection</strong> — sign in with your Drexel M365 account; Drexel lists it as usable with <strong>High Risk Data</strong> when Enterprise Data Protection is active (the same OneDrive rule as Copilot Premium).</li>
 <li><strong>Zoom AI Companion</strong> — included with Drexel Zoom; meeting summaries, recaps, and action items. Drexel lists it as <strong>High Risk Data</strong> when not recorded or transcribed and <strong>Low Risk Data</strong> when recorded or transcribed.</li>
 <li><strong>Adobe Acrobat AI Assistant, PDF Spaces, Creative Cloud, and Express</strong> — document and visual tools; Drexel lists them as usable with <strong>Moderate Risk Data</strong>. Featured in the <a href="./workshop4.html">Documents &amp; Visuals with Adobe</a> elective.</li>
 </ul>
@@ -286,7 +286,7 @@ ul.task-list li input[type="checkbox"] {
 <td>Meeting recaps with action items, drafting project updates, summarizing protocols and reports, first-draft plans</td>
 </tr>
 <tr class="odd">
-<td>Teach and run a lab / faculty</td>
+<td>Teach or run a lab (faculty)</td>
 <td>Drafting and revising materials, summarizing literature on public topics, generating practice questions, reformatting slides</td>
 </tr>
 <tr class="even">
@@ -370,6 +370,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -382,10 +388,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

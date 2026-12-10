@@ -228,7 +228,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="what-youll-be-able-to-do">What you’ll be able to do</h2>
 <ul>
 <li>Turn an outline or document into a first-draft slide deck with an AI tool</li>
-<li>Compare three routes on the same content: Copilot Chat plus PowerPoint Designer, Adobe Express, and Claude Design</li>
+<li>Compare three routes on the same content: Copilot in PowerPoint (or Copilot Chat plus PowerPoint Designer), Adobe Express, and Claude Design</li>
 <li>Pick a tool based on what’s in the slides, not just how they look</li>
 <li>Check an AI-built deck for wrong numbers, invented content, and accessibility problems</li>
 </ul>
@@ -254,30 +254,36 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
+<td><strong>Copilot Premium in PowerPoint</strong> (faculty and staff, opt-in)</td>
+<td>High Risk Data</td>
+<td>Building a whole internal deck from an outline or a Word document, inside PowerPoint</td>
+<td>The first choice if you have it: Copilot works in the file, so there’s no copying and pasting.</td>
+</tr>
+<tr class="even">
 <td><strong>Copilot Chat</strong> (Drexel account)</td>
 <td>High Risk Data when signed in with your Drexel account</td>
 <td>Outlines, slide text, and speaker notes for internal decks</td>
-<td>Writes the content; you paste it into PowerPoint. Copilot inside PowerPoint needs <strong>Copilot Premium</strong>, an opt-in for faculty and staff.</td>
+<td>The <strong>No Premium?</strong> route: writes the content; you paste it into PowerPoint.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>PowerPoint Designer</strong></td>
 <td>Part of Drexel’s Microsoft 365</td>
 <td>Layouts for slides you’ve already written</td>
 <td>Not Copilot, and available to everyone. Suggests layouts, not content.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>Adobe Express</strong></td>
 <td>Moderate Risk Data</td>
 <td>Public-facing talks, event and outreach presentations</td>
 <td>Strong templates and images; approved by Drexel.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>Claude Design</strong> (and similar tools such as Gamma)</td>
 <td><strong>Low Risk Data only</strong>; not Drexel-supported</td>
 <td>Talks on published or public material</td>
 <td>Often the most polished design. Never use it for internal, student, or unpublished research content.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>ChatGPT Edu</strong></td>
 <td>Drexel ChatGPT Edu terms</td>
 <td>Outlines, speaker notes, and restructuring</td>
@@ -300,9 +306,11 @@ ul.task-list li input[type="checkbox"] {
 <li>Call to action: prioritize street design in Vision Zero plans.</li>
 </ol>
 </blockquote>
-<details class="activity"><summary>Activity 1 · Novice — Write the slides in Copilot Chat, then lay them out with Designer</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Chat (Drexel account) or ChatGPT Edu, and PowerPoint with Designer</p>
-<p><strong>Goal.</strong> Build the deck with Drexel’s own tools: AI writes the slide text, you paste it into PowerPoint, and Designer handles the layout.</p>
+<details class="activity"><summary>Activity 1 · Novice — Build the deck with Copilot in PowerPoint</summary>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium in PowerPoint (No Premium? Copilot Chat or ChatGPT Edu, and PowerPoint with Designer)</p>
+<p><strong>Goal.</strong> Build the deck with Drexel’s own tools.</p>
+<p><strong>With Copilot Premium:</strong> save the outline as a Word document in your OneDrive. In PowerPoint, start a blank presentation, open <strong>Copilot</strong>, and ask it to create a presentation from that file, using the prompt below. Then review each slide, fix anything wrong, and try <strong>Designer</strong> on slides that need a better layout. Save as <code>version-powerpoint.pptx</code> and skip to <strong>Check your work</strong>.</p>
+<p><strong>No Premium?</strong> AI writes the slide text, you paste it into PowerPoint, and Designer handles the layout:</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Open <a href="https://m365.cloud.microsoft/chat">Copilot Chat</a> signed in with your Drexel account (or ChatGPT Edu) and type:</p>
@@ -356,7 +364,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Run PowerPoint’s <strong>Review → Check Accessibility</strong> on each. Look for missing alt text, low color contrast, and slides without titles.</li>
 <li>Decide which tool you’d use for (a) an internal department update, (b) a conference talk on published results, and (c) a community presentation.</li>
 </ol>
-<p><strong>Expected result.</strong> A tool choice driven by the content and data rules first, and design second. For internal content, that means Copilot Chat with PowerPoint, or Adobe Express.</p>
+<p><strong>Expected result.</strong> A tool choice driven by the content and data rules first, and design second. For internal content, that means Copilot in PowerPoint (or Copilot Chat with PowerPoint Designer), or Adobe Express.</p>
 </details>
 </section>
 <section id="check-your-readiness" class="level2">
@@ -364,7 +372,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Answer these, then check — your score suggests whether to dive in or skim the activities first.</p>
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "You need slides for an internal budget update to the department. Which tool fits the data rules?", "options": ["Copilot Chat for the slide text and PowerPoint Designer for layout, or Adobe Express", "Claude Design, because it looks best", "Any tool, since slides aren't sensitive", "A personal ChatGPT account"], "answer": 0, "explain": "Internal budget information isn't public. Use Drexel-approved tools: Copilot Chat signed in with your Drexel account (High Risk Data) with PowerPoint Designer, or Adobe Express (Moderate Risk Data). Claude Design and similar consumer tools are Low Risk Data only."}, {"q": "An AI tool adds a chart with ten years of data. You gave it two numbers. What do you do?", "options": ["Remove or replace the chart; the other eight values are invented", "Keep it; the tool must have found the data", "Keep it but add a footnote", "Ask the tool if the numbers are real"], "answer": 0, "explain": "AI slide tools fill gaps with plausible-looking numbers. Every value on a slide needs a source you checked."}, {"q": "What's the most common problem with AI-chosen images in public health slides?", "options": ["They look right but misrepresent the setting or the people affected", "They are too large", "They are always copyrighted", "They slow down the presentation"], "answer": 0, "explain": "Check every image against what the slide claims, especially images of communities and people."}]}
+{"questions": [{"q": "You need slides for an internal budget update to the department. Which tool fits the data rules?", "options": ["Copilot Premium in PowerPoint (or Copilot Chat plus PowerPoint Designer), or Adobe Express", "Claude Design, because it looks best", "Any tool, since slides aren't sensitive", "A personal ChatGPT account"], "answer": 0, "explain": "Internal budget information isn't public. Use Drexel-approved tools: Copilot Premium in PowerPoint, or Copilot Chat signed in with your Drexel account with PowerPoint Designer (both approved for High Risk Data), or Adobe Express (Moderate Risk Data). Claude Design and similar consumer tools are Low Risk Data only."}, {"q": "An AI tool adds a chart with ten years of data. You gave it two numbers. What do you do?", "options": ["Remove or replace the chart; the other eight values are invented", "Keep it; the tool must have found the data", "Keep it but add a footnote", "Ask the tool if the numbers are real"], "answer": 0, "explain": "AI slide tools fill gaps with plausible-looking numbers. Every value on a slide needs a source you checked."}, {"q": "What's the most common problem with AI-chosen images in public health slides?", "options": ["They look right but misrepresent the setting or the people affected", "They are too large", "They are always copyrighted", "They slow down the presentation"], "answer": 0, "explain": "Check every image against what the slide claims, especially images of communities and people."}]}
 </script>
 </div>
 </section>
@@ -391,7 +399,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Match the tool to what’s in the slides. Copilot Chat signed in with your Drexel account is approved for High Risk Data; Adobe Express for Moderate Risk Data; Claude Design and other consumer tools for Low Risk Data only. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Match the tool to what’s in the slides. Copilot (Copilot Premium, or Copilot Chat signed in with your Drexel account) is approved for High Risk Data; Adobe Express for Moderate Risk Data; Claude Design and other consumer tools for Low Risk Data only. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
@@ -467,6 +475,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -479,10 +493,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

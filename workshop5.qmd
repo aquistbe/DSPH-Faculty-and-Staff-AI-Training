@@ -44,7 +44,7 @@ This is a lab, not a lecture. By the end of the hour you will have personally:
 
 ## Opening (4 min)
 
-Cores 1, 2, and 3 each opened with a five-minute ethics beat---how AI fails and who's accountable, verification and disclosure in daily work, oversight of shared and agentic use. **This session is where those beats come together and become things you can do with your hands.** You don't need to have attended the others; everything you need is here.
+Cores 1, 2, and 3 each included a short ethics segment---how AI fails and who's accountable (Core 1), checking before you use it (Core 2), and guardrails when you set up an assistant others will use (Core 3). **This session is where those beats come together and become things you can do with your hands.** You don't need to have attended the others; everything you need is here.
 
 Three habits carry the hour, and each one gets a drill:
 
@@ -71,7 +71,7 @@ Duration: ~14 minutes working time (16-minute slot) | Format: Individual, then c
 
 One of the citations below is real. The other was fabricated by AI. Your job is to work out which, and how you know.
 
-> **Citation A:** DiMaggio C, Li G, Metzger KB, et al. "Changes in Pedestrian and Bicyclist Injury Patterns in New York City After Adoption of Vision Zero." *JAMA Network Open.* 2019;2(11):e1916703.
+> **Citation A:** Karaye IM, Olokunlade T, Cevetello A, Farhadi K, Kyriacou CM. "Examining the Trends in Motor Vehicle Traffic Deaths in New York City, 1999--2020." *Journal of Community Health.* 2023;48(4):634--639.
 >
 > **Citation B:** Hartwell JR, Chen S, Kowalski PM, et al. "Longitudinal Effects of Road Diet Interventions on Pedestrian Mortality in Mid-Sized US Cities, 2010--2021." *American Journal of Preventive Medicine.* 2023;64(3):412--419.
 
@@ -79,7 +79,7 @@ One of the citations below is real. The other was fabricated by AI. Your job is 
 2. Check every field: does the article exist? Do the authors, journal, volume, and page numbers all match? If you find something, **open the abstract** and confirm the topic is actually what the citation describes.
 3. Write down one sentence: what made the fabricated one convincing?
 
-**Expected result.** **Citation A is real** (PMID 31783684). **Citation B is fabricated**---the authors, the specific title, and the volume and page numbers were invented. The journal is real; that article is not. You should be able to say what fooled you: a real journal, plausible author names, a reasonable topic for that journal, and correctly formatted volume and page numbers. That is precisely how AI fabrication works---it follows the *pattern* of a real citation, because the pattern is what it learned.
+**Expected result.** **Citation A is real** (PMID 36881263; [DOI](https://doi.org/10.1007/s10900-023-01203-x)). **Citation B is fabricated**---the authors, the specific title, and the volume and page numbers were invented. The journal is real; that article is not. You should be able to say what fooled you: a real journal, plausible author names, a reasonable topic for that journal, and correctly formatted volume and page numbers. That is precisely how AI fabrication works---it follows the *pattern* of a real citation, because the pattern is what it learned.
 
 **Check your work.** If you concluded "B looks fine" from the formatting alone, that's the lesson: a formatted citation is not a real one. The rule holds without exception---**if you can't open it and read the abstract, you can't cite it.** Fabricated references are the most common and most damaging AI error in academic work precisely because they look perfect.
 
@@ -89,13 +89,13 @@ No searching for this one. Everything you need is on the page. Below is a source
 
 > **SOURCE FACT SHEET**
 >
-> Philadelphia recorded 312 pedestrian crashes in 2023, resulting in 38 fatalities. 61% of crashes occurred after dark. 46% of all crashes were concentrated on the high-injury network, which makes up just 12% of city streets.
+> Riverton (a fictional city) recorded 312 pedestrian crashes in 2023, resulting in 38 fatalities. 61% of crashes occurred after dark. 46% of all crashes were concentrated on the high-injury network, which makes up just 12% of city streets.
 
 > **AI-GENERATED SUMMARY**
 >
-> In 2023, Philadelphia saw 312 pedestrian crashes and 38 deaths, a 24% increase over the previous year. 61% of crashes happened after dark, and 52% were concentrated on the high-injury network --- just 12% of city streets.
+> In 2023, Riverton saw 312 pedestrian crashes and 38 deaths, a 24% increase over the previous year. 61% of crashes happened after dark, and 52% were concentrated on the high-injury network --- just 12% of city streets.
 
-1. Circle **every** number in the summary---there are six.
+1. List **every** number in the summary---there are six, not counting the year.
 2. Take them one at a time and find each one in the fact sheet. Mark each **VERIFIED** or **NOT IN SOURCE**.
 3. For anything you mark NOT IN SOURCE, decide which kind of problem it is: a number that was *invented*, or a number that was *altered* from a real one. They fail differently and are caught differently.
 
@@ -110,24 +110,6 @@ No searching for this one. Everything you need is on the page. Below is a source
 
 ---
 
-::: {.callout-note #second-reviewer}
-## Looking Ahead: A Second AI as Reviewer
-Software teams are already using a model worth borrowing. In Anthropic's [Code Review](https://code.claude.com/docs/en/code-review), every proposed change to a program goes through four steps:
-
-1. **Find.** Several AI reviewers read the change at the same time, each looking for problems.
-2. **Verify.** A separate step checks each problem against the actual code and drops the ones that don't hold up.
-3. **Rank.** What's left is sorted by severity, most serious first.
-4. **People decide.** The review leaves comments, but it never approves or blocks the change. A person makes the call.
-
-Code is easier to check than prose, because code can be run and tested. But the principles carry over to any document: a reviewer that didn't write the draft, every finding tied to the exact passage and the source it conflicts with, the most serious problems first, and a person deciding.
-
-**A simple version you can try now** in Copilot Premium (or ChatGPT Edu). Open a **new chat**, so it has no memory of helping you write. In Copilot, turn **Work IQ** off so it reviews only what you paste. Paste your draft and its source, and ask:
-
-> Review this draft against the source. List every claim, number, or citation the source doesn't support. For each one, quote the sentence from my draft and the passage from the source it conflicts with. Put the most serious problems first. Don't rewrite anything.
-
-Then check each finding yourself. If the quoted passage isn't really in the source, throw the finding out. This is a second reader, not a replacement for the checks in Activity 1, and it can miss things: a review that finds nothing doesn't mean the draft is right. We're working toward building this kind of review into the series.
-:::
-
 ## Policy Orientation: What the Rules Actually Say (10 min)
 
 *Ten minutes of orientation, not a policy reading. The point is to know when each rule binds you and where to look it up.*
@@ -137,9 +119,9 @@ Then check each finding yourself. If the quoted passage isn't really in the sour
 :::{.callout-important}
 ## The four rules, condensed
 
-**NIH** ([NOT-OD-25-132, "Supporting Fairness and Originality in NIH Research Applications"](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html)): Applications "substantially developed by AI," or containing sections substantially developed by AI, are not considered the applicant's original ideas and **will not be reviewed**. NIH uses **detection technology** to identify AI-generated content, and if it's discovered after an award, the matter can be **referred to the Office of Research Integrity** for a misconduct investigation---with possible consequences including disallowed costs, withheld future awards, suspension, and termination. The notice does allow AI "to assist in application preparation for limited aspects or in specific circumstances" (e.g., administrative tasks), but flags plagiarism and fabricated citations as risks. NIH does not require a disclosure form---its mechanism is **prohibition plus detection**. Separately, NIH peer reviewers are prohibited from using AI to write their critiques.
+**NIH** ([NOT-OD-25-132, "Supporting Fairness and Originality in NIH Research Applications"](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html)): Applications "substantially developed by AI," or containing sections substantially developed by AI, are not considered the applicant's original ideas and **will not be reviewed**. NIH uses **detection technology** to identify AI-generated content, and if it's discovered after an award, the matter can be **referred to the Office of Research Integrity** for a misconduct investigation---with possible consequences including disallowed costs, withheld future awards, suspension, and termination. The notice does allow AI "to assist in application preparation for limited aspects or in specific circumstances" (e.g., administrative tasks), but flags plagiarism and fabricated citations as risks. NIH does not require a disclosure form---its mechanism is **prohibition plus detection**. The same notice limits each PI to **six applications per calendar year** (new, renewal, resubmission, or revision), partly to curb mass AI-generated submissions. Separately, NIH peer reviewers are prohibited from using AI to write their critiques.
 
-**NSF** ([Notice to the Research Community on Use of Generative AI in the Merit Review Process](https://www.nsf.gov/news/notice-to-the-research-community-on-ai)): Proposers are asked to **indicate in the project description** the extent to which, if any, generative AI was used and how. You remain fully responsible for the accuracy and authenticity of everything submitted, including any AI-generated content---NSF's existing fabrication, falsification, and plagiarism policies apply. NSF reviewers may not upload proposal content to non-approved AI tools.
+**NSF** ([Notice to the Research Community on Use of Generative AI in the Merit Review Process](https://www.nsf.gov/news/notice-to-the-research-community-on-ai)): Proposers are **encouraged** to indicate in the project description the extent to which, if any, generative AI was used and how. You remain fully responsible for the accuracy and authenticity of everything submitted, including any AI-generated content---NSF's existing fabrication, falsification, and plagiarism policies apply. NSF reviewers may not upload proposal content to non-approved AI tools.
 
 **ICMJE and COPE** ([ICMJE: AI Use by Authors](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html) · [COPE: Authorship and AI Tools](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools)): **AI cannot be an author**, because it cannot take responsibility for the accuracy, integrity, and originality of the work. Human authors are fully responsible for **all** content, including AI-assisted portions---you must review the output, verify it isn't plagiarized, and confirm every citation is real. **Disclose:** ICMJE places disclosure in both the cover letter and the appropriate section of the manuscript; failing to disclose may require corrective action and can be construed as misconduct. COPE requires documenting transparently which tools were used, typically in methods or acknowledgments.
 
@@ -148,7 +130,7 @@ Then check each finding yourself. If the quoted passage isn't really in the sour
 **Everything else:** foundation and journal policy is inconsistent and changing. Check the specific opportunity or the target journal's author guidelines every single time. When policy is silent or unclear, **disclose anyway**.
 :::
 
-Two contrasts worth holding on to. First, **NIH and NSF are structurally different**: NSF asks you to disclose, NIH tells you not to do it and looks for it. Disclosure does not make substantial AI drafting acceptable to NIH. Second, **authorship and confidentiality are different rules that both apply**: as an *author* you disclose your AI use; as a *reviewer* you keep the manuscript out of every tool. Neither one covers the other.
+Two contrasts worth holding on to. First, **NIH and NSF are structurally different**: NSF encourages you to disclose, NIH tells you not to do it and looks for it. Disclosure does not make substantial AI drafting acceptable to NIH. Second, **authorship and confidentiality are different rules that both apply**: as an *author* you disclose your AI use; as a *reviewer* you keep the manuscript out of every tool. Neither one covers the other.
 
 Longer worked examples of both workflows: [Grant & Proposal Development](tracks/grant-proposal-development.qmd) and [Manuscript Preparation & Peer Review](tracks/manuscript-peer-review.qmd).
 
@@ -248,7 +230,7 @@ These are real DSPH work, spanning administrative, research, teaching, and stude
 
    > Here are ten tasks and the scrutiny level I assigned each, with my stakes/reversibility/verifiability ratings. Which did I likely mis-rate, and which deserve closer human scrutiny than I gave them? Argue the other side for my three most confident calls.
 
-3. Find the person nearest you who placed a task differently and spend two minutes on **why**. The disagreements are the useful part.
+3. In the Zoom chat (or a breakout room), find someone who placed a task differently and spend two minutes on **why**. The disagreements are the useful part.
 
 **Expected result.** Ten tasks, each with a defensible scrutiny level, and at least one you moved after the pressure-test or the disagreement.
 
@@ -283,6 +265,26 @@ Not "what we covered." What you personally did in the last fifty-five minutes:
 That is the confidence move. You are not "being careful about AI" in the abstract. You have done the three things that make AI use defensible, on real material, and you can do them again tomorrow.
 
 **Take it with you.** Put the two-sentence disclosure into the document it belongs to this week. Put the scrutiny map somewhere you'll see it. And keep the rule that made all of it work: *if you can't open it, you can't cite it.*
+
+---
+
+::: {.callout-note #second-reviewer}
+## Going Further: A Second AI as Reviewer
+Software teams are already using a model worth borrowing. In Anthropic's [Code Review](https://code.claude.com/docs/en/code-review), every proposed change to a program goes through four steps:
+
+1. **Find.** Several AI reviewers read the change at the same time, each looking for problems.
+2. **Verify.** A separate step checks each problem against the actual code and drops the ones that don't hold up.
+3. **Rank.** What's left is sorted by severity, most serious first.
+4. **People decide.** The review leaves comments, but it never approves or blocks the change. A person makes the call.
+
+Code is easier to check than prose, because code can be run and tested. But the principles carry over to any document: a reviewer that didn't write the draft, every finding tied to the exact passage and the source it conflicts with, the most serious problems first, and a person deciding.
+
+**A simple version you can try now** in Copilot Premium (or ChatGPT Edu). Open a **new chat**, so it has no memory of helping you write. In Copilot, turn **Work IQ** off so it reviews only what you paste. Paste your draft and its source, and ask:
+
+> Review this draft against the source. List every claim, number, or citation the source doesn't support. For each one, quote the sentence from my draft and the passage from the source it conflicts with. Put the most serious problems first. Don't rewrite anything.
+
+Then check each finding yourself. If the quoted passage isn't really in the source, throw the finding out. This is a second reader, not a replacement for the checks in Activity 1, and it can miss things: a review that finds nothing doesn't mean the draft is right. We're working toward building this kind of review into the series.
+:::
 
 ---
 

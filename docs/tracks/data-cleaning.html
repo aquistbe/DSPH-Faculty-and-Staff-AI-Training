@@ -241,7 +241,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Novice — Diagnose the mess (Philadelphia 311)</summary>
-<p><strong>Time</strong> ~18 min · <strong>Tools</strong> ChatGPT Edu + a browser</p>
+<p><strong>Time</strong> ~18 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + a browser</p>
 <p><strong>Goal.</strong> Find data-quality problems <em>before</em> you analyze.</p>
 <p><strong>Setup.</strong> Open <a href="https://opendataphilly.org/datasets/311-service-and-information-requests/">311 Service &amp; Information Requests</a>. The full set is millions of rows, so grab a slice: download one recent year, or use the dataset’s API with a date filter. Paste ~20 rows plus the full column list into ChatGPT Edu. Public data.</p>
 <p><strong>Steps.</strong></p>
@@ -262,9 +262,9 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Ask for the cleaning steps as a documented, re-runnable R/Python script you could apply to next year’s data.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Novice — Recode and document (crash lighting categories)</summary>
-<p><strong>Time</strong> ~18 min · <strong>Tools</strong> ChatGPT Edu + R or Python</p>
+<p><strong>Time</strong> ~18 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R or Python</p>
 <p><strong>Goal.</strong> Standardize a messy category field and produce a codebook.</p>
-<p><strong>Setup.</strong> Use this 18-row sample of fabricated pedestrian crash records (modeled on PennDOT crash data structure — the same file as Activity 1). It has the typical data-cleaning problems built in:</p>
+<p><strong>Setup.</strong> Use this 18-row sample of fabricated pedestrian crash records (modeled on PennDOT crash data structure). It has the typical data-cleaning problems built in:</p>
 <pre><code>crash_id,date,time,severity,ped_age,ped_sex,speed_limit,road_type,crosswalk,lighting
 1001,2024-03-15,16:45,Minor,34,F,25,Local,Yes,Daylight
 1002,2024-03-15,17:30,serious,67,M,35,Arterial,No,Dark - lighted
@@ -306,12 +306,12 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Code</p>
 <p><strong>Goal.</strong> See what changes when the AI can actually execute the cleaning instead of just describing it — Claude Code writes the script, runs it, checks the output, and hands you a cleaned file with the counts to prove it.</p>
 <p>If this is your first time hearing “command-line agent”: Claude Code is a paid Anthropic tool that runs in your computer’s terminal (the text-based window, not a browser) and, unlike a chat window, can read and write real files on your machine and run code directly — so when the script errors, it sees the error and fixes it without you copy-pasting anything.</p>
-<p><strong>Setup.</strong> Save the fabricated crash sample from Activity 2 as <code>crashes_sample.csv</code> in an empty folder. Open your terminal, <code>cd</code> into that folder, and start <code>claude</code>. (Install instructions are at docs.anthropic.com; you need a Claude subscription or API access.)</p>
+<p><strong>Setup.</strong> Save the fabricated crash sample from Activity 2 as <code>crashes_sample.csv</code> in an empty folder. Open your terminal, <code>cd</code> into that folder, and start <code>claude</code>. (New to Claude Code? Install and set it up with <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>; Anthropic’s <a href="https://code.claude.com/docs/en/setup">setup page</a> has the official steps. You need a paid Claude plan.)</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Ask it to diagnose first, then clean — and to actually run the code:</p>
 <blockquote class="blockquote">
-<p>Read crashes_sample.csv. First list every data quality problem you find, with the crash_id of each affected row. Then write a Python script that fixes them — standardize capitalization and Yes/No coding, normalize dates, recode “Female” to “F”, remove exact duplicates, and set the impossible date to missing rather than guessing. Run the script and save the result as crashes_clean.csv. Don’t delete rows with missing values — leave them missing.</p>
+<p>Read crashes_sample.csv. First list every data quality problem you find, with the crash_id of each affected row. Then write a Python script that fixes them — standardize capitalization and Yes/No coding, normalize dates, recode “Female” to “F”, remove duplicate rows (rows identical in every field except crash_id; keep the first), and set the impossible date to missing rather than guessing. Run the script and save the result as crashes_clean.csv. Don’t delete rows with missing values — leave them missing.</p>
 </blockquote></li>
 <li><p>Make it show its receipts:</p>
 <blockquote class="blockquote">
@@ -444,6 +444,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -456,10 +462,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

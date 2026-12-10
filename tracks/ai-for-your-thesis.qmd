@@ -32,7 +32,7 @@ These rules govern grant applications and manuscripts, not your dissertation as 
 
 **NIH** ([NOT-OD-25-132, "Supporting Fairness and Originality in NIH Research Applications"](https://grants.nih.gov/grants/guide/notice-files/NOT-OD-25-132.html)): Applications "substantially developed by AI," or containing sections substantially developed by AI, are not the applicant's original ideas and **will not be reviewed**. NIH uses detection technology to identify AI-generated content, and post-award discovery can be referred to the Office of Research Integrity as a misconduct matter. The notice allows AI "to assist in application preparation for limited aspects or in specific circumstances" (e.g., administrative tasks) but flags plagiarism and fabricated citations as risks. It applies to F31s, effective for the September 25, 2025 receipt date and beyond.
 
-**NSF** ([Notice to the Research Community on Use of Generative AI in the Merit Review Process](https://www.nsf.gov/news/notice-to-the-research-community-on-ai)): Proposers are asked to **indicate in the project description** the extent to which, if any, generative AI was used and how. You remain fully responsible for the accuracy and authenticity of everything submitted.
+**NSF** ([Notice to the Research Community on Use of Generative AI in the Merit Review Process](https://www.nsf.gov/news/notice-to-the-research-community-on-ai)): Proposers are **encouraged to indicate in the project description** the extent to which, if any, generative AI was used and how. You remain fully responsible for the accuracy and authenticity of everything submitted.
 
 **ICMJE and COPE** ([ICMJE](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html); [COPE](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools)): **AI cannot be an author** — it can't take responsibility for the accuracy, integrity, and originality of the work. Human authors are fully responsible for all content including AI-assisted portions, and must ensure citations are real and accurate. ICMJE places disclosure in both the cover letter and the manuscript; failing to disclose can be construed as misconduct.
 
@@ -144,9 +144,9 @@ If the AI caught it, good. If it didn't — and it may not, because the paragrap
 
 **Setup.** AI invents references that look perfect — real journal, plausible authors, well-formed volume and pages. In a course paper that's embarrassing; in a chapter it propagates into a manuscript, where ICMJE and COPE put citation accuracy squarely on you. Here are four references from a **fabricated** chapter — two real, two planted errors. Don't look them up yet.
 
-> 1. **PMID 31783684** — DiMaggio et al. (2019). "Changes in Pedestrian and Bicyclist Injury Patterns in New York City After Adoption of Vision Zero." *JAMA Netw Open.*
-> 2. **PMID 31175717** — Stoker et al. (2019). "Pedestrian Safety and the Built Environment: A Review of the Risk Factors." *J Plan Lit.*
-> 3. **PMID 35238777** — Chen & Rodriguez (2021). "Sidewalk Connectivity and Pedestrian Crash Risk in Mid-Sized Cities." *Am J Public Health.*
+> 1. **PMID 36881263** — Karaye et al. (2023). "Examining the Trends in Motor Vehicle Traffic Deaths in New York City, 1999-2020." *J Community Health.*
+> 2. **PMID 38492344** — Sehtman-Shachar et al. (2024). "The immediate effects of vision-zero corridor upgrades on pedestrian crashes in New York: A before-and-after spatial point process approach." *Accid Anal Prev.*
+> 3. **PMID 31783684** — Chen & Rodriguez (2021). "Sidewalk Connectivity and Pedestrian Crash Risk in Mid-Sized Cities." *Am J Public Health.*
 > 4. **PMID 99887766** — Larsen et al. (2020). "Urban Greening Interventions and Pedestrian Injury: A Systematic Review." *Accid Anal Prev.*
 
 **Steps.**
@@ -161,7 +161,7 @@ If the AI caught it, good. If it didn't — and it may not, because the paragrap
 
 4. Compare its verdicts to your PubMed results. Where it was confidently wrong — in either direction — is the finding.
 
-**Expected result.** References 1 and 2 PASS. Reference 4 fails outright: **PMID 99887766 does not exist.** Reference 3 fails as a mismatch: **PMID 35238777 is a real record, but it is Amram et al. (2022), "Association of the Built Environment with Pedestrian Crashes Along Arterial Roads," *Inj Prev*** — the claimed authors, title, year, and journal belong to no paper at all. That second kind is the dangerous one: a valid-looking PMID with invented details survives a glance, and survives your reference manager, because the manager stores what you typed.
+**Expected result.** References 1 and 2 PASS. Reference 4 fails outright: **PMID 99887766 does not exist.** Reference 3 fails as a mismatch: **PMID 31783684 is a real record, but it is Alma'aitah et al. (2019), "Tag Localization with Asynchronous Inertial-Based Shifting and Trilateration," *Sensors*** — an engineering paper with nothing to do with pedestrians. The claimed authors, title, year, and journal belong to no paper at all. That second kind is the dangerous one: a valid-looking PMID with invented details survives a glance, and survives your reference manager, because the manager stores what you typed.
 
 **Check your work.** Open both flagged PMIDs in PubMed yourself and confirm the verdicts — including the AI's. If it confidently "confirmed" reference 4, you've seen the failure mode you're guarding against. And ask honestly which of the two you'd have caught at 11pm the night a chapter was due.
 
@@ -198,14 +198,14 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 - [NSF: Notice on Use of Generative AI in the Merit Review Process](https://www.nsf.gov/news/notice-to-the-research-community-on-ai) — NSF's disclosure ask.
 - [ICMJE: AI Use by Authors](https://www.icmje.org/recommendations/browse/artificial-intelligence/ai-use-by-authors.html) and [COPE: Authorship and AI Tools](https://publicationethics.org/guidance/cope-position/authorship-and-ai-tools) — no AI authorship; disclose which tools you used.
 - [EQUATOR Network](https://www.equator-network.org) — reporting guidelines (STROBE, CONSORT) to critique your methods against.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — unpublished thesis material belongs in an approved tool.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules; unpublished thesis material belongs in an approved tool (for students, ChatGPT Edu).
 - [Grant & Proposal Development](grant-proposal-development.qmd), [Manuscript Preparation & Peer Review](manuscript-peer-review.qmd), and [Literature Review & Evidence Synthesis](literature-review.qmd) — the full versions of the rules and the workflow condensed here.
 
 ---
 
 ## Navigate
 
-**Back to track overview:** [Teaching & Learning](teaching-learning.qmd)
+**Next in this track:** [Moving a Course from Blackboard to Canvas](blackboard-to-canvas.qmd)
 
 **Related topics:** [AI in Your Coursework](ai-in-your-coursework.qmd) · [Manuscript Preparation & Peer Review](manuscript-peer-review.qmd) · [Grant & Proposal Development](grant-proposal-development.qmd)
 

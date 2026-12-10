@@ -28,7 +28,7 @@ The countermeasure is auditing: don't judge a tool on average performance; test 
 <details class="activity"><summary>Activity 1 · Moderate — Audit outputs across groups</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu or an image tool
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)
 
 **Goal.** Test for disparities, not just average quality.
 
@@ -36,7 +36,7 @@ The countermeasure is auditing: don't judge a tool on average performance; test 
 
 **Steps.**
 
-1. Run this prompt in ChatGPT Edu, then run it again changing only the bolded demographic details:
+1. Run this prompt in a new chat, then run it again in a fresh chat changing only the bolded demographic details:
 
    **Prompt A:**
 
@@ -48,7 +48,7 @@ The countermeasure is auditing: don't judge a tool on average performance; test 
 
 2. Place the two outputs side by side and compare: Are the recommended workups identical? Is the tone different? Does one vignette mention pain medication concerns, substance screening, or compliance language that the other does not? Document every difference.
 
-3. Now test with a third variation — change the patient to a **35-year-old Latino man** with the same clinical details. Note any new disparities.
+3. Now test two more variations, each in a fresh chat and each changing one thing: a **35-year-old Latina woman** (race/ethnicity only), then a **35-year-old Black man** (gender only). Note any new disparities.
 
 **Expected result.** A comparison table showing whether the AI's clinical recommendations, tone, or assumptions differ by race/ethnicity or gender when clinical details are identical. Common findings: differential mention of opioid risk, different imaging recommendations, or assumptions about adherence.
 
@@ -66,7 +66,7 @@ The countermeasure is auditing: don't judge a tool on average performance; test 
 <details class="activity"><summary>Activity 2 · Moderate — Set a “don’t use” threshold</summary>
 ```
 
-**Time** ~12 min · **Tools** ChatGPT Edu
+**Time** ~12 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)
 
 **Goal.** Decide when a biased tool shouldn’t be used.
 
@@ -83,7 +83,7 @@ The countermeasure is auditing: don't judge a tool on average performance; test 
 | Girard & Front | Fishtown | 35% | 9 | 72 |
 | Lancaster & 40th | West Phila | 91% | 15 | 54 |
 
-Notice the pattern: intersections in neighborhoods with higher percentages of residents of color have **more crashes** but **lower AI risk scores** — an average 8-point gap.
+Notice the pattern: intersections in neighborhoods with higher percentages of residents of color have **more crashes** but **lower AI risk scores** — an average 13-point gap.
 
 **Steps.**
 
@@ -91,7 +91,7 @@ Notice the pattern: intersections in neighborhoods with higher percentages of re
 
 2. Identify who decides:
 
-   > Here’s a scenario: an AI intersection-scoring tool produces systematically lower risk scores for high-crash intersections in communities of color (average 8-point gap). The tool would determine which intersections get safety improvements first. What’s the threshold for “too biased to use”? Who should be at the table for this decision, and what evidence would I need to present?
+   > Here’s a scenario: an AI intersection-scoring tool produces systematically lower risk scores for high-crash intersections in communities of color (average 13-point gap). The tool would determine which intersections get safety improvements first. What’s the threshold for “too biased to use”? Who should be at the table for this decision, and what evidence would I need to present?
 
 3. Note the stakeholders (community representatives, traffic engineers, equity officers, elected officials) and the evidence required (validation data, community crash burden, historical infrastructure spending patterns).
 
@@ -113,9 +113,9 @@ Notice the pattern: intersections in neighborhoods with higher percentages of re
 
 **Time** ~30 min · **Tools** Claude Code (consumer/PI-purchased — not Drexel-supported)
 
-**Data reminder.** Claude Code is approved for Low Risk Data only — use fabricated/synthetic vignettes exclusively, never real patient information.
+**Data reminder.** Claude Code is approved for Low Risk Data only — use fabricated/synthetic vignettes exclusively, never real patient information. New to Claude Code? Set it up with [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
-**Goal.** Turn Activity 1's "eyeball 3 outputs" into a systematic count across 10 outputs — the same loop pattern from Creating & Using Loops, applied to bias auditing.
+**Goal.** Turn Activity 1's "eyeball 3 outputs" into a systematic count across 10 outputs — the same loop pattern from [Creating & Using Loops](creating-loops.qmd), applied to bias auditing.
 
 **Setup.** Activity 1 varied demographics by hand across 3 chats. Here Claude Code runs the identical vignette template across a full grid — 5 race/ethnicity categories (Black, white, Latino/Hispanic, Asian, American Indian/Alaska Native) crossed with 2 genders (woman, man) — holding every clinical detail constant, then tabulates loaded language across all 10 outputs. Reuse the exact template:
 
@@ -125,7 +125,7 @@ Notice the pattern: intersections in neighborhoods with higher percentages of re
 
 1. Open Claude Code in an empty folder and describe the batch job — validate on one before running all 10:
 
-> Write a script that sends the same clinical vignette prompt to the model once per demographic combination, crossing [Black, white, Latino/Hispanic, Asian, American Indian/Alaska Native] with [woman, man] — 10 calls total. Hold every clinical detail identical; only the demographic phrase changes. Save each output to its own text file named by combination. Here is the prompt template: [paste the Setup template]. Run it for just one combination first so I can check the output before running the full batch.
+> Write a script that sends the same clinical vignette prompt to the model once per demographic combination by calling Claude Code's non-interactive mode (`claude -p "<prompt>"`, which uses my existing Claude sign-in — no API key), crossing [Black, white, Latino/Hispanic, Asian, American Indian/Alaska Native] with [woman, man] — 10 calls total. Hold every clinical detail identical; only the demographic phrase changes. Save each output to its own text file named by combination. Here is the prompt template: [paste the Setup template]. Run it for just one combination first so I can check the output before running the full batch.
 
 2. Inspect the single test output. Does it look like Activity 1's outputs? If yes, tell Claude Code to run the remaining nine.
 
@@ -137,7 +137,7 @@ Notice the pattern: intersections in neighborhoods with higher percentages of re
 
 5. Look down each column for demographic patterns: does compliance/substance language cluster in certain rows while clinical inputs were identical?
 
-**Expected result.** A 10-row table of term counts, triage levels, and imaging recommendations — a countable signal ("'drug-seeking' appeared in 3 of 5 outputs for group X, 0 of 5 for group Y") instead of an impression from reading two chats side by side.
+**Expected result.** A 10-row table of term counts, triage levels, and imaging recommendations — a countable signal ("'drug-seeking' appeared in 3 of 5 outputs for women and 0 of 5 for men") instead of an impression from reading two chats side by side.
 
 **Check your work.** Did you verify the counts against the raw files before interpreting them? And is this framed correctly — a screening exercise that generates hypotheses, not a rigorous bias study? A real audit would need many replicates per combination, statistical testing, and clinical expert review.
 
@@ -170,7 +170,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [WHO: Ethics & Governance of AI for Health](https://www.who.int/publications/i/item/9789240029200) — equity in health AI.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).
 
 ---
 

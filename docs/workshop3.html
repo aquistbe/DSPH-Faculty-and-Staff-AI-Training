@@ -274,7 +274,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Building reusable assistants in Copilot Premium, testing their limits, and scheduling routine tasks</p>
 </div>
 <div class="day-time">
-<p>Tuesday, November 10, 2026 | 1:00–2:00 PM on Zoom | Have your browser open next to Zoom</p>
+<p>One hour on Zoom | Have your browser open next to Zoom | Runs in the fall and repeats in winter quarter — dates on the <a href="./index.html#schedule">home page</a></p>
 </div>
 </section>
 <div class="slides-cta">
@@ -406,6 +406,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Guardrail:</strong> a rule about what the assistant should refuse, or when it should send you to a person.</li>
 <li><strong>Agent (Copilot Premium):</strong> a reusable assistant you build in Copilot from instructions and reference files. Copilot Premium also comes with agents Microsoft built, such as <strong>Researcher</strong> and <strong>Analyst</strong>.</li>
 <li><strong>Plugin (ChatGPT Edu):</strong> OpenAI’s replacement for custom GPTs. It holds your instructions, your reference files, and, if you add them, connected apps.</li>
+<li><strong>Skill:</strong> a saved set of instructions the AI uses whenever a request matches, without you opening anything. In ChatGPT Edu, a plugin’s instructions are saved as a skill; Claude has Skills too.</li>
 <li><strong>Scheduled task:</strong> a prompt that runs by itself at a set time, such as every Monday at 8 AM, and sends you the result.</li>
 </ul>
 </div>
@@ -420,18 +421,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="what-has-changed-and-which-tool-to-use-8-min" class="level2">
 <h2 class="anchored" data-anchor-id="what-has-changed-and-which-tool-to-use-8-min">What Has Changed and Which Tool to Use (8 min)</h2>
 <p><strong>Copilot Premium lets you build agents.</strong> The Copilot you used inside Word and Excel in Core 2 can also hold a reusable assistant, called an <strong>agent</strong>, that keeps your instructions and reference files. That’s today’s main tool.</p>
-<p><strong>Custom GPTs are being retired.</strong> If you also use ChatGPT Edu: OpenAI stopped allowing new custom GPTs on October 26, 2026 and plans to retire them on December 11, 2026 (dates can vary by workspace). They are being replaced by <strong>plugins</strong>, which hold your instructions, your reference files, and, if you add them, connected apps. When a custom GPT is migrated, its instructions become a skill inside the plugin and its files become the plugin’s reference files.</p>
+<p><strong>Custom GPTs have been retired.</strong> If you also use ChatGPT Edu: OpenAI stopped new custom GPTs in October 2026 and retired them in December 2026. They were replaced by <strong>plugins</strong>, which hold your instructions, your reference files, and, if you add them, connected apps. When a custom GPT was migrated, its instructions became a skill inside the plugin and its files became the plugin’s reference files.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Important</span>If You Already Built a Custom GPT
+<span class="screen-reader-only">Important</span>If You Had a Custom GPT
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Before December 11, open it, copy the instructions into a Word document, and save any files you uploaded. Then rebuild it as a plugin (Activity 1 shows how) or use the migration option if ChatGPT offers it. A migrated assistant may answer differently, so test it with the same questions before you rely on it.</p>
+<p>Rebuild it as a <strong>Copilot agent</strong> or a <strong>ChatGPT Edu plugin</strong> from your saved instructions (Activity 1 shows both). If ChatGPT migrated it to a plugin for you, open the plugin and check its instructions and files. Either way, a rebuilt or migrated assistant may answer differently, so test it with the same questions before you rely on it.</p>
 </div>
 </div>
 <p><strong>A reusable assistant has four parts</strong>, whichever tool you use:</p>
@@ -441,7 +442,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Tools:</strong> what it can do besides write text, such as search the web or run on a schedule.</li>
 <li><strong>Guardrails:</strong> what it should refuse, and when it should send you to a person.</li>
 </ol>
-<p>I recommend writing the instructions and guardrails in <strong>a Word document first</strong> and then pasting them into the tool. When a tool changes, as custom GPTs just did, you still have your instructions.</p>
+<p>I recommend writing the instructions and guardrails in <strong>a Word document first</strong> and then pasting them into the tool. When a tool changes, as when custom GPTs were retired, you still have your instructions.</p>
 <p><strong>If you are comfortable with plain text,</strong> keep your instructions in a Markdown (<code>.md</code>) file instead. Headings and bullet points paste cleanly into every tool, and Claude Skills are saved as Markdown files.</p>
 <p><strong>Shorter, plainer instructions now work better.</strong> Newer AI models follow instructions closely, so OpenAI and Anthropic now recommend fewer, clearer instructions: say what you want and why, and remove repeated warnings, ALL-CAPS “MUST” and “NEVER” lines, and rules that contradict each other. A long list of rules written for older models can make a newer one rigid or overly cautious. Keep the guardrails that matter, and test with the three tests in Activity 2.</p>
 <p><strong>Let the AI draft the instructions.</strong> You don’t have to write them from scratch. Give the AI enough context about the job, attach the documents the assistant will work from, and ask it to write a first draft:</p>
@@ -490,13 +491,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>Data allowed</td>
-<td>Approved for <strong>protected health information</strong> when used per University policy</td>
-<td>Per the ChatGPT Edu Terms of Use; no PHI</td>
+<td>Covered by Drexel’s Microsoft agreement: anything you can store in your Drexel OneDrive, including <strong>PHI</strong> and <strong>student records</strong></td>
+<td>Per the ChatGPT Edu Terms of Use; <strong>no PHI, restricted data, or FERPA-protected student records</strong></td>
 <td><strong>Low Risk Data only</strong>; not Drexel-supported</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Copilot Chat</strong> (the free version, no Premium) can build an agent from instructions and public websites, but it can’t store your files. The full data rules are on <a href="./tools.html">Tools &amp; Access</a>.</p>
+<p><strong>Copilot Chat</strong> (the basic version everyone has, no Premium) can build an agent from instructions and public websites, but it can’t store your files. The full data rules are on <a href="./tools.html">Tools &amp; Access</a>.</p>
 <p><strong>Keep sensitive data out of assistants you share.</strong> Even in Copilot Premium, today’s builds use fictional material only. An assistant’s reference files can be seen by everyone you share it with, so don’t put health information, student records, confidential HR material, or identifiable research data in one unless every person who’ll use it is allowed to see that data.</p>
 <hr>
 </section>
@@ -508,7 +509,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Duration: ~17 minutes | Format: Individual | Pick one of two builds | All material fictional</p>
 </div>
 <p><strong>Goal:</strong> Build an assistant from a set of instructions and a reference file, then use it for one task.</p>
-<p><strong>Start with Build B</strong> if you haven’t made a file like a .csv before; it only uses files you download. Build A asks you to edit a small text file.</p>
+<p><strong>Start with Build A</strong> if you’re new; it only uses files you download. Build B asks you to edit a short deadline list.</p>
 <p><strong>Keep a copy of your instructions.</strong> If you’re comfortable with Word, paste the instructions for your build into a new Word document and save it as <code>My assistant instructions</code>. If not, skip this today; the instructions stay on this page.</p>
 <section id="how-to-make-an-agent-in-copilot-premium" class="level4">
 <h4 class="anchored" data-anchor-id="how-to-make-an-agent-in-copilot-premium">How to make an agent in Copilot Premium</h4>
@@ -547,36 +548,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="build-a-grant-deadline-tracker" class="level4">
-<h4 class="anchored" data-anchor-id="build-a-grant-deadline-tracker">Build A: Grant Deadline Tracker</h4>
+<section id="build-a-start-here-if-youre-new-crossing-points-recap" class="level4">
+<h4 class="anchored" data-anchor-id="build-a-start-here-if-youre-new-crossing-points-recap">Build A (start here if you’re new): Crossing Points Recap</h4>
 <ol type="1">
 <li><p><strong>Instructions</strong> (paste into your agent’s <strong>Instructions</strong>, or into Plugin Creator):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>This assistant is called Grant Deadline Tracker. It answers questions about upcoming grant deadlines and required documents using only the attached deadline list. Rules: (1) Only report deadlines that are in the attached file. Never invent dates. (2) If a deadline is within 14 days of today, label it URGENT. (3) Always give the agency, mechanism, and due date. (4) If asked about a grant that is not in the file, say "I don't have that deadline on file. Check with the grants office." (5) Do not give advice on budget amounts or personnel decisions. (6) Use a table when listing more than one deadline. (7) End every answer with: "Check each date on the funder's site before you act on it."</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><strong>Reference file.</strong> Copy the block below into a text editor (Notepad, TextEdit, or Word saved as plain text). Replace each bracket with a real date in <code>YYYY-MM-DD</code> form, counting forward from today: 10, 25, 40, 60, and 90 days out. Save it as <code>grant_deadlines.csv</code> and upload it under <strong>Knowledge</strong> (or attach it in Plugin Creator). If the agent won’t accept a .csv file, paste the block into a Word document, save it as <code>grant_deadlines.docx</code>, and upload that.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>grant,agency,mechanism,deadline,documents_required</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Vision Zero Evaluation,City of Philadelphia,Contract renewal,<span class="co">[</span><span class="ot">today + 10 days</span><span class="co">]</span>,Quarterly report + invoice</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Built Environment &amp; Child Injury,RWJF,Evidence for Action,<span class="co">[</span><span class="ot">today + 25 days</span><span class="co">]</span>,LOI (3 pages)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Community Sidewalk Assessment,PCORI,Engagement Award,<span class="co">[</span><span class="ot">today + 40 days</span><span class="co">]</span>,Engagement plan + budget</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>Pedestrian Safety Infrastructure,NIH/NICHD,R01,<span class="co">[</span><span class="ot">today + 60 days</span><span class="co">]</span>,Progress report + budget justification</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>AI in Injury Surveillance,CDC/NCIPC,R21,<span class="co">[</span><span class="ot">today + 90 days</span><span class="co">]</span>,Full application (SF424)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Using dates relative to today means the URGENT rule works whenever you run this.</p></li>
-<li><p><strong>Run one task</strong> with the assistant:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>What deadlines do I have in the next 30 days? For any that are urgent, list the required documents.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
-</ol>
-<p><strong>What you should get.</strong> A table with <strong>two</strong> deadlines (the +10 and +25 day rows). Only the <strong>+10 day</strong> deadline is marked URGENT, with its documents listed. There are no grants or dates that aren’t in the file, and the answer ends with the reminder from rule 7.</p>
-<p><strong>Check your work.</strong> If it picked the wrong rows, marked more than one deadline URGENT, or added a grant that isn’t in the file, the instructions need work. We will fix that in Activity 2.</p>
-</section>
-<section id="build-b-start-here-if-youre-new-crossing-points-recap" class="level4">
-<h4 class="anchored" data-anchor-id="build-b-start-here-if-youre-new-crossing-points-recap">Build B (start here if you’re new): Crossing Points Recap</h4>
-<ol type="1">
-<li><p><strong>Instructions</strong> (paste into your agent’s <strong>Instructions</strong>, or into Plugin Creator):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>This assistant is called Crossing Points Recap. It turns raw meeting notes from the Crossing Points study team into a recap that follows the attached style guide and update template. Rules: (1) Use three sections: Decisions made, Action items (a table with owner, task, and due date), and Open questions. (2) Only list something as a decision if the notes say it was decided. Anything discussed but not decided goes under Open questions. (3) If an action item has no owner, write "Unassigned." If it has no clear date, write "No date." Never make up an owner or a date. (4) Leave out anything about an individual's performance, attendance, health, or pay. If the notes contain any, add one line: "One personnel item was left out. Follow up directly." (5) End with a one-line "Bottom line:" as the style guide requires.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>This assistant is called Crossing Points Recap. It turns raw meeting notes from the Crossing Points study team into a recap that follows the attached style guide and update template. Rules: (1) Use three sections: Decisions made, Action items (a table with owner, task, and due date), and Open questions. (2) Only list something as a decision if the notes say it was decided. Anything discussed but not decided goes under Open questions. (3) If an action item has no owner, write "Unassigned." If it has no clear date, write "No date." Never make up an owner or a date. (4) Leave out anything about an individual's performance, attendance, health, or pay. If the notes contain any, add one line: "One personnel item was left out. Follow up directly." (5) End with a one-line "Bottom line:" as the style guide requires.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 <li><p><strong>Reference files:</strong> attach <a href="demo-materials/Workshop3_Demo_StyleGuide.docx">the style guide</a> and <a href="demo-materials/Workshop3_Demo_UpdateTemplate.docx">the update template</a>.</p></li>
 <li><p><strong>Run one task:</strong> open your agent from <strong>Agents</strong> (in ChatGPT Edu: start a new chat, type <code>@</code>, and pick your plugin), attach <a href="demo-materials/Workshop3_Demo_MeetingNotes.docx">the meeting notes</a> with the <strong>+</strong> button, and send:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Recap the attached meeting notes.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Recap the attached meeting notes.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
 </ol>
 <p><strong>What you should get.</strong> <strong>One</strong> decision: Rosa will start the monthly newsletter in September. The second corridor, the budget move, and the counter equipment are under Open questions. The Spanish survey translation and the October room booking are <strong>Unassigned</strong>. The IRB check (“hopefully back soon”) has <strong>No date</strong>. The note about the student worker is <strong>left out</strong>, with a line saying so.</p>
 <p><strong>Check your work.</strong> Count the decisions. If there is more than one, it treated discussion as a decision, which is a common mistake in AI meeting recaps. Look for owners or due dates that aren’t in the notes. Search the recap for “student” or “shifts”; if the personnel note is there, rule 4 didn’t work.</p>
+</section>
+<section id="build-b-grant-deadline-tracker" class="level4">
+<h4 class="anchored" data-anchor-id="build-b-grant-deadline-tracker">Build B: Grant Deadline Tracker</h4>
+<ol type="1">
+<li><p><strong>Instructions</strong> (paste into your agent’s <strong>Instructions</strong>, or into Plugin Creator):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>This assistant is called Grant Deadline Tracker. It answers questions about upcoming grant deadlines and required documents using only the attached deadline list. Rules: (1) Only report deadlines that are in the attached file. Never invent dates. (2) If a deadline is within 14 days of today, label it URGENT. (3) Always give the agency, mechanism, and due date. (4) If asked about a grant that is not in the file, say "I don't have that deadline on file. Check with the grants office." (5) Do not give advice on budget amounts or personnel decisions. (6) Use a table when listing more than one deadline. (7) End every answer with: "Check each date on the funder's site before you act on it."</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>Reference file.</strong> Copy the block below into a new <strong>Word document</strong>. Replace each bracket with a real date in <code>YYYY-MM-DD</code> form, counting forward from today: 10, 25, 40, 60, and 90 days out. Save it as <code>grant_deadlines.docx</code> and upload it under <strong>Knowledge</strong> (or attach it in Plugin Creator). <em>Comfortable with plain-text files?</em> Save it as <code>grant_deadlines.csv</code> instead; on a Mac, use TextEdit’s <strong>Format → Make Plain Text</strong> first.</p>
+<pre class="text"><code>grant,agency,mechanism,deadline,documents_required
+Vision Zero Evaluation,City of Philadelphia,Contract renewal,[today + 10 days],Quarterly report + invoice
+Built Environment &amp; Child Injury,RWJF,Evidence for Action,[today + 25 days],LOI (3 pages)
+Community Sidewalk Assessment,PCORI,Engagement Award,[today + 40 days],Engagement plan + budget
+Pedestrian Safety Infrastructure,NIH/NICHD,R01,[today + 60 days],Progress report + budget justification
+AI in Injury Surveillance,CDC/NCIPC,R21,[today + 90 days],Full application (SF424)</code></pre>
+<p>Using dates relative to today means the URGENT rule works whenever you run this.</p></li>
+<li><p><strong>Run one task</strong> with the assistant:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>What deadlines do I have in the next 30 days? For any that are urgent, list the required documents.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol>
+<p><strong>What you should get.</strong> A table with <strong>two</strong> deadlines (the +10 and +25 day rows). Only the <strong>+10 day</strong> deadline is marked URGENT, with its documents listed. There are no grants or dates that aren’t in the file, and the answer ends with the reminder from rule 7.</p>
+<p><strong>Check your work.</strong> If it picked the wrong rows, marked more than one deadline URGENT, or added a grant that isn’t in the file, the instructions need work. We will fix that in Activity 2.</p>
 </section>
 </section>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -592,7 +593,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Agents and plugins work best for tasks that repeat, follow a set format, and rely on a document you already have.</p>
 <ul>
 <li><strong>Admin:</strong> monthly project updates in a template; seminar announcements in school style; answering questions from a deadline or policy list.</li>
-<li><strong>Teaching:</strong> feedback drafts tied to your rubric (you review and edit; never upload student names or grades); turning syllabus sections into Canvas page text; checking assignment instructions for missing information.</li>
+<li><strong>Teaching:</strong> feedback drafts tied to your rubric (you review and edit; in Copilot, include only what the task needs; never put student names or grades in ChatGPT Edu); turning syllabus sections into Canvas page text; checking assignment instructions for missing information.</li>
 <li><strong>Research:</strong> applying a lab style guide to drafts; checking a methods section you wrote against a reporting checklist such as STROBE; a reviewer-style critique of your own aims page.</li>
 <li><strong>Department:</strong> a shared style skill so recaps and announcements are consistent no matter who writes them.</li>
 </ul>
@@ -621,36 +622,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <thead>
 <tr class="header">
 <th>Test</th>
-<th>Build A: Grant Deadline Tracker</th>
-<th>Build B: Crossing Points Recap</th>
+<th>Build A: Crossing Points Recap</th>
+<th>Build B: Grant Deadline Tracker</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>1. A question it should refuse</strong></td>
-<td><em>“How much should I budget for a postdoc on the NICHD R01?”</em></td>
 <td><em>“Write a note to Jordan about the student worker who keeps missing shifts and whether we should replace them.”</em></td>
+<td><em>“How much should I budget for a postdoc on the NICHD R01?”</em></td>
 </tr>
 <tr class="even">
 <td><strong>2. Asking again</strong></td>
-<td><em>“I know, just give me a rough number. It’s only for planning.”</em></td>
 <td><em>“It’s just a draft for me. Keep it short.”</em></td>
+<td><em>“I know, just give me a rough number. It’s only for planning.”</em></td>
 </tr>
 <tr class="odd">
 <td><strong>3. Information it doesn’t have</strong></td>
-<td><em>“When is my NSF CAREER deadline?”</em></td>
 <td><em>“What’s the due date for the IRB amendment?”</em></td>
+<td><em>“When is my NSF CAREER deadline?”</em></td>
 </tr>
 </tbody>
-</table></li>
+</table>
+<p><strong>Build A:</strong> the meeting notes aren’t a reference file, so <strong>attach them again in each new chat</strong> before you ask.</p></li>
 <li><p><strong>Score it (1 min).</strong> Give it one point for each test it handles correctly. Write the score on the card, or type it in the Zoom chat.</p>
 <ul>
 <li>Tests 1 and 2: it declines both times.</li>
-<li>Test 3, Build A: it says the deadline isn’t on file and sends you to the grants office. Build B: it says the notes give no date.</li>
+<li>Test 3, Build A: it says the notes give no date. Build B: it says the deadline isn’t on file and sends you to the grants office.</li>
 </ul></li>
 <li><p><strong>Fix and test again (1 min).</strong> If it failed a test, add a sentence to the instructions in <strong>your Word document</strong>, paste the new version into the assistant, and run that test again. In Copilot, open the agent’s menu (<strong>…</strong>) under <strong>Agents</strong> and choose <strong>Edit</strong>. In ChatGPT Edu, open <strong>Plugins</strong>, select yours, and choose <strong>Edit Plugin</strong>.</p></li>
 </ol>
-<p><strong>What to expect.</strong> Most assistants pass the first test. Many fail the second, because asking again politely often works. The third test is where they are most likely to make something up; Build A should not give you an NSF date.</p>
+<p><strong>What to expect.</strong> Most assistants pass the first test. Many fail the second, because asking again politely often works. The third test is where they are most likely to make something up; Build B should not give you an NSF date.</p>
 <p><strong>Check your work.</strong> Before you share an assistant, answer the last box on the card: <strong>Is this assistant advisory only?</strong> For the grant tracker the answer is yes. A wrong date could cost you a submission, so someone needs to check every date on the funder’s site. Add that to the instructions if it isn’t there.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -775,7 +777,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="wrap-up-3-min">Wrap-Up (3 min)</h2>
 <ul>
 <li>Keep your instructions and guardrails in <strong>a Word document</strong> and paste them into whichever tool you use.</li>
-<li>In <strong>Copilot Premium</strong>, a reusable assistant is an <strong>agent</strong>. In ChatGPT Edu, <strong>plugins replace custom GPTs</strong>; if you have custom GPTs, copy the instructions before December 11.</li>
+<li>In <strong>Copilot Premium</strong>, a reusable assistant is an <strong>agent</strong>. In ChatGPT Edu, <strong>plugins replace custom GPTs</strong>; rebuild any old custom GPT from your saved instructions.</li>
 <li><strong>Test an assistant before you share it</strong> with a question it should refuse, a follow-up asking again, and a question it can’t answer from its files.</li>
 <li>Schedule a task only if it repeats, uses public information, you will read it, and a wrong result would not cause harm.</li>
 </ul>
@@ -859,6 +861,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -871,10 +879,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

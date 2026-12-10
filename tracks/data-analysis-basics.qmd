@@ -28,15 +28,15 @@ Start small and verifiable: one dataset, one question, one chart. Confirm a numb
 <details class="activity"><summary>Activity 1 · Novice — Interview a dataset (Philadelphia crashes)</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu + a web browser
+**Time** ~20 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + a web browser
 
 **Goal.** Get oriented to a real public dataset and pull a first answer you can check.
 
-**Setup.** Open the [Philadelphia Crashes data](https://opendataphilly.org/datasets/crashes/) page and download the [Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) — PennDOT crash records inside Philadelphia (~50k rows). Open it in Excel/Sheets, or paste the header row + first 5 data rows into ChatGPT Edu. This is **public** data, so it's fine to use.
+**Setup.** Open the [Philadelphia Crashes data](https://opendataphilly.org/datasets/crashes/) page and download the [Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) — PennDOT crash records inside Philadelphia (about 36,000 rows). Open it in Excel/Sheets, or paste the header row + first 5 data rows into Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat). This is **public** data, so it's fine to use.
 
 **Steps.**
 
-1. Copy the column names and first 5 rows into ChatGPT Edu:
+1. Copy the column names and first 5 rows into your AI tool:
 
    > Here are the columns and first rows of a Philadelphia crash dataset (PennDOT). In a short table, tell me what each column likely means and its data type. Flag any columns you're unsure about.
 
@@ -48,9 +48,9 @@ Start small and verifiable: one dataset, one question, one chart. Confirm a numb
 
    > Using the pedestrian-count and crash-year fields, write R (tidyverse) **or** Python (pandas) code to count crashes involving at least one pedestrian, by year. Show the code and explain each line. First confirm the exact field names from my column list.
 
-4. Run the code.
+4. Run the code in RStudio or Python on your computer. Don't have either? Upload the CSV to Copilot Premium or ChatGPT Edu and ask it to run the analysis and show you the code it used (it's public data, so that's fine).
 
-**Expected result.** A small table of pedestrian-involved crashes per year (roughly a few thousand per year).
+**Expected result.** A small table of pedestrian-involved crashes per year (roughly 1,000 per year; about 5,000 across 2020–2024).
 
 **Check your work.** Spot-check one year yourself — in Excel, count rows where the pedestrian field is greater than 0. It should match the AI's number.
 
@@ -66,7 +66,7 @@ Start small and verifiable: one dataset, one question, one chart. Confirm a numb
 <details class="activity"><summary>Activity 2 · Novice — From question to chart</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu + R or Python
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R or Python
 
 **Goal.** Turn one question into a clear, defensible chart.
 
@@ -104,7 +104,7 @@ Start small and verifiable: one dataset, one question, one chart. Confirm a numb
 
 **Goal.** Answer the same question as Activity 1 — pedestrian-involved crashes per year — but let a coding agent read the actual file, write the code, run it, and fix its own errors, so you can compare the two workflows.
 
-**Setup.** Claude Code is a coding agent from Anthropic that runs in a terminal — the plain text window where you type commands instead of clicking (Terminal on Mac, PowerShell on Windows). Unlike a chat window, it can open files on your computer, run code, and see the results itself. Install it per [Anthropic's instructions](https://docs.anthropic.com/en/docs/claude-code) (it requires a paid Claude account or API key — this is a personal tool, not a Drexel one). Download the same [Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) from Activity 1 and save it in a new empty folder (e.g., `crash-practice/crashes.csv`).
+**Setup.** Claude Code is a coding agent from Anthropic that runs in a terminal — the plain text window where you type commands instead of clicking (Terminal on Mac, PowerShell on Windows). Unlike a chat window, it can open files on your computer, run code, and see the results itself. Install and set it up with [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd) (Anthropic's official steps: [setup page](https://code.claude.com/docs/en/setup)). It requires a paid Claude plan — this is a personal tool, not a Drexel one, so Low Risk Data only. Download the same [Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) from Activity 1 and save it in a new empty folder (e.g., `crash-practice/crashes.csv`).
 
 **Steps.**
 
@@ -124,7 +124,7 @@ Start small and verifiable: one dataset, one question, one chart. Confirm a numb
 
    Open the PNG from your file browser and look at it.
 
-**Expected result.** The same small table as Activity 1 — pedestrian-involved crashes per year, roughly a few thousand each year — plus two real files on your computer: a script you can rerun and a chart you can open.
+**Expected result.** The same small table as Activity 1 — pedestrian-involved crashes per year, roughly 1,000 each year — plus two real files on your computer: a script you can rerun and a chart you can open.
 
 **Check your work.** The numbers should match your Activity 1 output exactly (same file, same question). If you skipped Activity 1, spot-check one year in Excel: count rows where the pedestrian field is > 0. Since Claude Code saved the script, you can also open `ped_crashes.py` and read what it actually did — that's your audit trail.
 
@@ -153,11 +153,12 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 - [**AI Agents for Data Scientists: Automations vs Agents**](https://datascienceweekly.substack.com/p/ai-agents-for-data-scientists-automations) — when AI should assist vs. when to keep manual control.
 - [**How to Do Agentic Data Science (Eric J. Ma)**](https://ericmjl.github.io/blog/2026/2/1/how-to-do-agentic-data-science/) — a practical workflow for AI-assisted analysis.
-- [**Mastering the Data Science Human Skills AI Can't Touch**](https://aitransformer.online/data-science-human-skills-ai-cant-touch/) — the judgment you still own.
+- [**AI Can Write Code. It Still Can't Think Like a Data Scientist (UVA School of Data Science)**](https://datascience.virginia.edu/news/ai-going-take-my-data-science-job) — a data science student's account of an AI coding assistant that did exactly what it was told and missed what mattered; the judgment you still own.
+- [**AI, Humans, and Data Science: Optimizing Roles Across Workflows and the Workforce (Timpone & Yang, arXiv 2025)**](https://arxiv.org/abs/2507.11597) — a research paper on which data-science tasks to hand to AI and which to keep, and why push-button analysis is risky.
 
 ## Useful resources
 
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool for this work, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).
 - [Posit / RStudio](https://posit.co) — the standard environment for R analysis.
 - [tidyverse](https://www.tidyverse.org) — R packages for reading, summarizing, and plotting data.
 

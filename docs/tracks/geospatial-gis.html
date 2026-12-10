@@ -241,7 +241,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Advanced — Scaffold and validate a spatial join</summary>
-<p><strong>Time</strong> ~22 min · <strong>Tools</strong> ChatGPT Edu/Claude + R (sf) or Python (geopandas)</p>
+<p><strong>Time</strong> ~22 min · <strong>Tools</strong> Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu; Claude also works for public data, Low Risk Data only) + R (sf) or Python (geopandas)</p>
 <p><strong>Goal.</strong> Build and validate a spatial analysis with AI help.</p>
 <p><strong>Setup.</strong> Two <strong>public</strong> spatial layers — e.g., Philadelphia crash points (the <a href="https://opendataphilly.org/datasets/crashes/">Philadelphia Crashes data</a> GeoJSON) and a neighborhood or Census-tract boundary file.</p>
 <p><strong>Steps.</strong></p>
@@ -257,14 +257,14 @@ ul.task-list li input[type="checkbox"] {
 </blockquote></li>
 </ol>
 <p><strong>Expected result.</strong> A crashes-per-area count and a validation against a known pattern.</p>
-<p><strong>Check your work.</strong> CRS mismatches silently produce wrong joins — confirm both layers share a projection.</p>
+<p><strong>Check your work.</strong> Confirm both layers share a projected CRS before joining. If the CRSs differ, R’s sf stops with an error and geopandas warns. The silent failures are a layer with the wrong CRS <em>assigned</em> (<code>st_set_crs()</code> or <code>set_crs()</code> used where a transform was needed) and buffers or distances computed in degrees — those run without complaint and give wrong answers.</p>
 <p><strong>Common pitfalls.</strong> Don’t infer individual risk from area rates (the ecological fallacy). AI won’t catch spatial traps for you.</p>
 <p><strong>Stretch (optional).</strong> Map the result and sanity-check a few points against the source.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Advanced — Interpret street imagery carefully</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> a multimodal AI + public Street View</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium or ChatGPT Edu (both accept images) + public street imagery</p>
 <p><strong>Goal.</strong> Use AI on street imagery while respecting its limits.</p>
-<p><strong>Setup.</strong> A few <strong>public</strong> Google Street View images of Philadelphia intersections (faces and plates are already blurred).</p>
+<p><strong>Setup.</strong> A few <strong>public</strong> street-level images of Philadelphia intersections: your own photos, open-licensed imagery from <a href="https://www.mapillary.com">Mapillary</a>, or Google Street View views (faces and plates are blurred; check Google’s terms before saving or uploading Street View images).</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Ask for a description:</p>
@@ -282,7 +282,7 @@ ul.task-list li input[type="checkbox"] {
 <details class="activity"><summary>Activity 3 · Advanced — Run and self-validate the spatial join with Claude Code</summary>
 <p><strong>Time</strong> ~25 min · <strong>Tools</strong> Claude Code (terminal) + Python (geopandas) or R (sf) installed locally</p>
 <p><strong>Goal.</strong> Watch an AI agent write, run, and validate the spatial join itself — including catching the CRS mismatch that Activity 1 could only warn you about.</p>
-<p><strong>Setup.</strong> The same two public layers as Activity 1 — Philadelphia crash points (the <a href="https://opendataphilly.org/datasets/crashes/">Philadelphia Crashes data</a> GeoJSON) and a neighborhood or Census-tract boundary file — downloaded to a working folder. Claude Code is a consumer/PI-purchased tool, not Drexel-supported: Low Risk (public) Data only, which these layers are.</p>
+<p><strong>Setup.</strong> The same two public layers as Activity 1 — Philadelphia crash points (the <a href="https://opendataphilly.org/datasets/crashes/">Philadelphia Crashes data</a> GeoJSON) and a neighborhood or Census-tract boundary file — downloaded to a working folder. Claude Code is a consumer/PI-purchased tool, not Drexel-supported: Low Risk (public) Data only, which these layers are. New to Claude Code? Start with <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Start Claude Code in the folder containing both files and give it the full task:</p>
@@ -302,7 +302,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Expected result.</strong> A crashes-per-neighborhood table plus a visible audit trail: both layers’ CRS printed, any reprojection explained, before/after row counts, and a count of unmatched points.</p>
 <p><strong>Check your work.</strong> The unmatched-point count is your edge-effect signal — points on boundary lines or outside city limits should be small in number and explainable. If the agent never printed a CRS, it may have joined blind exactly the way a copy-pasted script would.</p>
 <p><strong>Common pitfalls.</strong> An agent that runs code can still validate against the wrong expectation — you supply the known pattern, it only checks it. Agreeable confirmation (“yes, that corridor shows up”) isn’t validation; make it show the numbers. The ecological fallacy still applies to area rates, agent or no agent.</p>
-<p><strong>Stretch (optional).</strong> Ask Claude Code to deliberately re-run the join with the reprojection step removed and compare the two result tables — seeing how a CRS mismatch silently fails (zero or garbage matches, no error) is the whole lesson.</p>
+<p><strong>Stretch (optional).</strong> Ask Claude Code to re-run the join two wrong ways and compare: (1) with the reprojection step removed (sf should stop with an error; geopandas warns), and (2) with one layer’s CRS <em>assigned</em> instead of transformed. The second runs without error and returns zero or garbage matches — that silent failure is the whole lesson.</p>
 </details>
 </section>
 <section id="check-your-readiness" class="level2">
@@ -327,7 +327,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><a href="https://qgis.org">QGIS</a> — free, open-source GIS.</li>
 <li><a href="https://geopandas.org">geopandas</a> — spatial analysis in Python.</li>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools and data rules (Copilot Premium first; ChatGPT Edu for students).</li>
 </ul>
 <hr>
 </section>
@@ -421,6 +421,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -433,10 +439,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

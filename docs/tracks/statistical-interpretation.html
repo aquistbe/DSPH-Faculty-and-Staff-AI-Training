@@ -241,9 +241,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Moderate — Translate a model across Stata, R, and Python</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> ChatGPT Edu + Stata and/or R/Python</p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + Stata and/or R/Python</p>
 <p><strong>Goal.</strong> Move a model between languages and confirm the translation is faithful.</p>
-<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Philadelphia Crash Data 2020–2024 (CSV)</a>. Key columns you’ll use:</p>
+<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Philadelphia Crash Data 2020–2024 (CSV)</a> and save it as <code>crashes.csv</code>. It’s large (about 36,000 rows and 230 columns; column names are lowercase). Key columns you’ll use:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 36%">
@@ -259,53 +259,63 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>FATAL_COUNT</code></td>
-<td>Number of fatalities</td>
-<td>0, 1, 2, … (create a binary indicator: 1 if &gt; 0)</td>
+<td><code>fatal_count</code></td>
+<td>Number of people killed</td>
+<td>0, 1, 2, … (make a binary indicator: 1 if &gt; 0)</td>
 </tr>
 <tr class="even">
-<td><code>SPEED_RELATED</code></td>
+<td><code>fatal</code></td>
+<td>Ready-made fatal-crash flag</td>
+<td>0 = No, 1 = Yes (use it to check your own indicator)</td>
+</tr>
+<tr class="odd">
+<td><code>speeding_related</code></td>
 <td>Was speeding a factor?</td>
 <td>0 = No, 1 = Yes</td>
 </tr>
-<tr class="odd">
-<td><code>INTERSECT_TYPE</code></td>
+<tr class="even">
+<td><code>intersect_type</code></td>
 <td>Intersection type</td>
-<td>0 = Non-intersection, 1–9 = various intersection types (recode to binary: 0 vs.&nbsp;any)</td>
+<td>0 = not at an intersection, 1–13 = types of intersection (recode to binary: 0 vs.&nbsp;any)</td>
+</tr>
+<tr class="odd">
+<td><code>intersection</code></td>
+<td>Ready-made intersection flag</td>
+<td>0 = No, 1 = Yes (should match your recode)</td>
 </tr>
 <tr class="even">
-<td><code>ILLUMINATION</code></td>
-<td>Lighting conditions</td>
-<td>1 = Daylight, 2 = Dark (no street lights), 3 = Dark (street lights), 4 = Dusk, 5 = Dawn, 8 = Other, 9 = Unknown (recode to binary: dark vs.&nbsp;light)</td>
+<td><code>illumination_dark</code></td>
+<td>Crash happened in the dark</td>
+<td>0 = No, 1 = Yes (the raw <code>illumination</code> column is empty in this download, so use this one)</td>
 </tr>
 <tr class="odd">
-<td><code>PEDESTRIAN</code></td>
+<td><code>pedestrian</code></td>
 <td>Pedestrian involved?</td>
 <td>0 = No, 1 = Yes</td>
 </tr>
 <tr class="even">
-<td><code>BICYCLE</code></td>
+<td><code>bicycle</code></td>
 <td>Bicycle involved?</td>
 <td>0 = No, 1 = Yes</td>
 </tr>
 <tr class="odd">
-<td><code>CRASH_MONTH</code></td>
+<td><code>crash_year</code></td>
+<td>Year of crash</td>
+<td>2020–2024</td>
+</tr>
+<tr class="even">
+<td><code>crash_month</code></td>
 <td>Month of crash</td>
 <td>1–12</td>
 </tr>
-<tr class="even">
-<td><code>DAY_OF_WEEK</code></td>
-<td>Day of week</td>
-<td>1 = Sunday … 7 = Saturday</td>
-</tr>
 </tbody>
 </table>
-<p>Outcome: a <strong>fatal-crash indicator</strong> (<code>FATAL_COUNT &gt; 0</code>). Predictors: <code>SPEED_RELATED</code>, intersection (binary from <code>INTERSECT_TYPE</code>), and a dark/light indicator (binary from <code>ILLUMINATION</code>). Optionally restrict to pedestrian-involved crashes (<code>PEDESTRIAN == 1</code>).</p>
+<p>Outcome: a <strong>fatal-crash indicator</strong> (<code>fatal_count &gt; 0</code>). Predictors: <code>speeding_related</code>, intersection (binary from <code>intersect_type</code>), and <code>illumination_dark</code>. Optionally restrict to pedestrian-involved crashes (<code>pedestrian == 1</code>, about 5,200 rows).</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Start in your home language (Stata, if that’s yours):</p>
 <blockquote class="blockquote">
-<p>Write Stata code for a logistic regression of a fatal-crash indicator on speeding, intersection, and a light/dark indicator using this Philadelphia crash data. Then give the exact equivalent in R (<code>glm</code>) and Python (<code>statsmodels</code>), and interpret the output in plain language.</p>
+<p>Write Stata code for a logistic regression of a fatal-crash indicator on speeding_related, an intersection binary made from intersect_type, and illumination_dark, using crashes.csv (Philadelphia crash data; column names are lowercase). Then give the exact equivalent in R (<code>glm</code>) and Python (<code>statsmodels</code>), and interpret the output in plain language.</p>
 </blockquote></li>
 <li><p>Run at least two of the three.</p></li>
 <li><p>Compare:</p>
@@ -319,7 +329,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Ask which model assumptions matter most here and how to check each.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Interrogate the output</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu + R or Stata</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + R or Stata</p>
 <p><strong>Goal.</strong> Decide what the model actually supports — and what it doesn’t.</p>
 <p><strong>Setup.</strong> Use the model you fit in Activity 1.</p>
 <p><strong>Steps.</strong></p>
@@ -340,19 +350,19 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Ask AI to name the single biggest threat to validity in this analysis.</p>
 </details>
 <details class="activity"><summary>Activity 3 · Moderate — Translate and verify with Claude Code</summary>
-<p><strong>Time</strong> ~25 min · <strong>Tools</strong> Claude Code</p>
+<p><strong>Time</strong> ~25 min · <strong>Tools</strong> Claude Code (consumer/PI-purchased — Low Risk Data only; this CSV is public). New to it? See <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>.</p>
 <p><strong>Goal.</strong> Have an agent translate the same logistic regression across Stata, R, and Python — and actually run the R and Python versions to prove the results match, instead of you comparing outputs by hand.</p>
-<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Philadelphia Crash Data 2020–2024 CSV</a> into a working folder and open a terminal there. You’ll need Claude Code installed plus R and/or Python on your machine — Claude Code can run whatever you have. One honest caveat: it can <em>write</em> the Stata <code>.do</code> file, but it can’t <em>run</em> Stata unless you have a licensed copy with command-line access configured, so the Stata version stays code-on-paper here.</p>
+<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Philadelphia Crash Data 2020–2024 CSV</a> into a working folder, save it as <code>crashes.csv</code>, and open a terminal there. You’ll need Claude Code installed plus R and/or Python on your machine — Claude Code can run whatever you have. One honest caveat: it can <em>write</em> the Stata <code>.do</code> file, but it can’t <em>run</em> Stata unless you have a licensed copy with command-line access configured, so the Stata version stays code-on-paper here.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
-<li>Start Claude Code in the folder with the CSV and give it the full task in one prompt: &gt; In this folder is crashes.csv, Philadelphia crash data. Build a logistic regression predicting a fatal-crash indicator (FATAL_COUNT &gt; 0) from SPEED_RELATED, an intersection binary derived from INTERSECT_TYPE, and a dark/light binary derived from ILLUMINATION. Write three scripts: Stata (.do), R (glm), and Python (statsmodels). Use identical variable coding and reference categories in all three.</li>
+<li>Start Claude Code in the folder with the CSV and give it the full task in one prompt: &gt; In this folder is crashes.csv, Philadelphia crash data. Column names are lowercase. Build a logistic regression predicting a fatal-crash indicator (fatal_count &gt; 0) from speeding_related, an intersection binary derived from intersect_type (0 vs.&nbsp;any other value), and illumination_dark. Write three scripts: Stata (.do), R (glm), and Python (statsmodels). Use identical variable coding and reference categories in all three.</li>
 <li>Then have it verify rather than just generate: &gt; Run the R and Python scripts. Report the N, coefficients, and odds ratios from each side by side, and tell me explicitly whether they match. Don’t tell me the code “should” be equivalent — show me the actual output.</li>
 <li>If it reports a mismatch (common culprits: R and Python defaulting to different reference categories, or dropping missing rows differently), ask it to diagnose and fix: &gt; The Ns differ. Figure out whether it’s NA handling, factor coding, or how the binaries were derived, fix it so both scripts use the same rules, and re-run both to confirm.</li>
 </ol>
 <p><strong>Expected result.</strong> Three scripts on disk, plus a side-by-side comparison where the agent has run the R and Python versions itself and confirmed identical Ns, coefficients, and odds ratios — with any discrepancy diagnosed and resolved, not eyeballed. The Stata script should mirror the same coding, verified by you in Stata if you have it.</p>
-<p><strong>Check your work.</strong> Open the scripts and read the variable derivations yourself — did it code “dark” and “intersection” the way you intended, and does the missing-data rule make sense for these variables? The agent can prove the two scripts agree with each other; only you can confirm they both answer the right question. If you have Stata, run the <code>.do</code> file and check it matches too.</p>
+<p><strong>Check your work.</strong> Open the scripts and read the variable derivations yourself — did it code the fatal indicator and “intersection” the way you intended (compare them with the ready-made <code>fatal</code> and <code>intersection</code> columns), and does the missing-data rule make sense for these variables? The agent can prove the two scripts agree with each other; only you can confirm they both answer the right question. If you have Stata, run the <code>.do</code> file and check it matches too.</p>
 <p><strong>Common pitfalls.</strong> Agreement between R and Python is not the same as correctness — both scripts can share the same wrong recoding, which is exactly why you read the derivation code. And the standing rule: Claude Code is not Drexel-supported and is approved for Low Risk Data only — fine for this public crash CSV, not for anything with identifiable or restricted data.</p>
-<p><strong>Stretch (optional).</strong> Ask Claude Code to add a robustness check to both scripts — for example, refit treating ILLUMINATION as a multi-category factor instead of a binary — and report whether the SPEED_RELATED odds ratio holds up.</p>
+<p><strong>Stretch (optional).</strong> Ask Claude Code to add a robustness check to both scripts — for example, refit treating <code>intersect_type</code> as a multi-category factor (grouping the rare types) instead of a binary — and report whether the <code>speeding_related</code> odds ratio holds up.</p>
 </details>
 </section>
 <section id="check-your-readiness" class="level2">
@@ -376,7 +386,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="useful-resources" class="level2">
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
-<li><a href="https://www.stata.com">Stata</a> — your primary statistical environment.</li>
+<li><a href="https://www.stata.com">Stata</a> — statistical software many DSPH researchers use.</li>
 <li><a href="https://www.r-project.org">R Project</a> — open-source statistics and graphics.</li>
 <li><a href="https://www.statsmodels.org">statsmodels (Python)</a> — statistical models in Python.</li>
 </ul>
@@ -384,7 +394,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="navigate" class="level2">
 <h2 class="anchored" data-anchor-id="navigate">Navigate</h2>
-<p><strong>Next in this track:</strong> <a href="../tracks/qualitative-analysis.html">Qualitative Data Analysis</a></p>
+<p><strong>Next in this track:</strong> <a href="../tracks/web-and-dashboards.html">AI-Assisted Web &amp; Dashboards</a></p>
 <p><strong>Related topics:</strong> <a href="../tracks/coding-with-ai.html">Coding with AI</a> · <a href="../tracks/data-analysis-advanced.html">Data Analysis Advanced</a></p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -396,7 +406,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Keep model data <strong>non-sensitive</strong> unless using an approved tool cleared for it. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Keep model data <strong>non-sensitive</strong> in chat tools and Claude Code. Study data with identifiers goes only into Copilot Premium, with the PI’s approval — not ChatGPT Edu or a consumer tool. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
@@ -472,6 +482,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -484,10 +500,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

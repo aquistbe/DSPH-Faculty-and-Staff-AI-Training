@@ -239,7 +239,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Start from your own plan, then let Copilot draft or refine, right inside Word, Outlook, and Excel</p>
 </div>
 <div class="day-time">
-<p>One hour on Zoom | Have your browser open next to Zoom, plus one real (non-sensitive) task | Runs weekly in the fall term and repeats in spring — dates announced by school email</p>
+<p>One hour on Zoom | Have your browser open next to Zoom, plus one real (non-sensitive) task | Runs in the fall and repeats in winter quarter — dates on the <a href="./index.html#schedule">home page</a></p>
 </div>
 </section>
 <div class="slides-cta">
@@ -344,7 +344,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Upload (attach):</strong> adding a file to the chat with the <strong>+</strong> or paperclip button, so the AI can read it.</li>
 <li><strong>Recipe:</strong> a prompt that worked, saved with blanks so you can reuse it.</li>
 <li><strong>Copilot pane:</strong> the panel that opens when you click the <strong>Copilot</strong> button in Word, Excel, PowerPoint, or Outlook. You type requests there, and Copilot works on the file you have open.</li>
-<li><strong>Copilot Premium vs.&nbsp;Copilot Chat:</strong> Premium is the version inside your Office apps, free for faculty and staff who opt in. Copilot Chat is the free browser version everyone has; it can’t work inside your files.</li>
+<li><strong>Copilot Premium vs.&nbsp;Copilot Chat:</strong> Premium is the version inside your Office apps, free for faculty and staff who opt in. Copilot Chat is the basic browser version everyone has, including students; it can’t work inside your files.</li>
 </ul>
 </div>
 </div>
@@ -385,8 +385,8 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td><strong>Leave AI out</strong></td>
-<td>Sensitive information, or the decision itself</td>
-<td>Student records or health information, deciding who gets hired or funded, sources you haven’t opened</td>
+<td>Sensitive information in a tool not approved for it, or the decision itself</td>
+<td>Student records or health information in ChatGPT Edu or a personal tool, deciding who gets hired or funded, sources you haven’t opened</td>
 </tr>
 </tbody>
 </table>
@@ -452,7 +452,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Sensitive information goes only into a tool approved for it. Copilot Premium is approved for protected health information when used per University policy; ChatGPT Edu is not. <strong>Today, use the demo files or non-sensitive material.</strong> With <strong>Work IQ</strong> on, Copilot can also pull from your email and files, so leave it off for this session. Full details are on the <a href="./tools.html">Tools &amp; Access</a> page.</p>
+<p>Sensitive information goes only into a tool approved for it. Copilot (Premium, or Copilot Chat signed in with your Drexel account) is covered by Drexel’s Microsoft agreement: anything you can store in your Drexel OneDrive can go into it, including health information and student records. ChatGPT Edu is not approved for PHI, restricted data, or FERPA-protected student records. <strong>Today, use the demo files or non-sensitive material.</strong> With <strong>Work IQ</strong> on, Copilot can also pull from your email and files, so leave it off for this session. Full details are on the <a href="./tools.html">Tools &amp; Access</a> page.</p>
 </div>
 </div>
 <hr>
@@ -461,7 +461,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="check-before-you-use-it-5-min">Check Before You Use It (5 min)</h2>
 <p>Core 1 showed that AI can sound sure and still be wrong. Once AI is part of your weekly work, that turns into three quick questions before anything leaves your hands:</p>
 <ol type="1">
-<li><strong>Verified? Is it right?</strong> Check it against your plan and the original. Names, dates, and numbers are where AI slips most.</li>
+<li><strong>Verified? Is it right?</strong> Check it against your plan and the original. Names, dates, and numbers are where AI slips most. And if AI gives you a source: <em>if you can’t open it, you can’t cite it.</em></li>
 <li><strong>Disclosed? Should I say AI helped?</strong> For official documents, anything research-related, and anything going outside the school, be open about AI help. Follow <a href="https://drexel.edu/provost/ai/pedagogy-guidance/policies">Drexel’s AI guidance</a> and ask your supervisor or PI if you’re unsure.</li>
 <li><strong>Yours? Does it sound like me?</strong> Cut generic phrases and put your own voice back in. If it doesn’t say what you mean, it isn’t ready.</li>
 </ol>
@@ -532,7 +532,7 @@ ul.task-list li input[type="checkbox"] {
 <li><em>“Add a column E that says ‘Over’ when cost per attendee is more than $12.”</em></li>
 <li><em>“Which months had the lowest attendance? Make a chart that shows the trend.”</em></li>
 </ol>
-<p>Copilot shows what it will add before it changes the sheet; read the formula, then accept it. (No Premium? Ask ChatGPT Edu to <em>write</em> the formula, and paste it into cell E2 yourself.) <strong>Check it:</strong> work out one row by hand (October, EOH: $402 ÷ 29 people = about $13.86, so it should say “Over”). How many rows are flagged?</p>
+<p>Copilot shows what it will add before it changes the sheet; read the formula, then accept it. (No Premium? Ask ChatGPT Edu to <em>write</em> the formula, and paste it into cell E2 yourself.) <strong>Check it:</strong> work out one row by hand (October, EOH: $402 ÷ 29 people = about $13.86, so it should say “Over”). How many rows are flagged? (Answer: 17 of 60. One row, November HMP, is exactly $12.00, so “more than $12” correctly leaves it out. Did Copilot treat it the same way?)</p>
 </section>
 <section id="quick-reflection" class="level4">
 <h4 class="anchored" data-anchor-id="quick-reflection">Quick Reflection</h4>
@@ -668,6 +668,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -680,10 +686,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

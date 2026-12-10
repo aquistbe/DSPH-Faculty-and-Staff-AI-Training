@@ -276,9 +276,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Moderate — Explain and fix a broken script</summary>
-<p><strong>Time</strong> ~18 min · <strong>Tools</strong> ChatGPT Edu + R (or Python)</p>
+<p><strong>Time</strong> ~18 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R (or Python)</p>
 <p><strong>Goal.</strong> Use AI to debug code you actually understand before trusting it.</p>
-<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 (CSV)</a>. Below are buggy scripts in R and Stata — pick your language. Each should count pedestrian-involved crashes but returns 0 (wrong column name, NAs not handled):</p>
+<p><strong>Setup.</strong> Download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 (CSV)</a>. Below are buggy scripts in R and Stata — pick your language. Each should count pedestrian-involved crashes but doesn’t: the R version stops with an error (wrong column name; R is case-sensitive), and the Stata version can give the wrong number (Stata treats missing values as larger than any number, so <code>&gt; 0</code> counts them):</p>
 <p><strong>R version:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>crashes <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"crashes.csv"</span>)</span>
@@ -289,9 +289,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span> <span class="kw">if</span> pedestrian &gt; 0   <span class="co">// variable name may differ; missings treated as large numbers</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Steps.</strong></p>
 <ol type="1">
-<li><p>Paste the script, the column names, and the wrong result into ChatGPT Edu:</p>
+<li><p>Paste the script, the column names, and the error or wrong result into Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat):</p>
 <blockquote class="blockquote">
-<p>This [R/Stata] script should count Philadelphia crashes involving a pedestrian, but it returns 0 (or the wrong number). Here are the script and the actual column names. Explain what’s wrong and show the <strong>minimal</strong> change — don’t rewrite the whole thing.</p>
+<p>This [R/Stata] script should count Philadelphia crashes involving a pedestrian, but it errors out (or gives the wrong number). Here are the script and the actual column names. Explain what’s wrong and show the <strong>minimal</strong> change — don’t rewrite the whole thing.</p>
 </blockquote></li>
 <li><p>Apply the fix (likely the correct field name + NA handling) and run it.</p></li>
 <li><p>Confirm the fix is actually correct:</p>
@@ -305,7 +305,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Stretch (optional).</strong> Ask AI to add a guard that warns if the pedestrian field contains unexpected values.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Refactor with a sanity check</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu + R or Python</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R or Python</p>
 <p><strong>Goal.</strong> Improve working code and add a test that would actually catch a mistake.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
@@ -324,14 +324,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="activity"><summary>Activity 3 · Moderate — Let the agent close the loop: Claude Code debugs the crash script</summary>
 <p><strong>Time</strong> ~15 min · <strong>Tools</strong> Claude Code</p>
 <p><strong>Goal.</strong> See what changes when the AI can actually run your code — Claude Code executes the buggy script, reads the real error and real column names itself, fixes it, and re-runs to confirm, with you reviewing every change before it’s applied.</p>
-<p><strong>Setup.</strong> Make a folder (e.g., <code>crash-debug/</code>) containing two files: the buggy script from Activity 1 saved as <code>count_ped.R</code>, and the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 CSV</a> saved as <code>crashes.csv</code>. Open a terminal in that folder and start Claude Code (<code>claude</code>). You’ll need R installed locally, plus a Claude Code license — it’s a consumer/PI-purchased tool, not Drexel-supported. First time? See <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>.</p>
+<p><strong>Setup.</strong> Make a folder (e.g., <code>crash-debug/</code>) containing two files: the buggy script from Activity 1 saved as <code>count_ped.R</code>, and the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 CSV</a> saved as <code>crashes.csv</code>. Open a terminal in that folder and start Claude Code (<code>claude</code>). You’ll need R installed locally, plus a paid Claude plan (personal or PI-purchased) for Claude Code — it’s a consumer tool, not Drexel-supported. First time? See <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Instead of pasting the script into a chat, point the agent at the real files and let it hit the real failure:</p>
 <blockquote class="blockquote">
-<p>Run count_ped.R in this folder. It should count pedestrian-involved crashes in crashes.csv but returns 0, which is wrong. Look at the actual column names in the CSV, figure out why the filter matches nothing, and propose a minimal fix. Show me the diff before you change anything.</p>
+<p>Run count_ped.R in this folder. It should count pedestrian-involved crashes in crashes.csv but it errors out instead. Look at the actual column names in the CSV, figure out why the filter fails, and propose a minimal fix. Show me the diff before you change anything.</p>
 </blockquote>
-<p>Watch what it does: it runs the script, sees the 0 (or an “object not found” error) itself, inspects the CSV header itself, and explains the mismatch — no copy-paste round-trip. Review the proposed diff and approve it only if you understand it.</p></li>
+<p>Watch what it does: it runs the script, sees the “object not found” error itself, inspects the CSV header itself, and explains the mismatch — no copy-paste round-trip. Review the proposed diff and approve it only if you understand it.</p></li>
 <li><p>Don’t take “it ran” as “it’s right.” Make the agent spot-check its own fix against the raw data:</p>
 <blockquote class="blockquote">
 <p>Now verify the fix independently: print the actual column names from crashes.csv, show the distinct values in the pedestrian column including NAs, and confirm the new count is consistent with a manual tally of that column.</p>
@@ -371,7 +371,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="useful-resources" class="level2">
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
-<li><a href="https://github.com/features/copilot">GitHub Copilot</a> — in-editor code assistance.</li>
+<li><a href="https://github.com/features/copilot">GitHub Copilot</a> — in-editor code assistance. (Not a Drexel-supported tool: Low Risk Data only.)</li>
 <li><a href="https://posit.co">Posit / RStudio</a> — R/Python environment with AI integrations.</li>
 <li><a href="https://code.visualstudio.com">Visual Studio Code</a> — editor with AI coding extensions.</li>
 </ul>
@@ -467,6 +467,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -479,10 +485,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

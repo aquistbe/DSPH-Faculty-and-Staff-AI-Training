@@ -28,13 +28,13 @@ Evaluation frameworks (e.g., CDC's) give structure; AI fills in drafts you refin
 <details class="activity"><summary>Activity 1 · Moderate — Draft a logic model</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Turn a program into a logic model with measurable indicators.
 
 **Setup.** Use this program description (or substitute your own):
 
-> **Roosevelt Boulevard Safety Corridor Initiative.** Philadelphia's Vision Zero program is piloting a 2-year pedestrian safety intervention along a 1.5-mile segment of Roosevelt Boulevard (US-1) between Adams Avenue and Cottman Avenue. The intervention includes automated speed cameras at 4 intersections, installation of 6 new pedestrian refuge islands, retiming of 8 pedestrian countdown signals to allow longer crossing times, a community outreach campaign in English, Spanish, and Vietnamese targeting residents within ¼ mile, and monthly police enforcement operations focused on failure-to-yield violations. The goal is a 30% reduction in pedestrian KSI (killed or seriously injured) crashes on the corridor within 2 years. The program is funded by a $2.1M federal Safe Streets grant with a $400K city match.
+> **Roosevelt Boulevard Safety Corridor Initiative (fictional program, made up for practice).** Philadelphia's Vision Zero program is piloting a 2-year pedestrian safety intervention along a 1.5-mile segment of Roosevelt Boulevard (US-1) between Adams Avenue and Cottman Avenue. The intervention includes automated speed cameras at 4 intersections, installation of 6 new pedestrian refuge islands, retiming of 8 pedestrian countdown signals to allow longer crossing times, a community outreach campaign in English, Spanish, and Vietnamese targeting residents within ¼ mile, and monthly police enforcement operations focused on failure-to-yield violations. The goal is a 30% reduction in pedestrian KSI (killed or seriously injured) crashes on the corridor within 2 years. The program is funded by a $2.1M federal Safe Streets grant with a $400K city match.
 
 **Steps.**
 
@@ -64,11 +64,11 @@ Evaluation frameworks (e.g., CDC's) give structure; AI fills in drafts you refin
 <details class="activity"><summary>Activity 2 · Moderate — Outline an evaluation plan</summary>
 ```
 
-**Time** ~13 min · **Tools** ChatGPT Edu + the CDC evaluation framework
+**Time** ~13 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + the CDC evaluation framework
 
 **Goal.** Structure a plan against a recognized standard.
 
-**Setup.** Your logic model from Activity 1 (the Roosevelt Boulevard Safety Corridor Initiative) and the [CDC Framework for Program Evaluation](https://www.cdc.gov/evaluation/framework/index.html) steps (engage stakeholders, describe the program, focus the evaluation design, gather credible evidence, justify conclusions, ensure use and share lessons).
+**Setup.** Your logic model from Activity 1 (the Roosevelt Boulevard Safety Corridor Initiative) and the six steps of the [CDC Program Evaluation Framework](https://www.cdc.gov/evaluation/php/evaluation-framework/index.html) (2024 update): assess context, describe the program, focus the evaluation questions and design, gather credible evidence, generate and support conclusions, and act on findings.
 
 **Steps.**
 
@@ -98,15 +98,15 @@ Evaluation frameworks (e.g., CDC's) give structure; AI fills in drafts you refin
 <details class="activity"><summary>Activity 3 · Moderate — Pressure-test indicators against real data with Claude Code</summary>
 ```
 
-**Time** ~25 min · **Tools** Claude Code
+**Time** ~25 min · **Tools** Claude Code (consumer/PI-purchased — Low Risk Data only). New to it? See [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
-**Goal.** Turn Activity 1's abstract "can I measure this?" question into a concrete test — have Claude Code write a script that actually tries to compute each candidate indicator from a real (fabricated) monitoring dataset.
+**Goal.** Turn Activity 1's abstract "can I measure this?" question into a concrete test — have Claude Code write a script that actually tries to compute each candidate indicator from a fabricated monitoring dataset.
 
 > **Data reminder.** Claude Code is a consumer/PI-purchased tool approved for **Low Risk Data only** — use only the fabricated data below, never real program or participant data.
 
 **Setup.** You'll need the 5 candidate indicators from Activity 1 and this program description:
 
-> **Roosevelt Boulevard Safety Corridor Initiative.** Philadelphia's Vision Zero program is piloting a 2-year pedestrian safety intervention along a 1.5-mile segment of Roosevelt Boulevard (US-1) between Adams Avenue and Cottman Avenue. The intervention includes automated speed cameras at 4 intersections, installation of 6 new pedestrian refuge islands, retiming of 8 pedestrian countdown signals to allow longer crossing times, a community outreach campaign in English, Spanish, and Vietnamese targeting residents within ¼ mile, and monthly police enforcement operations focused on failure-to-yield violations. The goal is a 30% reduction in pedestrian KSI (killed or seriously injured) crashes on the corridor within 2 years. The program is funded by a $2.1M federal Safe Streets grant with a $400K city match.
+> **Roosevelt Boulevard Safety Corridor Initiative (fictional program, made up for practice).** Philadelphia's Vision Zero program is piloting a 2-year pedestrian safety intervention along a 1.5-mile segment of Roosevelt Boulevard (US-1) between Adams Avenue and Cottman Avenue. The intervention includes automated speed cameras at 4 intersections, installation of 6 new pedestrian refuge islands, retiming of 8 pedestrian countdown signals to allow longer crossing times, a community outreach campaign in English, Spanish, and Vietnamese targeting residents within ¼ mile, and monthly police enforcement operations focused on failure-to-yield violations. The goal is a 30% reduction in pedestrian KSI (killed or seriously injured) crashes on the corridor within 2 years. The program is funded by a $2.1M federal Safe Streets grant with a $400K city match.
 
 In a working folder, save this fabricated monitoring sample as `corridor_monitoring.csv`:
 
@@ -136,7 +136,7 @@ month,crash_count,ksi_count,speed_camera_citations,outreach_events,avg_survey_sa
 
 **Expected result.** A script plus a three-way verdict on each indicator — computed values for the ones that work (e.g., KSI trend from `ksi_count`), named missing fields for the ones that don't (e.g., anything needing pedestrian volume or ¼-mile resident reach), and required definitions for the ambiguous ones — and a revised indicator list you've actually pressure-tested.
 
-**Check your work.** Compare with Activity 1: did ChatGPT's abstract "yes, measurable" judgment survive contact with actual fields? An indicator that fails against 6 rows of representative data will fail against 24 months of real data in a funded evaluation plan.
+**Check your work.** Compare with Activity 1: did the chat tool's abstract "yes, measurable" judgment survive contact with actual fields? An indicator that fails against 6 rows of representative data will fail against 24 months of real data in a funded evaluation plan.
 
 **Common pitfalls.** Claude Code may "helpfully" compute a proxy when the real field is missing (e.g., using citations as a stand-in for speeding rates) without flagging the substitution — make it label every proxy explicitly. And a computable number isn't automatically a valid indicator: `avg_survey_safety_score` computes fine while measuring nothing until the survey is defined.
 
@@ -166,8 +166,8 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [CDC Program Evaluation Framework](https://www.cdc.gov/evaluation/) — the standard PH evaluation framework.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [CDC Program Evaluation Framework](https://www.cdc.gov/evaluation/php/evaluation-framework/index.html) — the standard public health evaluation framework (updated 2024).
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 
 ---
 
@@ -179,7 +179,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ::: {.callout-warning}
 ## Data rules
-Use **non-sensitive** program details; participant data requires an approved tool. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Use **non-sensitive** program details for practice. Real participant data goes only into Copilot Premium, with the PI's approval and within the IRB protocol — never ChatGPT Edu if it includes PHI or other restricted data, and never a consumer tool. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

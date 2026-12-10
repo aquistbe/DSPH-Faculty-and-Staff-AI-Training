@@ -12,15 +12,15 @@ title: "Collaborating on Projects"
 
 ## What you'll be able to do
 
-- Set up a shared ChatGPT Edu **Project** (files, instructions, chats) for a team
-- Build a **custom GPT** your team reuses
+- Set up one shared AI context (files, instructions, chats) for a team
+- Build a reusable **agent** (Copilot Premium) or **plugin** (ChatGPT Edu) your team shares
 - Apply data, consent, and access rules to shared AI use
 
 ## Overview
 
-A shared **Project** in ChatGPT Edu gives a team one place for related chats, files, and instructions, so everyone works from the same context and a colleague can pick up where you left off. **Custom GPTs** turn a good prompt into a reusable team tool, and a **shared prompt library** spreads what works. This is the self-paced companion to [Core 3 · Reusable Assistants](../workshop3.qmd); do that session for the live, hands-on version.
+A team works best from one shared context: the same files, the same instructions, and chats a colleague can pick up where you left off. In **Copilot Premium** (the main tool for faculty and staff), that's a shared **agent** plus a shared OneDrive or Teams folder. In **ChatGPT Edu**, it's a shared **Project**, and a **plugin** turns a good prompt into a reusable team tool (plugins replaced custom GPTs, which OpenAI has retired). A **shared prompt library** spreads what works. This is the self-paced companion to [Core 3 · Set It Up Once](../workshop3.qmd); do that session for the live, hands-on version.
 
-Shared use raises new questions: whose data is this, who agreed to it, and who has access. Keep sharing **inside Drexel** ("Only those invited"), keep PHI and sensitive or identifiable data out of shared files, and match the tool to Drexel's data classification.
+Shared use raises new questions: whose data is this, who agreed to it, and who has access. Keep sharing **inside Drexel** ("Only those invited"), keep PHI and sensitive or identifiable data out of shared files, and match the tool to Drexel's data classification: Copilot can hold anything you could store in your Drexel OneDrive, but ChatGPT Edu can't take PHI, restricted data, or FERPA-protected student records.
 
 ## Practice activities
 
@@ -28,11 +28,11 @@ Shared use raises new questions: whose data is this, who agreed to it, and who h
 <details class="activity"><summary>Activity 1 · Moderate — Build and share a Project</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu
+**Time** ~18 min · **Tools** ChatGPT Edu (shared Projects are a ChatGPT Edu feature)
 
 **Goal.** Create a shared team workspace a colleague can step into.
 
-**Setup.** A real team effort (a brief, a report, an onboarding guide). Use non-sensitive or approved files only.
+**Setup.** A real team effort (a brief, a report, an onboarding guide). Use non-sensitive files only: ChatGPT Edu can't take PHI, restricted data, or FERPA-protected student records. **Copilot Premium route:** put the files in a shared OneDrive or Teams folder and build a shared agent from them (Activity 2) — that's the route for work that's too sensitive for ChatGPT Edu.
 
 **Steps.**
 
@@ -48,7 +48,7 @@ Shared use raises new questions: whose data is this, who agreed to it, and who h
 
 **Check your work.** Does the partner get your files and instructions without re-pasting anything?
 
-**Common pitfalls.** Use **“Only those invited,”** never “Anyone with a link,” for Drexel work. No PHI or sensitive data in shared files. Keep sharing inside Drexel.
+**Common pitfalls.** Use **“Only those invited,”** never “Anyone with a link,” for Drexel work. No PHI, student records, or other sensitive data in a ChatGPT Edu Project. Keep sharing inside Drexel.
 
 **Stretch (optional).** Add a second reference file and watch how the project's answers change.
 
@@ -57,10 +57,10 @@ Shared use raises new questions: whose data is this, who agreed to it, and who h
 ```
 
 ```{=html}
-<details class="activity"><summary>Activity 2 · Moderate — Build a reusable custom GPT</summary>
+<details class="activity"><summary>Activity 2 · Moderate — Build a reusable team agent</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? a ChatGPT Edu plugin)
 
 **Goal.** Turn a repeated team task into a shared tool.
 
@@ -68,19 +68,19 @@ Shared use raises new questions: whose data is this, who agreed to it, and who h
 
 **Steps.**
 
-1. Create a **custom GPT** with clear instructions:
+1. Create an **agent** in Copilot Premium (**Agents → New agent → Configure**). No Premium? Make a **plugin** in ChatGPT Edu (start a new chat, type `@`, choose **Plugin Creator**). [Core 3](../workshop3.qmd) shows both step by step. Give it clear instructions:
 
    > You are a [role] for the DSPH [team]. When given [input], always produce [output] in this format: [structure]. Use a [tone] tone. If key information is missing, ask for it first. Never include sensitive or identifying data.
 
-2. Optionally add an **approved** reference file (a style guide or template). Test with two different inputs; refine where it drifts.
+2. Optionally add a reference file under **Knowledge** (a style guide or template). Test with two different inputs; refine where it drifts.
 
-3. Note how to share it **inside your Drexel workspace** — and don't share outside Drexel.
+3. Share it with your team **inside Drexel** (in Copilot, **Share** from the agent; in ChatGPT Edu, share the plugin in the Drexel workspace). New agents and plugins are private until you share them.
 
-**Expected result.** A working custom GPT your team can reuse.
+**Expected result.** A working agent or plugin your team can reuse.
 
 **Check your work.** Does it hold the format and tone across two very different inputs?
 
-**Common pitfalls.** Don't add PHI, sensitive PII, or confidential material to GPT files. Share inside Drexel only.
+**Common pitfalls.** Everyone you share an agent or plugin with can see what its reference files contain. Don't add PHI, student records, sensitive PII, or confidential material unless every person who'll use it is allowed to see that data — and never in a ChatGPT Edu plugin. Share inside Drexel only.
 
 **Stretch (optional).** Start a shared prompt library with 2–3 entries (title, prompt with placeholders, "use when").
 
@@ -96,7 +96,7 @@ Shared use raises new questions: whose data is this, who agreed to it, and who h
 
 **Goal.** Build the same "step in without re-explaining" team context as Activity 1 — but as a shared *folder* that Cowork reads and writes directly, instead of files uploaded into a chat.
 
-**Setup.** **Data classification first, and this one is stricter than Activities 1–2:** Claude and Claude Cowork are consumer/PI-purchased tools, *not* Drexel-supported, and are approved for **Low Risk Data only** unless separately approved (see the Tools page). ChatGPT Edu is the Drexel-supported tool cleared for higher-risk data — so for this activity, use **only fabricated, publicly shareable content**. Create a test folder in a synced OneDrive or Google Drive location (e.g., `Cowork-Test`) containing two small files you write yourself: `team-brief.md` (a one-paragraph fictional project brief, e.g., a made-up community walking-program pilot) and `style-guide.md` (3–4 bullets: plain language, bullets plus a one-line bottom line, flag decisions for a human). Add an empty `templates` subfolder.
+**Setup.** **Data classification first, and this one is stricter than Activities 1–2:** Claude and Claude Cowork are consumer/PI-purchased tools, *not* Drexel-supported, and are approved for **Low Risk Data only** unless separately approved (see the Tools page). So for this activity, use **only fabricated, publicly shareable content**. Create a test folder in a synced OneDrive or Google Drive location (e.g., `Cowork-Test`) containing two small files you write yourself: `team-brief.md` (a one-paragraph fictional project brief, e.g., a made-up community walking-program pilot) and `style-guide.md` (3–4 bullets: plain language, bullets plus a one-line bottom line, flag decisions for a human). Add an empty `templates` subfolder.
 
 **Steps.**
 
@@ -106,17 +106,17 @@ Shared use raises new questions: whose data is this, who agreed to it, and who h
 
 2. Ask for a draft that requires **both files together** — the brief for content, the style guide for voice:
 
-   > Using the team brief and following the style guide, draft a one-page project update for this month. Save it as a new file called project-update-july.md in the templates subfolder.
+   > Using the team brief and following the style guide, draft a one-page project update for this month. Save it as a new file called project-update.md in the templates subfolder.
 
 3. Open the new file **in the folder itself** (Finder/Explorer or OneDrive/Drive) — not in the chat. Then edit `style-guide.md` yourself (add a rule like "always end with 'Questions? Contact the project lead.'"), and ask Cowork to revise the update. Notice it picks up your change from the folder.
 
 **Expected result.** A shared folder where the context *lives in the files*: any teammate who connects Cowork to the same synced folder gets the identical brief, style guide, and outputs automatically — no re-uploading, no invitation to a chat workspace — and Cowork's drafts land as real files the whole team can open in Word, Drive, or anything else.
 
-**Check your work.** Did the draft clearly use both files (brief content, style-guide voice)? Does `project-update-july.md` exist in the folder outside of any chat? Could a colleague on the shared folder open Cowork tomorrow and pick up exactly where you left off?
+**Check your work.** Did the draft clearly use both files (brief content, style-guide voice)? Does `project-update.md` exist in the folder outside of any chat? Could a colleague on the shared folder open Cowork tomorrow and pick up exactly where you left off?
 
-**Common pitfalls.** The big one: **do not put real Drexel work in this folder unless it is Low Risk Data** — for anything beyond that (student records, research data, anything sensitive), your team should default to ChatGPT Edu Projects, the Drexel-supported route. Also: Cowork can *modify and create* files in the connected folder, which is the point — but it means everyone on the shared folder sees its edits, so use a dedicated test/project folder, not your whole Drive. And remember the folder's own sharing settings (who's on the OneDrive/Drive share) now control who gets the AI context — check them the way you checked "Only those invited" in Activity 1.
+**Common pitfalls.** The big one: **do not put real Drexel work in this folder unless it is Low Risk Data** — for anything beyond that (student records, research data, anything sensitive), use the Drexel-supported route: a Copilot Premium agent with files in a shared OneDrive or Teams folder, within your IRB, data use agreement, and sponsor terms. (ChatGPT Edu is not the place for PHI, restricted data, or FERPA-protected student records.) Also: Cowork can *modify and create* files in the connected folder, which is the point — but it means everyone on the shared folder sees its edits, so use a dedicated test/project folder, not your whole Drive. And remember the folder's own sharing settings (who's on the OneDrive/Drive share) now control who gets the AI context — check them the way you checked "Only those invited" in Activity 1.
 
-**Stretch (optional).** Drop a real (non-sensitive, public) template into `templates` and ask Cowork to fill it out from the brief — then compare the experience with Activity 1: same goal, but folder-native with direct file read/write versus files uploaded into a Project's chat. Jot one sentence on which model fits which of your team's tasks.
+**Stretch (optional).** Drop a real (non-sensitive, public) template into `templates` and ask Cowork to fill it out from the brief — then compare the experience with Activities 1–2: same goal, but folder-native with direct file read/write versus files uploaded into a Project or agent. Jot one sentence on which model fits which of your team's tasks.
 
 ```{=html}
 </details>
@@ -128,7 +128,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions":[{"q":"A shared Project gives a team…","options":["One context (files, instructions, chats) everyone shares","A private chatbot","A spreadsheet","Nothing new"],"answer":0,"explain":"A Project holds the team's shared chats, files, and instructions in one place."},{"q":"When sharing Drexel work, you should choose…","options":["\"Only those invited\"","\"Anyone with a link\"","Public","Email it to everyone"],"answer":0,"explain":"Invite-only sharing is the right choice for Drexel content."},{"q":"What stays out of shared Project and custom-GPT files?","options":["PHI and sensitive or identifiable data","Templates","Style guides","Public reports"],"answer":0,"explain":"Keep protected and identifiable data out of shared AI files."}]}
+{"questions":[{"q":"A shared Project gives a team…","options":["One context (files, instructions, chats) everyone shares","A private chatbot","A spreadsheet","Nothing new"],"answer":0,"explain":"A Project holds the team's shared chats, files, and instructions in one place."},{"q":"When sharing Drexel work, you should choose…","options":["\"Only those invited\"","\"Anyone with a link\"","Public","Email it to everyone"],"answer":0,"explain":"Invite-only sharing is the right choice for Drexel content."},{"q":"What stays out of the reference files of a team agent, plugin, or Project?","options":["PHI and sensitive or identifiable data","Templates","Style guides","Public reports"],"answer":0,"explain":"Keep protected and identifiable data out of shared AI files."}]}
 </script>
 </div>
 
@@ -138,24 +138,24 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 - [**Introducing Workspace Agents in ChatGPT (OpenAI)**](https://openai.com/index/introducing-workspace-agents-in-chatgpt/) — where shared, team-oriented AI features are heading.
 - [**Interaction Models: A Scalable Approach to Human-AI Collaboration**](https://thinkingmachines.ai/blog/interaction-models/) — how to structure people-plus-AI work.
-- [**CoPaper.AI — Your AI Research Co-Author**](https://www.copaper.ai/landing) — AI as a collaborator on shared writing.
+- [**CoPaper.AI — Your AI Research Co-Author**](https://www.copaper.ai/landing) — AI as a collaborator on shared writing. (A consumer tool: Low Risk Data only.)
 
 ## Useful resources
 
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with the data rules.
-- [Core 3 · Reusable Assistants](../workshop3.qmd) — the live session this builds on.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool).
+- [Core 3 · Set It Up Once](../workshop3.qmd) — the live session this builds on.
 
 ---
 
 ## Navigate
 
-**Next in this track:** [Manuscript Preparation & Peer Review](manuscript-peer-review.qmd)
+**Next in this track:** [Grant Administration with AI](grant-administration.qmd)
 
 **Related topics:** [Creating & Using Skills](creating-skills.qmd) · [Context Engineering](context-engineering.qmd)
 
 ::: {.callout-warning}
 ## Data rules
-Keep sharing **inside Drexel** and keep PHI or sensitive/identifiable data out of shared Projects and custom-GPT files. Match the tool to Drexel's data classification. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Keep sharing **inside Drexel** and keep PHI or sensitive/identifiable data out of shared agents, plugins, and Projects unless everyone with access may see it. ChatGPT Edu: no PHI, restricted data, or FERPA-protected student records. Match the tool to Drexel's data classification. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

@@ -1,30 +1,37 @@
 # DSPH Faculty & Staff AI Training
 
-Source for the **AI Workshops for DSPH** website — a hands-on workshop series introducing AI tools to staff and faculty at the Dornsife School of Public Health, Drexel University.
+Source for the **AI Workshops for DSPH** website — a hands-on workshop series introducing AI tools to faculty, staff, and graduate students at the Dornsife School of Public Health, Drexel University.
 
 **Live site:** https://aquistbe.github.io/DSPH-Faculty-and-Staff-AI-Training/
 
 ## About the series
 
-Short, hands-on, one-hour workshops. Each is a brief overview followed by activities that fit in the hour. Sessions are recorded and shared afterward. One general track for administrative staff, research staff, and faculty; specialized research-coding sessions and additional topics follow later.
+Short, hands-on, one-hour workshops on Zoom for faculty, staff (administrative and research), and graduate students. Each is a brief overview followed by activities that fit in the hour.
 
-| # | Workshop | Date |
-|---|----------|------|
-| 1 | Foundations & Capabilities | June 29, 2026 |
-| 2 | Workflow Enhancement | July 7, 2026 |
-| 3 | Collaboration on Projects | July 14, 2026 |
-| 4 | Documents & Visuals (Adobe) | Fall 2026 (TBD) |
+- **Four core sessions** run in the fall and repeat in winter quarter: Core 1 · Foundations & Capabilities, Core 2 · Workflow Enhancement, Core 3 · Set It Up Once, Core 4 · Verify, Disclose, Decide.
+- **Electives**, offered once a year by demand: Documents & Visuals (Adobe), AI for Curriculum Development, and How I Use AI: Building This Course.
+- **Self-paced tracks**: 46 topics across seven tracks, plus learning paths by role.
 
-The series repeats in fall. Focus is on Drexel-provided tools: **Microsoft 365 Copilot Premium** (main tool; opt-in, faculty and staff), **ChatGPT Edu** (second tool; main tool for students), **Microsoft Copilot Chat with Enterprise Data Protection**, **Zoom AI Companion**, and **Adobe AI tools**, with Drexel data-classification guidance throughout.
+Dates are on the site's home page. The focus is on Drexel-provided tools: **Microsoft 365 Copilot Premium** (main tool; free opt-in for faculty and professional staff), **ChatGPT Edu** (second tool; main tool for students), **Microsoft Copilot Chat with Enterprise Data Protection**, **Zoom AI Companion**, and **Adobe AI tools**, with Drexel data-classification guidance throughout.
 
 ## How it's built
 
 The site is built with [Quarto](https://quarto.org). Content lives in plain-text `.qmd` files; Quarto renders them to HTML in `docs/`, which GitHub Pages serves.
 
-- `index.qmd` — home (overview, schedule, data-privacy)
-- `workshop1.qmd` … `workshop4.qmd` — individual sessions
+- `index.qmd` — home (overview, schedule, data privacy)
+- `workshop1.qmd` — Core 1 · Foundations & Capabilities
+- `workshop2.qmd` — Core 2 · Workflow Enhancement
+- `workshop3.qmd` — Core 3 · Set It Up Once
+- `workshop5.qmd` — Core 4 · Verify, Disclose, Decide
+- `workshop4.qmd` — Elective · Documents & Visuals (Adobe)
+- `workshop6.qmd` — Elective · AI for Curriculum Development
+- `how-i-use-ai.qmd` — Elective · How I Use AI: Building This Course
+- `tracks.qmd` and `tracks/` — self-paced tracks and topics
+- `paths.qmd` — learning paths by role
 - `tools.qmd` — Drexel-approved tools and data rules
+- `copilot-features.qmd` — a tour of Copilot Premium's features
 - `resources.qmd` — guides and further learning
+- `slides/`, `demo-materials/`, `instructor-guides/` — session slides, fictional demo files, and facilitator notes
 - `_quarto.yml` — site config (navigation, theme)
 - `styles.css` — Drexel-themed styling
 - `docs/` — rendered output served by GitHub Pages

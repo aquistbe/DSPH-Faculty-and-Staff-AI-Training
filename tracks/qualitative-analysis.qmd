@@ -20,7 +20,7 @@ title: "Qualitative Data Analysis"
 
 AI can suggest codes, group themes, and summarize patterns in interview or open-text data quickly. But qualitative scholars warn that outsourcing interpretation strips out the reflexivity that gives the method its meaning. Use AI to **assist** your reading, not replace it.
 
-Transcripts are often sensitive. De-identify them and use an approved tool — confidentiality comes first.
+Transcripts are often sensitive. De-identify them, get the PI's approval, stay within the IRB protocol, and use **Copilot Premium** — not ChatGPT Edu, which doesn't allow PHI or other restricted data, and never a consumer tool. Confidentiality comes first.
 
 ## Practice activities
 
@@ -28,7 +28,7 @@ Transcripts are often sensitive. De-identify them and use an approved tool — c
 <details class="activity"><summary>Activity 1 · Moderate — Draft a codebook from open-text</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu (approved tool for this content)
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu — fine here because these comments are public or made up)
 
 **Goal.** Build a codebook from qualitative responses while keeping your interpretation central.
 
@@ -52,7 +52,7 @@ Transcripts are often sensitive. De-identify them and use an approved tool — c
 
 **Check your work.** Do the codes capture what respondents *meant*, or just what was easy to label? Adjust accordingly.
 
-**Common pitfalls.** AI flattens nuance and imposes its own frame — treat it as a first pass, not the analysis. De-identify any real transcripts and use an approved tool.
+**Common pitfalls.** AI flattens nuance and imposes its own frame — treat it as a first pass, not the analysis. Real transcripts: de-identify them and use Copilot Premium, with the PI's approval.
 
 **Stretch (optional).** Ask AI to surface a theme across codes, then find a quote that complicates that theme.
 
@@ -64,7 +64,7 @@ Transcripts are often sensitive. De-identify them and use an approved tool — c
 <details class="activity"><summary>Activity 2 · Moderate — Code a new batch and check agreement</summary>
 ```
 
-**Time** ~13 min · **Tools** ChatGPT Edu
+**Time** ~13 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Apply the codebook and check reliability against your own coding.
 
@@ -100,7 +100,7 @@ Transcripts are often sensitive. De-identify them and use an approved tool — c
 <details class="activity"><summary>Activity 3 · Moderate — Apply Your Codebook Across Multiple Files with Claude Cowork</summary>
 ```
 
-**Time** ~20 min · **Tools** Claude Cowork
+**Time** ~20 min · **Tools** Claude Cowork (Anthropic's desktop agent, not Microsoft's Copilot Cowork; consumer/PI-purchased — not Drexel-supported; **Low Risk Data only**)
 
 **Goal.** Apply the codebook you built in Activities 1–2 consistently across both batches of walkability comments stored as separate files — the way real qualitative data actually arrives — while keeping every interpretive decision yourself.
 
@@ -122,7 +122,7 @@ Transcripts are often sensitive. De-identify them and use an approved tool — c
 
 **Check your work.** Compare Cowork's codes against your own on your sample — do you agree at least most of the time, and can you articulate why where you don't? Every low-confidence comment gets read and coded by you personally; never accept a flagged item on the tool's rationale alone.
 
-**Common pitfalls.** Treating the combined table as finished coding — it's a draft that you adjudicate, exactly as in Activities 1 and 2. And the data warning matters more here, not less: this workflow is fine because these comments are fabricated and non-sensitive, but Claude and Claude Cowork are not Drexel-supported and are approved for Low Risk Data only. Connecting a folder of real interview transcripts to Cowork would hand sensitive data to an uncleared tool — real transcripts must be de-identified and analyzed in an approved, Drexel-cleared tool, full stop.
+**Common pitfalls.** Treating the combined table as finished coding — it's a draft that you adjudicate, exactly as in Activities 1 and 2. And the data warning matters more here, not less: this workflow is fine because these comments are fabricated and non-sensitive, but Claude and Claude Cowork are not Drexel-supported and are approved for Low Risk Data only. Connecting a folder of real interview transcripts to Cowork would hand sensitive data to an uncleared tool — real transcripts must be de-identified and analyzed in Copilot Premium (with the PI's approval), full stop.
 
 **Stretch (optional).** Add a `batch3.txt` with five new comments you write yourself, rerun the same prompt, and see whether the codebook holds up or a comment surfaces the need for a new code — your call to make.
 
@@ -137,7 +137,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "The main critique of AI in reflexive qualitative work is that it…", "options": ["Removes the researcher's interpretive engagement", "Is too slow", "Costs too much", "Can't read text"], "answer": 0, "explain": "Critics argue AI strips the reflexivity central to the method (see Jowsey et al.)."}, {"q": "Interview transcripts should be…", "options": ["De-identified and used in an approved tool", "Pasted into any chatbot", "Shared publicly", "Ignored"], "answer": 0, "explain": "Confidentiality requires de-identification and an approved tool."}, {"q": "The best role for AI here is to…", "options": ["Assist your reading, not replace it", "Make all decisions", "Write the paper", "Pick the sample"], "answer": 0, "explain": "AI assists; interpretation stays with the researcher."}]}
+{"questions": [{"q": "The main critique of AI in reflexive qualitative work is that it…", "options": ["Removes the researcher's interpretive engagement", "Is too slow", "Costs too much", "Can't read text"], "answer": 0, "explain": "Critics argue AI strips the reflexivity central to the method (see Jowsey et al.)."}, {"q": "Interview transcripts should be…", "options": ["De-identified and used in an approved tool", "Pasted into any chatbot", "Shared publicly", "Ignored"], "answer": 0, "explain": "Confidentiality requires de-identification and an approved tool — Copilot Premium, with the PI's approval."}, {"q": "The best role for AI here is to…", "options": ["Assist your reading, not replace it", "Make all decisions", "Write the paper", "Pick the sample"], "answer": 0, "explain": "AI assists; interpretation stays with the researcher."}]}
 </script>
 </div>
 
@@ -150,7 +150,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 - [Dedoose](https://www.dedoose.com) — qualitative analysis platform (check data rules before use).
 - [NVivo](https://lumivero.com/products/nvivo/) — qualitative analysis software.
 
@@ -158,13 +158,13 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Navigate
 
-**Next in this track:** [Image Generation & Annotation](image-generation-annotation.qmd)
+**Next in this track:** [Data Analysis Advanced](data-analysis-advanced.qmd)
 
 **Related topics:** [AI Bias & Health Equity Audit](bias-equity-audit.qmd) · [Science Communication & Plain-Language Translation](science-communication.qmd)
 
 ::: {.callout-warning}
 ## Data rules
-De-identify transcripts and use an **approved** tool; qualitative data is frequently sensitive. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools). **Study data is stricter:** never in commercial/consumer AI tools, and even aggregate or de-identified study data needs the PI's approval and must respect the IRB protocol, DUA, and the data's terms of use — see the Research Data callout on [Tools & Access](../tools.qmd).
+De-identify transcripts and use **Copilot Premium** (not ChatGPT Edu or a consumer tool); qualitative data is frequently sensitive. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools). **Study data is stricter:** never in commercial/consumer AI tools, and even aggregate or de-identified study data needs the PI's approval and must respect the IRB protocol, DUA, and the data's terms of use — see the Research Data callout on [Tools & Access](../tools.qmd).
 :::
 
 {{< include /_feedback-track.qmd >}}

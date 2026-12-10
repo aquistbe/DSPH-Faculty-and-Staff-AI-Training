@@ -242,7 +242,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Novice — Draft your course AI policy</summary>
-<p><strong>Time</strong> ~18 min · <strong>Tools</strong> ChatGPT Edu</p>
+<p><strong>Time</strong> ~18 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)</p>
 <p><strong>Goal.</strong> Produce a syllabus-ready AI policy tailored to your course.</p>
 <p><strong>Setup.</strong> Use this sample course, or substitute your own:</p>
 <blockquote class="blockquote">
@@ -266,7 +266,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Draft a short FAQ (3–4 questions) anticipating the student questions you’ll get in the first week.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Novice — Stress-test and compare policies</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)</p>
 <p><strong>Goal.</strong> Find the ambiguities in your policy before your students run into them.</p>
 <p><strong>Setup.</strong> Your draft policy from Activity 1.</p>
 <p><strong>Steps.</strong></p>
@@ -310,7 +310,7 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><a href="https://drexel.edu/studentlife/community-standards/code-of-conduct/">Drexel Academic Integrity Policy</a> — institutional framework.</li>
 <li><a href="https://drexel.edu/teaching-and-learning/resources/teaching-tech/GAI-and-teaching/">Generative AI and Teaching (Drexel Teaching and Learning Center)</a> — Drexel’s central guidance (updated July 2026): course-level policies with clear rationale; instructor autonomy. No final university-wide policy has been published as of this writing — check this page for the current version.</li>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).</li>
 <li><a href="../tracks/ai-in-your-coursework.html">AI in Your Coursework</a> — the student-facing mirror of this page: how students read course AI policies, disclose their use, and ask when a policy is silent.</li>
 <li><a href="../tracks/grant-proposal-development.html">Grant &amp; Proposal Development</a> and <a href="../tracks/manuscript-peer-review.html">Manuscript Preparation &amp; Peer Review</a> — real funder and journal AI-disclosure policies (NIH, NSF, ICMJE, COPE) as concrete examples of specific, enforceable AI-use rules.</li>
 </ul>
@@ -406,6 +406,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -418,10 +424,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

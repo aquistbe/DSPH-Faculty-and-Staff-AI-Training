@@ -33,7 +33,7 @@ Before you hand something to AI, ask: **Reversible?** (could I undo a wrong resu
 <details class="activity"><summary>Activity 1 · Moderate — Map where AI needs scrutiny</summary>
 ```
 
-**Time** ~18 min · **Tools** a doc or paper + ChatGPT Edu
+**Time** ~18 min · **Tools** a doc or paper + Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Build a personal map of where to lean on AI and where to scrutinize it closely.
 
@@ -67,7 +67,7 @@ Before you hand something to AI, ask: **Reversible?** (could I undo a wrong resu
 <details class="activity"><summary>Activity 2 · Moderate — Do it yourself first, then compare</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (no Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Use AI in a way that sharpens your skill instead of eroding it.
 
@@ -113,7 +113,8 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 - [**How to Outsource Everything to AI and Get Dumb**](https://ruben.substack.com/p/how-to-rot-your-brain-with-ai) — the cognitive-offloading risk, bluntly put.
 - [**Judgment Is the Skill That Matters Most in the AI Era**](https://dev.jimgrey.net/2026/05/27/judgment-is-the-skill-that-matters-most-in-the-ai-era/) — why your judgment is the real differentiator.
-- [**Mastering the Data Science Human Skills AI Can't Touch**](https://aitransformer.online/data-science-human-skills-ai-cant-touch/) — the human skills worth keeping sharp.
+- [**AI Can Write Code. It Still Can't Think Like a Data Scientist (UVA School of Data Science)**](https://datascience.virginia.edu/news/ai-going-take-my-data-science-job) — a data science student on what an AI coding assistant missed, and the judgment people still have to supply.
+- [**AI, Humans, and Data Science: Optimizing Roles Across Workflows and the Workforce (Timpone & Yang, arXiv 2025)**](https://arxiv.org/abs/2507.11597) — a research paper on which data-science tasks to hand to AI and which to keep, and why push-button analysis is risky.
 - [**The Displacement of Cognitive Labor and What Comes After**](https://sahajgarg.github.io/blog/cognitive-labor/) — the bigger picture on what we hand off.
 
 ## Useful resources

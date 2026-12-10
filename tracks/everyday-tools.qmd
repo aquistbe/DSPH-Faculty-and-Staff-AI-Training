@@ -10,7 +10,7 @@ Self-paced track · 3 topics · novice
 
 AI features already built into the tools you use every day at Drexel: Outlook, Zoom, and Acrobat. You don't need a new account or a new app. Each topic shows what the feature does, how to check its output, and when to leave it off. Every page assumes you've done **[Core 1](../workshop1.qmd)** (prompting and the Drexel data rules).
 
-These tools carry different Drexel data classifications. Copilot Premium (opt-in, faculty and staff) is approved for protected health information when used per University policy, and Copilot Chat signed in with your Drexel account for High Risk Data. Zoom AI Companion is High Risk only when the meeting is not recorded or transcribed. Acrobat AI Assistant is Moderate Risk. Each page explains what that means for real work.
+These tools carry different Drexel data classifications. Copilot (Copilot Premium, the opt-in for faculty and staff, or Copilot Chat signed in with your Drexel account) is covered by Drexel's enterprise agreement with Microsoft: anything you can store in your Drexel OneDrive can go into it, including protected health information and student records. IRB protocols, data use agreements, and sponsor terms still apply, and include only what the task needs. Zoom AI Companion is High Risk only when the meeting is not recorded or transcribed. Acrobat AI Assistant is Moderate Risk. Each page explains what that means for real work.
 
 ## Difficulty levels
 

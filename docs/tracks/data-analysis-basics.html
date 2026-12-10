@@ -241,12 +241,12 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Novice — Interview a dataset (Philadelphia crashes)</summary>
-<p><strong>Time</strong> ~20 min · <strong>Tools</strong> ChatGPT Edu + a web browser</p>
+<p><strong>Time</strong> ~20 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + a web browser</p>
 <p><strong>Goal.</strong> Get oriented to a real public dataset and pull a first answer you can check.</p>
-<p><strong>Setup.</strong> Open the <a href="https://opendataphilly.org/datasets/crashes/">Philadelphia Crashes data</a> page and download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 (CSV)</a> — PennDOT crash records inside Philadelphia (~50k rows). Open it in Excel/Sheets, or paste the header row + first 5 data rows into ChatGPT Edu. This is <strong>public</strong> data, so it’s fine to use.</p>
+<p><strong>Setup.</strong> Open the <a href="https://opendataphilly.org/datasets/crashes/">Philadelphia Crashes data</a> page and download the <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 (CSV)</a> — PennDOT crash records inside Philadelphia (about 36,000 rows). Open it in Excel/Sheets, or paste the header row + first 5 data rows into Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat). This is <strong>public</strong> data, so it’s fine to use.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
-<li><p>Copy the column names and first 5 rows into ChatGPT Edu:</p>
+<li><p>Copy the column names and first 5 rows into your AI tool:</p>
 <blockquote class="blockquote">
 <p>Here are the columns and first rows of a Philadelphia crash dataset (PennDOT). In a short table, tell me what each column likely means and its data type. Flag any columns you’re unsure about.</p>
 </blockquote></li>
@@ -258,15 +258,15 @@ ul.task-list li input[type="checkbox"] {
 <blockquote class="blockquote">
 <p>Using the pedestrian-count and crash-year fields, write R (tidyverse) <strong>or</strong> Python (pandas) code to count crashes involving at least one pedestrian, by year. Show the code and explain each line. First confirm the exact field names from my column list.</p>
 </blockquote></li>
-<li><p>Run the code.</p></li>
+<li><p>Run the code in RStudio or Python on your computer. Don’t have either? Upload the CSV to Copilot Premium or ChatGPT Edu and ask it to run the analysis and show you the code it used (it’s public data, so that’s fine).</p></li>
 </ol>
-<p><strong>Expected result.</strong> A small table of pedestrian-involved crashes per year (roughly a few thousand per year).</p>
+<p><strong>Expected result.</strong> A small table of pedestrian-involved crashes per year (roughly 1,000 per year; about 5,000 across 2020–2024).</p>
 <p><strong>Check your work.</strong> Spot-check one year yourself — in Excel, count rows where the pedestrian field is greater than 0. It should match the AI’s number.</p>
 <p><strong>Common pitfalls.</strong> Field names in the file often differ from what AI guesses — always confirm against the real columns. Missing values may be blank or coded as 0; decide how to treat them before counting.</p>
 <p><strong>Stretch (optional).</strong> Ask for the same count broken out by hour of day, and note when pedestrian crashes peak.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Novice — From question to chart</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> ChatGPT Edu + R or Python</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R or Python</p>
 <p><strong>Goal.</strong> Turn one question into a clear, defensible chart.</p>
 <p><strong>Setup.</strong> Same crashes CSV from Activity 1.</p>
 <p><strong>Steps.</strong></p>
@@ -289,7 +289,7 @@ ul.task-list li input[type="checkbox"] {
 <details class="activity"><summary>Activity 3 · Novice — Same question, but the AI runs the code itself</summary>
 <p><strong>Time</strong> ~20 min · <strong>Tools</strong> Claude Code</p>
 <p><strong>Goal.</strong> Answer the same question as Activity 1 — pedestrian-involved crashes per year — but let a coding agent read the actual file, write the code, run it, and fix its own errors, so you can compare the two workflows.</p>
-<p><strong>Setup.</strong> Claude Code is a coding agent from Anthropic that runs in a terminal — the plain text window where you type commands instead of clicking (Terminal on Mac, PowerShell on Windows). Unlike a chat window, it can open files on your computer, run code, and see the results itself. Install it per <a href="https://docs.anthropic.com/en/docs/claude-code">Anthropic’s instructions</a> (it requires a paid Claude account or API key — this is a personal tool, not a Drexel one). Download the same <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 CSV</a> from Activity 1 and save it in a new empty folder (e.g., <code>crash-practice/crashes.csv</code>).</p>
+<p><strong>Setup.</strong> Claude Code is a coding agent from Anthropic that runs in a terminal — the plain text window where you type commands instead of clicking (Terminal on Mac, PowerShell on Windows). Unlike a chat window, it can open files on your computer, run code, and see the results itself. Install and set it up with <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a> (Anthropic’s official steps: <a href="https://code.claude.com/docs/en/setup">setup page</a>). It requires a paid Claude plan — this is a personal tool, not a Drexel one, so Low Risk Data only. Download the same <a href="https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&amp;spatialRefId=3857&amp;where=1%3D1">Crash Data 2020–2024 CSV</a> from Activity 1 and save it in a new empty folder (e.g., <code>crash-practice/crashes.csv</code>).</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Open your terminal, move into the folder (<code>cd crash-practice</code>), and type <code>claude</code> to start. Then ask it to look at the file — notice you don’t paste any rows; it reads the file itself:</p>
@@ -307,7 +307,7 @@ ul.task-list li input[type="checkbox"] {
 </blockquote>
 <p>Open the PNG from your file browser and look at it.</p></li>
 </ol>
-<p><strong>Expected result.</strong> The same small table as Activity 1 — pedestrian-involved crashes per year, roughly a few thousand each year — plus two real files on your computer: a script you can rerun and a chart you can open.</p>
+<p><strong>Expected result.</strong> The same small table as Activity 1 — pedestrian-involved crashes per year, roughly 1,000 each year — plus two real files on your computer: a script you can rerun and a chart you can open.</p>
 <p><strong>Check your work.</strong> The numbers should match your Activity 1 output exactly (same file, same question). If you skipped Activity 1, spot-check one year in Excel: count rows where the pedestrian field is &gt; 0. Since Claude Code saved the script, you can also open <code>ped_crashes.py</code> and read what it actually did — that’s your audit trail.</p>
 <p><strong>Common pitfalls.</strong> Claude Code can read <em>everything</em> in the folder you start it in, so start it in a folder containing only this CSV — not your Documents folder. And the standing rule: Claude Code is not Drexel-supported and is approved for Low Risk (public) data only, so never point it at student records, PHI, or anything non-public.</p>
 <p><strong>Stretch (optional).</strong> Ask it to add bicycle-involved crashes as a second series on the same chart, and watch how it modifies and re-runs its own script.</p>
@@ -328,13 +328,14 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><a href="https://datascienceweekly.substack.com/p/ai-agents-for-data-scientists-automations"><strong>AI Agents for Data Scientists: Automations vs Agents</strong></a> — when AI should assist vs.&nbsp;when to keep manual control.</li>
 <li><a href="https://ericmjl.github.io/blog/2026/2/1/how-to-do-agentic-data-science/"><strong>How to Do Agentic Data Science (Eric J. Ma)</strong></a> — a practical workflow for AI-assisted analysis.</li>
-<li><a href="https://aitransformer.online/data-science-human-skills-ai-cant-touch/"><strong>Mastering the Data Science Human Skills AI Can’t Touch</strong></a> — the judgment you still own.</li>
+<li><a href="https://datascience.virginia.edu/news/ai-going-take-my-data-science-job"><strong>AI Can Write Code. It Still Can’t Think Like a Data Scientist (UVA School of Data Science)</strong></a> — a data science student’s account of an AI coding assistant that did exactly what it was told and missed what mattered; the judgment you still own.</li>
+<li><a href="https://arxiv.org/abs/2507.11597"><strong>AI, Humans, and Data Science: Optimizing Roles Across Workflows and the Workforce (Timpone &amp; Yang, arXiv 2025)</strong></a> — a research paper on which data-science tasks to hand to AI and which to keep, and why push-button analysis is risky.</li>
 </ul>
 </section>
 <section id="useful-resources" class="level2">
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool for this work, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).</li>
 <li><a href="https://posit.co">Posit / RStudio</a> — the standard environment for R analysis.</li>
 <li><a href="https://www.tidyverse.org">tidyverse</a> — R packages for reading, summarizing, and plotting data.</li>
 </ul>
@@ -430,6 +431,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -442,10 +449,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

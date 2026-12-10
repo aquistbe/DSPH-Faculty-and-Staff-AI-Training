@@ -18,9 +18,9 @@ title: "AI for Design & Visual Communication"
 
 ## Overview
 
-Several AI tools now produce usable visuals fast. **Claude** can generate interactive infographics and web pages ("artifacts"); **Canva** and **Figma** have AI design features; **Adobe Express** with **Firefly** makes commercially-safe images and templates. You bring the message, the accuracy, and the design judgment. This is the self-paced companion to the [Documents & Visuals elective](../workshop4.qmd), which focuses on the Adobe tools.
+Several AI tools now produce usable visuals fast. **Copilot Premium** builds slides and visuals inside PowerPoint and Word; **Claude** can generate interactive infographics and web pages ("artifacts"); **Canva** and **Figma** have AI design features; **Adobe Express** with **Firefly** makes commercially-safe images and templates. You bring the message, the accuracy, and the design judgment. This is the self-paced companion to the [Documents & Visuals elective](../workshop4.qmd), which focuses on the Adobe tools.
 
-The data rules differ by tool. Adobe Express, Firefly, and Acrobat are Drexel-approved for **Moderate Risk** data; **Canva, Figma, and Claude are consumer tools — Low Risk Data only** unless Drexel approves them. Use public, non-sensitive content, disclose AI-generated visuals, and check representation and accessibility before anything is published.
+The data rules differ by tool. Copilot Premium can hold anything you could store in your Drexel OneDrive; Adobe Express, Firefly, and Acrobat are Drexel-approved for **Moderate Risk** data; **Canva, Figma, and Claude are consumer tools — Low Risk Data only** unless Drexel approves them. Use public, non-sensitive content, disclose AI-generated visuals, and check representation and accessibility before anything is published.
 
 ## Practice activities
 
@@ -28,7 +28,7 @@ The data rules differ by tool. Adobe Express, Firefly, and Acrobat are Drexel-ap
 <details class="activity"><summary>Activity 1 · Moderate — Build a one-page infographic</summary>
 ```
 
-**Time** ~20 min · **Tools** Claude (or Canva)
+**Time** ~20 min · **Tools** Copilot Premium or Adobe Express (Drexel tools); Claude or Canva for Low Risk Data only
 
 **Goal.** Turn a finding into a clean, accessible visual you can share.
 
@@ -36,11 +36,11 @@ The data rules differ by tool. Adobe Express, Firefly, and Acrobat are Drexel-ap
 
 **Steps.**
 
-1. Describe the infographic (in Claude, ask for an artifact):
+1. Describe the infographic. In **Copilot Premium**, open a blank PowerPoint file and ask Copilot to create a one-slide infographic; in **Adobe Express**, start from an infographic template and use the same prompt with Generate. (With Claude, ask for an artifact.)
 
    > Create a clean, accessible one-page infographic (HTML) for this public-health finding: [finding]. Include a headline, one simple chart, and three takeaways. Use high-contrast colors and large text. Public data only.
 
-   (In Canva, use Magic Design / Magic Media with a similar prompt.)
+   (In Canva, use Magic Design / Magic Media with a similar prompt. Claude and Canva are Low Risk Data only.)
 
 2. Review for accuracy and accessibility — correct chart type, no fake precision, strong contrast, a caption or alt text.
 
@@ -62,13 +62,13 @@ The data rules differ by tool. Adobe Express, Firefly, and Acrobat are Drexel-ap
 <details class="activity"><summary>Activity 2 · Moderate — Match the tool to the job and the data</summary>
 ```
 
-**Time** ~15 min · **Tools** Claude + Canva or Figma + Adobe Express
+**Time** ~15 min · **Tools** Copilot Premium + Adobe Express (Drexel tools); Claude, Canva, or Figma for Low Risk Data only
 
 **Goal.** Pick the right design tool for the task *and* the data sensitivity.
 
 **Setup.** Use this concrete brief:
 
-> **Design brief:** Create a one-page flyer for a **community pedestrian-safety event** at Fairhill Square Park (4th & Lehigh, North Philadelphia) on Saturday, October 18, 2026, 10 AM–1 PM. The event is organized by DSPH and the Office of Transportation & Infrastructure Systems. It includes free bike helmet fittings for children, a crosswalk-safety demonstration, and information tables about Vision Zero. The flyer should be in English and Spanish, include a QR code placeholder for RSVP, and be suitable for posting at community centers, schools, and bus shelters. Audience: neighborhood residents, particularly families with children. Data sensitivity: all content is public.
+> **Design brief:** Create a one-page flyer for a **community pedestrian-safety event** at Fairhill Square Park (4th & Lehigh, North Philadelphia) on a Saturday morning, 10 AM–1 PM. The event is organized by DSPH with a city transportation partner (a fictional event for practice). It includes free bike helmet fittings for children, a crosswalk-safety demonstration, and information tables about Vision Zero. The flyer should be in English and Spanish, include a QR code placeholder for RSVP, and be suitable for posting at community centers, schools, and bus shelters. Audience: neighborhood residents, particularly families with children. Data sensitivity: all content is public.
 
 Also write alt-text for the flyer’s main image. Here’s an example of good alt-text for a pedestrian-safety context:
 

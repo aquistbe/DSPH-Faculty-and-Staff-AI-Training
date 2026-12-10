@@ -241,11 +241,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="practice-activities" class="level2">
 <h2 class="anchored" data-anchor-id="practice-activities">Practice activities</h2>
 <details class="activity"><summary>Activity 1 · Moderate — Draft a logic model</summary>
-<p><strong>Time</strong> ~18 min · <strong>Tools</strong> ChatGPT Edu</p>
+<p><strong>Time</strong> ~18 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)</p>
 <p><strong>Goal.</strong> Turn a program into a logic model with measurable indicators.</p>
 <p><strong>Setup.</strong> Use this program description (or substitute your own):</p>
 <blockquote class="blockquote">
-<p><strong>Roosevelt Boulevard Safety Corridor Initiative.</strong> Philadelphia’s Vision Zero program is piloting a 2-year pedestrian safety intervention along a 1.5-mile segment of Roosevelt Boulevard (US-1) between Adams Avenue and Cottman Avenue. The intervention includes automated speed cameras at 4 intersections, installation of 6 new pedestrian refuge islands, retiming of 8 pedestrian countdown signals to allow longer crossing times, a community outreach campaign in English, Spanish, and Vietnamese targeting residents within ¼ mile, and monthly police enforcement operations focused on failure-to-yield violations. The goal is a 30% reduction in pedestrian KSI (killed or seriously injured) crashes on the corridor within 2 years. The program is funded by a $2.1M federal Safe Streets grant with a $400K city match.</p>
+<p><strong>Roosevelt Boulevard Safety Corridor Initiative (fictional program, made up for practice).</strong> Philadelphia’s Vision Zero program is piloting a 2-year pedestrian safety intervention along a 1.5-mile segment of Roosevelt Boulevard (US-1) between Adams Avenue and Cottman Avenue. The intervention includes automated speed cameras at 4 intersections, installation of 6 new pedestrian refuge islands, retiming of 8 pedestrian countdown signals to allow longer crossing times, a community outreach campaign in English, Spanish, and Vietnamese targeting residents within ¼ mile, and monthly police enforcement operations focused on failure-to-yield violations. The goal is a 30% reduction in pedestrian KSI (killed or seriously injured) crashes on the corridor within 2 years. The program is funded by a $2.1M federal Safe Streets grant with a $400K city match.</p>
 </blockquote>
 <p><strong>Steps.</strong></p>
 <ol type="1">
@@ -265,9 +265,9 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Map each indicator to a data source and collection method.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Moderate — Outline an evaluation plan</summary>
-<p><strong>Time</strong> ~13 min · <strong>Tools</strong> ChatGPT Edu + the CDC evaluation framework</p>
+<p><strong>Time</strong> ~13 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu) + the CDC evaluation framework</p>
 <p><strong>Goal.</strong> Structure a plan against a recognized standard.</p>
-<p><strong>Setup.</strong> Your logic model from Activity 1 (the Roosevelt Boulevard Safety Corridor Initiative) and the <a href="https://www.cdc.gov/evaluation/framework/index.html">CDC Framework for Program Evaluation</a> steps (engage stakeholders, describe the program, focus the evaluation design, gather credible evidence, justify conclusions, ensure use and share lessons).</p>
+<p><strong>Setup.</strong> Your logic model from Activity 1 (the Roosevelt Boulevard Safety Corridor Initiative) and the six steps of the <a href="https://www.cdc.gov/evaluation/php/evaluation-framework/index.html">CDC Program Evaluation Framework</a> (2024 update): assess context, describe the program, focus the evaluation questions and design, gather credible evidence, generate and support conclusions, and act on findings.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Outline the plan:</p>
@@ -286,14 +286,14 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Stretch (optional).</strong> Draft the single evaluation question that most needs answering.</p>
 </details>
 <details class="activity"><summary>Activity 3 · Moderate — Pressure-test indicators against real data with Claude Code</summary>
-<p><strong>Time</strong> ~25 min · <strong>Tools</strong> Claude Code</p>
-<p><strong>Goal.</strong> Turn Activity 1’s abstract “can I measure this?” question into a concrete test — have Claude Code write a script that actually tries to compute each candidate indicator from a real (fabricated) monitoring dataset.</p>
+<p><strong>Time</strong> ~25 min · <strong>Tools</strong> Claude Code (consumer/PI-purchased — Low Risk Data only). New to it? See <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>.</p>
+<p><strong>Goal.</strong> Turn Activity 1’s abstract “can I measure this?” question into a concrete test — have Claude Code write a script that actually tries to compute each candidate indicator from a fabricated monitoring dataset.</p>
 <blockquote class="blockquote">
 <p><strong>Data reminder.</strong> Claude Code is a consumer/PI-purchased tool approved for <strong>Low Risk Data only</strong> — use only the fabricated data below, never real program or participant data.</p>
 </blockquote>
 <p><strong>Setup.</strong> You’ll need the 5 candidate indicators from Activity 1 and this program description:</p>
 <blockquote class="blockquote">
-<p><strong>Roosevelt Boulevard Safety Corridor Initiative.</strong> Philadelphia’s Vision Zero program is piloting a 2-year pedestrian safety intervention along a 1.5-mile segment of Roosevelt Boulevard (US-1) between Adams Avenue and Cottman Avenue. The intervention includes automated speed cameras at 4 intersections, installation of 6 new pedestrian refuge islands, retiming of 8 pedestrian countdown signals to allow longer crossing times, a community outreach campaign in English, Spanish, and Vietnamese targeting residents within ¼ mile, and monthly police enforcement operations focused on failure-to-yield violations. The goal is a 30% reduction in pedestrian KSI (killed or seriously injured) crashes on the corridor within 2 years. The program is funded by a $2.1M federal Safe Streets grant with a $400K city match.</p>
+<p><strong>Roosevelt Boulevard Safety Corridor Initiative (fictional program, made up for practice).</strong> Philadelphia’s Vision Zero program is piloting a 2-year pedestrian safety intervention along a 1.5-mile segment of Roosevelt Boulevard (US-1) between Adams Avenue and Cottman Avenue. The intervention includes automated speed cameras at 4 intersections, installation of 6 new pedestrian refuge islands, retiming of 8 pedestrian countdown signals to allow longer crossing times, a community outreach campaign in English, Spanish, and Vietnamese targeting residents within ¼ mile, and monthly police enforcement operations focused on failure-to-yield violations. The goal is a 30% reduction in pedestrian KSI (killed or seriously injured) crashes on the corridor within 2 years. The program is funded by a $2.1M federal Safe Streets grant with a $400K city match.</p>
 </blockquote>
 <p>In a working folder, save this fabricated monitoring sample as <code>corridor_monitoring.csv</code>:</p>
 <pre><code>month,crash_count,ksi_count,speed_camera_citations,outreach_events,avg_survey_safety_score
@@ -319,7 +319,7 @@ ul.task-list li input[type="checkbox"] {
 </blockquote></li>
 </ol>
 <p><strong>Expected result.</strong> A script plus a three-way verdict on each indicator — computed values for the ones that work (e.g., KSI trend from <code>ksi_count</code>), named missing fields for the ones that don’t (e.g., anything needing pedestrian volume or ¼-mile resident reach), and required definitions for the ambiguous ones — and a revised indicator list you’ve actually pressure-tested.</p>
-<p><strong>Check your work.</strong> Compare with Activity 1: did ChatGPT’s abstract “yes, measurable” judgment survive contact with actual fields? An indicator that fails against 6 rows of representative data will fail against 24 months of real data in a funded evaluation plan.</p>
+<p><strong>Check your work.</strong> Compare with Activity 1: did the chat tool’s abstract “yes, measurable” judgment survive contact with actual fields? An indicator that fails against 6 rows of representative data will fail against 24 months of real data in a funded evaluation plan.</p>
 <p><strong>Common pitfalls.</strong> Claude Code may “helpfully” compute a proxy when the real field is missing (e.g., using citations as a stand-in for speeding rates) without flagging the substitution — make it label every proxy explicitly. And a computable number isn’t automatically a valid indicator: <code>avg_survey_safety_score</code> computes fine while measuring nothing until the survey is defined.</p>
 <p><strong>Stretch (optional).</strong> Ask Claude Code to generate the ideal monitoring CSV schema — every field the full indicator set would need — then compare it to what the city’s data systems could realistically export.</p>
 </details>
@@ -344,8 +344,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="useful-resources" class="level2">
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
-<li><a href="https://www.cdc.gov/evaluation/">CDC Program Evaluation Framework</a> — the standard PH evaluation framework.</li>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://www.cdc.gov/evaluation/php/evaluation-framework/index.html">CDC Program Evaluation Framework</a> — the standard public health evaluation framework (updated 2024).</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.</li>
 </ul>
 <hr>
 </section>
@@ -363,7 +363,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Use <strong>non-sensitive</strong> program details; participant data requires an approved tool. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Use <strong>non-sensitive</strong> program details for practice. Real participant data goes only into Copilot Premium, with the PI’s approval and within the IRB protocol — never ChatGPT Edu if it includes PHI or other restricted data, and never a consumer tool. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
@@ -439,6 +439,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -451,10 +457,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

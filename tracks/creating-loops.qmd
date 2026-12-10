@@ -28,7 +28,7 @@ The discipline is sampling and spot-checking: validate the loop on a few items, 
 <details class="activity"><summary>Activity 1 · Advanced — Loop with a checkpoint</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu/Claude (+ R/Python if scripting)
+**Time** ~20 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu; Claude for Low Risk Data only) (+ R/Python if scripting)
 
 **Goal.** Apply one task across many items, then audit the results.
 
@@ -62,7 +62,7 @@ The discipline is sampling and spot-checking: validate the loop on a few items, 
 <details class="activity"><summary>Activity 2 · Advanced — Decide the guardrail for scale</summary>
 ```
 
-**Time** ~12 min · **Tools** ChatGPT Edu/Claude
+**Time** ~12 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu; Claude for Low Risk Data only)
 
 **Goal.** Set the rule for when a loop needs full human review.
 
@@ -84,7 +84,7 @@ The discipline is sampling and spot-checking: validate the loop on a few items, 
 
 **Common pitfalls.** Sampling is fine for low-stakes work; never for irreversible or rights-affecting outputs.
 
-**Stretch (optional).** Add logging so you can reconstruct what the loop did (see Reproducible AI).
+**Stretch (optional).** Add logging (the prompt, the model, and each output) so you can reconstruct what the loop did.
 
 ```{=html}
 </details>
@@ -96,24 +96,26 @@ The discipline is sampling and spot-checking: validate the loop on a few items, 
 
 **Time** ~25 min · **Tools** Claude Code (terminal) + Python or R
 
-**Low Risk Data only.** Claude Code is a consumer/PI-purchased tool, not Drexel-supported — use it only with Low Risk (public) data like these 311-style descriptions unless you have separate approval.
+**Low Risk Data only.** Claude Code is a consumer/PI-purchased tool, not Drexel-supported — use it only with Low Risk (public) data like these 311-style descriptions unless you have separate approval. New to Claude Code? See [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
 **Goal.** Have the agent write, run, and first-pass audit the entire batch loop in one session — you only verify the final output.
 
 **Setup.** Open Claude Code in an empty folder. You'll use 10–12 fabricated 311-style request descriptions (modeled on public [311 Service & Information Requests](https://opendataphilly.org/datasets/311-service-and-information-requests/)) — no real resident data. Copy this batch into a file called `requests.txt`, one per line:
 
-> pothole on 5th street near the intersection
-> graffiti removal request on retaining wall
-> broken streetlight near the elementary school
-> illegal dumping behind apartment building
-> missed trash pickup for the third week
-> abandoned vehicle parked on residential block
-> water leaking from fire hydrant onto sidewalk
-> loud construction noise starting before 6am
-> tree branch down blocking the bike lane
-> rat sighting in vacant lot next door
-> stop sign knocked over at the corner
-> dark corner by the park — something should be fixed there
+```text
+pothole on 5th street near the intersection
+graffiti removal request on retaining wall
+broken streetlight near the elementary school
+illegal dumping behind apartment building
+missed trash pickup for the third week
+abandoned vehicle parked on residential block
+water leaking from fire hydrant onto sidewalk
+loud construction noise starting before 6am
+tree branch down blocking the bike lane
+rat sighting in vacant lot next door
+stop sign knocked over at the corner
+dark corner by the park — something should be fixed there
+```
 
 (The last one is deliberately vague — expect the audit to flag it.)
 
@@ -164,7 +166,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 ## Useful resources
 
 - [OpenAI: Building Agents](https://platform.openai.com/docs/guides/agents) — loop and workflow patterns.
-- [ChatGPT Edu (Drexel AI Tools)](https://drexel.edu/provost/ai/tools) — the approved tool, with data rules.
+- [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).
 
 ---
 

@@ -297,7 +297,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Export, don’t archive.</strong> In Blackboard, an <strong>Export Package</strong> contains course content only. An <strong>Archive</strong> adds student submissions, grades, and discussion posts. Use the export for everything on this page.</li>
-<li><strong>Check the export for student information anyway.</strong> Course files can include things you uploaded yourself: an old roster, a graded spreadsheet, a sample of student work. Remove those before any file goes near an AI tool. Copilot Premium and ChatGPT Edu are Drexel-licensed, but cleanup doesn’t need student information, so leave it out. With Claude on a personal account, removing it is required.</li>
+<li><strong>Check the export for student information anyway.</strong> Course files can include things you uploaded yourself: an old roster, a graded spreadsheet, a sample of student work. Remove those before any file goes near an AI tool. Cleanup doesn’t need student information, so leave it out whatever tool you use. Copilot (signed in with your Drexel account) is the only one of these tools that may hold it: ChatGPT Edu is not for FERPA-protected student records, and Claude on a personal account is Low Risk Data only.</li>
 <li><strong>Work in a sandbox.</strong> Import into a practice or sandbox course first, not the course students will see. If you don’t have one, ask the Instructional Technology Group (ITG) at <a href="mailto:itg@drexel.edu">itg@drexel.edu</a>.</li>
 <li><strong>Download the export right away.</strong> Blackboard deletes <a href="https://help.anthology.com/Blackboard/Instructor/en/course-and-content-management/reuse-content/export-and-archive-courses.html">user-created export packages after 30 days</a>.</li>
 </ul>
@@ -384,7 +384,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Common pitfalls.</strong> Importing into the live course instead of the sandbox (an import <em>adds to</em> the course; it does not replace it). Unzipping the export first. Picking <strong>Archive</strong> in Blackboard.</p>
 </details>
 <details class="activity"><summary>Activity 2 · Novice — Sort the cleanup list and plan your modules with AI</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot, ChatGPT Edu, or Claude</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu; Claude for Low Risk Data only)</p>
 <p><strong>Goal.</strong> Turn a messy import into a prioritized to-do list and a cleaner module structure.</p>
 <p><strong>Setup.</strong> Gather three things, as text: (1) the import issues and broken-link lists from Activity 1; (2) your module list (copy it from the <strong>Modules</strong> page, or use <code>inventory.md</code> from Activity 4); (3) your syllabus schedule. Check that none of it names a student.</p>
 <p><strong>Steps.</strong></p>
@@ -405,12 +405,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Stretch (optional).</strong> Ask it to output the plan in the CSV format used by the module-building script in Activity 4 (<code>module,type,ref,title,indent</code>).</p>
 </details>
 <details class="activity"><summary>Activity 3 · Moderate — Rebuild a messy page</summary>
-<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot, ChatGPT Edu, or Claude; Canvas editor</p>
+<p><strong>Time</strong> ~15 min · <strong>Tools</strong> Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu; Claude for Low Risk Data only); Canvas editor</p>
 <p><strong>Goal.</strong> Turn a cluttered imported page into a clean, accessible Canvas page without losing content.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>In the sandbox, open a page that came over badly (Blackboard folder pages and the syllabus are common ones). Click <strong>Edit</strong>, then the <strong>HTML editor</strong> button (<code>&lt;/&gt;</code>) at the bottom right of the editor, and copy the HTML.</p></li>
-<li><p>Check it for student names, grades, or feedback. Then paste it into Copilot, ChatGPT Edu, or Claude with:</p>
+<li><p>Check it for student names, grades, or feedback. Then paste it into Copilot Premium (or Copilot Chat, ChatGPT Edu, or Claude) with:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>This is a course page imported from Blackboard into Canvas. Rewrite the HTML as a clean Canvas page:</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>keep every piece of content and every link; do not add or remove information;</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>use headings (h2, h3) in order, short paragraphs, and real lists;</span>
@@ -428,7 +428,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Common pitfalls.</strong> Accepting “improved” wording you didn’t ask for. Letting the AI fill in dates. Losing an embedded video or file link: if the original had one, the new version must too.</p>
 </details>
 <details class="activity"><summary>Activity 4 · Advanced — Do it in bulk with the Canvas API</summary>
-<p><strong>Time</strong> ~30 min · <strong>Tools</strong> Python 3 (on a Mac, typing <code>python3</code> in Terminal offers to install it if needed), a Canvas access token, your sandbox, and Copilot, ChatGPT Edu, or Claude (to plan and to explain errors)</p>
+<p><strong>Time</strong> ~30 min · <strong>Tools</strong> Python 3 (on a Mac, typing <code>python3</code> in Terminal offers to install it if needed), a Canvas access token, your sandbox, and Copilot Premium, ChatGPT Edu, or Claude (to plan and to explain errors)</p>
 <p><strong>Goal.</strong> Take an inventory of the whole imported course, build modules from a plan, and update many pages at once, with dry runs and backups.</p>
 <p><strong>Setup.</strong></p>
 <ol type="1">
@@ -440,7 +440,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>Download the three scripts</strong> into one folder. They use only standard Python, so there is nothing to install. Each has instructions at the top.</p>
 <ul>
 <li><a href="../demo-materials/canvas-migration/canvas_inventory.py">canvas_inventory.py</a> — <strong>read-only</strong>. Lists modules, pages, assignments, quizzes, discussions, files, and import issues, and flags Blackboard links, empty pages, duplicates, items outside any module, and assignments with no due date.</li>
-<li><a href="../demo-materials/canvas-migration/canvas_build_modules.py">canvas_build_modules.py</a> — builds modules from a plan file. <strong>Dry run unless you add <code>--apply</code>.</strong> Creates new, unpublished modules; never deletes anything.</li>
+<li><a href="../demo-materials/canvas-migration/canvas_build_modules.py">canvas_build_modules.py</a> — builds modules from a plan file. <strong>Dry run unless you add <code>--apply</code>.</strong> Adds items to existing modules with the same name (such as the DSPH template weeks), or creates new, unpublished modules. Never deletes anything.</li>
 <li><a href="../demo-materials/canvas-migration/canvas_pages.py">canvas_pages.py</a> — downloads every page to edit, then uploads only the pages you changed. <strong>Dry run unless you add <code>--apply</code>.</strong> Saves the current version to <code>backup/</code> before replacing it.</li>
 <li><a href="../demo-materials/canvas-migration/module_plan_example.csv">module_plan_example.csv</a> — the plan format.</li>
 </ul></li>
@@ -450,17 +450,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><strong>Inventory.</strong> Find the course ID (the number in the course URL) and run:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> canvas_inventory.py 123456</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Open <code>inventory.md</code>. The <strong>Flags</strong> section is your cleanup list. Check file names for anything that identifies a student before you share it with an AI tool.</p></li>
-<li><p><strong>Plan.</strong> Paste <code>inventory.md</code> and your syllabus schedule into Copilot, ChatGPT Edu, or Claude:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Here is an inventory of a Canvas course imported from Blackboard, and my syllabus schedule. Write a module plan as CSV with the columns module,type,ref,title,indent.</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>type is one of Page, Assignment, Quiz, Discussion, File, SubHeader, ExternalUrl.</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ref is the exact "ref" value shown in the inventory (the page_url for pages, the numeric id for everything else). For ExternalUrl, ref is the web address. For SubHeader, leave ref blank and put the text in title.</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Start with a "Start Here" module, then one module per week from the schedule.</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use only items that are in the inventory. After the CSV, list items you left out and why.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Save the CSV as <code>module_plan.csv</code>. Read it: does every row point at a real item in the right week?</p></li>
-<li><p><strong>Dry run, then build.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> canvas_build_modules.py 123456 module_plan.csv           <span class="co"># shows what it would do</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> canvas_build_modules.py 123456 module_plan.csv <span class="at">--apply</span>   <span class="co"># creates the modules</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The script checks every row against the course first and stops if anything doesn’t match. New modules are unpublished. Review them in Canvas, delete the old imported modules you no longer need, then publish.</p></li>
+<li><p><strong>Plan.</strong> DSPH courses come with the template’s weekly modules already in place. Paste three things into Copilot, ChatGPT Edu, or Claude: <code>inventory.md</code>, your syllabus schedule, and the list of DSPH module names (from the <strong>Modules</strong> section of <code>inventory.md</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Here is an inventory of my Canvas course, my syllabus schedule, and the names of the DSPH template modules. The course already has the DSPH module structure. The content imported from Blackboard is either in no module or in modules the import created. Write a module plan as CSV with the columns module,type,ref,title,indent that puts each imported item into the DSPH module where it belongs.</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>module must be one of the DSPH module names, copied exactly. Do not create new modules.</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>type is one of Page, Assignment, Quiz, Discussion, File, SubHeader, ExternalUrl.</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ref is the exact "ref" value shown in the inventory (the page_url for pages, the numeric id for everything else). For ExternalUrl, ref is the web address. For SubHeader, leave ref blank and put the text in title.</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use the syllabus schedule to decide which week each item belongs to. Leave out items that are already in a DSPH module.</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use only items that are in the inventory. After the CSV, list items you couldn't place, and why.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Save the CSV as <code>module_plan.csv</code>. Read it: does every row point at a real item in the right week, and does every module name match a DSPH module exactly?</p>
+<p><em>Course without the DSPH template?</em> Change the first bullet to “Start with a ‘Start Here’ module, then one module per week from the schedule,” don’t paste module names, and leave <code>--existing-only</code> off the commands below.</p></li>
+<li><p><strong>Dry run, then add the items.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> canvas_build_modules.py 123456 module_plan.csv <span class="at">--existing-only</span>           <span class="co"># shows what it would do</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> canvas_build_modules.py 123456 module_plan.csv <span class="at">--existing-only</span> <span class="at">--apply</span>   <span class="co"># adds the items</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The script checks every row against the course first. With <code>--existing-only</code>, it stops and changes nothing if a module name doesn’t match an existing module exactly. Items go at the end of each DSPH module, and items already in that module are skipped. Review the modules in Canvas, delete the leftover modules the import created, then publish.</p></li>
 <li><p><strong>Pages in bulk.</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> canvas_pages.py export 123456           <span class="co"># saves pages/*.html</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Rewrite the pages that need it, one at a time, with the Activity 3 prompt, and save each result over its file. Then:</p>
@@ -539,7 +541,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Use the Blackboard <strong>export package</strong>, not the archive. Before anything goes into an AI tool, check pages and file names for student names, grades, or feedback. Copilot (signed in with your Drexel account) and ChatGPT Edu are Drexel-licensed. Claude chosen inside Copilot Premium runs under Copilot’s protections; Claude on a personal account and other consumer tools are for Low Risk data only. Your Canvas token stays on your computer. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
+<p>Use the Blackboard <strong>export package</strong>, not the archive. Before anything goes into an AI tool, check pages and file names for student names, grades, or feedback. Copilot (signed in with your Drexel account) can hold anything you could store in your Drexel OneDrive, including student records; ChatGPT Edu is Drexel-licensed but not for FERPA-protected student records. Claude chosen inside Copilot Premium runs under Copilot’s protections; Claude on a personal account and other consumer tools are for Low Risk data only. Your Canvas token stays on your computer. See <a href="../tools.html">Tools &amp; Access</a> and Drexel’s <a href="https://drexel.edu/provost/ai/tools">AI Tools page</a>.</p>
 </div>
 </div>
 <hr>
@@ -615,6 +617,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -627,10 +635,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

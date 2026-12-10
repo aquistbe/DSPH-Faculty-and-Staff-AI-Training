@@ -282,6 +282,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>The task:</strong> You want to connect Claude Desktop to your OneDrive folder containing de-identified crash data files (CSVs and PDFs of published reports) so you can ask questions about the data without manually copying and pasting. The folder is <code>Pedestrian Safety Study / Public Data</code>.</p>
 <p><strong>The over-scoped version:</strong> You connect Claude to your entire OneDrive — every folder, every file, read and write access. This is faster to set up.</p>
 <p><strong>The least-privilege version:</strong> You connect Claude to only the <code>Pedestrian Safety Study / Public Data</code> subfolder, read-only access, no access to any other folder including the parent <code>Pedestrian Safety Study</code> folder (which contains identified data, IRB documents, and personnel files).</p>
+<p><strong>This scenario is hypothetical.</strong> Claude Desktop is a consumer tool approved for Low Risk Data only, so in real life it should not connect to a Drexel OneDrive at all. Drexel’s approved way to let AI read your OneDrive files is <strong>Copilot Premium with Work IQ</strong>, which sees only what you can already open. The least-privilege thinking below applies to any connection, including that one.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li><p>Map out what each version can access:</p>
@@ -372,7 +373,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>That last line is Activity 1’s least-privilege table row, now as real configuration: one specific folder path — not your whole drive, not a parent folder.</p>
+<p>That last line is Activity 1’s least-privilege table row, now as real configuration: one specific folder path — not your whole drive, not a parent folder. On Windows, the path looks like <code>C:\\Users\\you\\Desktop\\mcp-practice</code> (JSON needs each backslash doubled).</p>
+<p>New to Claude Code? Install and sign-in steps are in <a href="../tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a>.</p>
 <p><strong>Steps.</strong></p>
 <ol type="1">
 <li>Test that reading works. Ask a question answerable only from the practice files:</li>
@@ -421,7 +423,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="useful-resources">Useful resources</h2>
 <ul>
 <li><a href="https://modelcontextprotocol.io">Model Context Protocol</a> — the open MCP standard.</li>
-<li><a href="https://drexel.edu/provost/ai/tools">ChatGPT Edu (Drexel AI Tools)</a> — the approved tool, with data rules.</li>
+<li><a href="https://drexel.edu/provost/ai/tools">Drexel AI Tools</a> — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.</li>
 </ul>
 <hr>
 </section>
@@ -515,6 +517,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -527,10 +535,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

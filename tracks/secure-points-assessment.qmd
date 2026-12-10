@@ -102,7 +102,7 @@ Some of these patterns rely on AI being bad at the task. Those are eroding fast.
 Detectors look like a structural check, but they are a weak one:
 
 - **Unreliable.** A test of 14 tools, including Turnitin, found them "[neither accurate nor reliable](https://doi.org/10.1007/s40979-023-00146-z)."
-- **Easy to evade.** Simple edits to AI-written text [cut detector accuracy by 17.4%](https://doi.org/10.1186/s41239-024-00487-w). The authors conclude detectors can't currently be recommended for deciding integrity cases.
+- **Easy to evade.** Simple edits to AI-written text [cut average detector accuracy by 17.4 percentage points](https://doi.org/10.1186/s41239-024-00487-w), from 39.5% to about 22%. The authors conclude detectors can't currently be recommended for deciding integrity cases.
 - **A flag isn't evidence a student can answer.** A score says nothing about what the student understands. An oral question does.
 
 You may have heard that detectors are biased against non-native English writers. [A 2023 study](https://doi.org/10.1016/j.patter.2023.100779) found that seven detectors flagged 61.3% of TOEFL essays as AI-written on average. A [2026 preprint](https://doi.org/10.48550/arxiv.2609.22549) found no such difference with the commercial detector it used. That question is open. The case against detectors doesn't depend on it: unreliability and easy evasion are enough.
@@ -145,7 +145,7 @@ You may have heard that detectors are biased against non-native English writers.
 <details class="activity"><summary>Activity 1 · Moderate — Sort your course into two lanes</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu (optional)
+**Time** ~20 min · **Tools** Copilot Premium (optional; No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** Decide which assessments in one of your courses need to be secure, and give each secure point a structural check.
 
@@ -155,7 +155,7 @@ You may have heard that detectors are biased against non-native English writers.
 
 1. For each task, answer the checklist question: *What must this show the student can do without AI?* Mark each task **open** or **secure**.
 2. Keep secure points few. TEQSA's course-level pathway asks for at least one secure task per course. If most of your tasks are marked secure, look again.
-3. For each secure task, name its structural check, using the five patterns above. If you want a second opinion, paste your list into ChatGPT Edu:
+3. For each secure task, name its structural check, using the five patterns above. If you want a second opinion, paste your list into Copilot (or ChatGPT Edu):
 
    ```markdown
    Here are the graded tasks in my course, marked open (AI allowed) or secure (must show the student can do it without AI). For each secure task, tell me (1) what structural check would confirm the student's own understanding, (2) whether that check relies on AI being bad at the task, and (3) which open tasks have no secure point checking the same skill. Be brief, and tell me where my plan relies on a rule instead of a check.
@@ -177,7 +177,7 @@ You may have heard that detectors are biased against non-native English writers.
 <details class="activity"><summary>Activity 2 · Moderate — Build a planted error that needs a source check</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu
+**Time** ~20 min · **Tools** Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu)
 
 **Goal.** See for yourself which errors AI catches and which it misses, so you can design a critique task that holds up longer.
 
@@ -232,7 +232,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 ## Sources
 
-Checked against the publisher, Crossref, or Scite on 10 November 2026.
+Checked against the publisher, Crossref, or Scite on 10 November 2026. The Perkins et al. detector figure was rechecked against the paper on 10 December 2026.
 
 - Abbas, M., Jam, F. A., & Khan, T. I. (2024). Is it harmful or helpful? Examining the causes and consequences of generative AI usage among university students. *International Journal of Educational Technology in Higher Education, 21*, 10. <https://doi.org/10.1186/s41239-024-00444-7>
 - Corbin, T., Dawson, P., & Liu, D. (2025). Talk is cheap: Why structural assessment changes are needed for a time of GenAI. *Assessment & Evaluation in Higher Education, 50*(7), 1087–1097. <https://doi.org/10.1080/02602938.2025.2503964>
@@ -263,7 +263,7 @@ The evidence for each pattern, with its own sources, is on the [companion page](
 
 ::: {.callout-warning}
 ## Data rules
-Use course descriptions, task descriptions, and public sources when you plan with AI. Do not put real student submissions, recordings, grades, or rosters into an AI tool. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Use course descriptions, task descriptions, and public sources when you plan with AI. You don't need real student submissions, recordings, grades, or rosters for any of this. If you do work with real student records, use only Copilot (Premium, or Copilot Chat signed in with Drexel) — never ChatGPT Edu or a consumer tool — and include only what the task needs. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

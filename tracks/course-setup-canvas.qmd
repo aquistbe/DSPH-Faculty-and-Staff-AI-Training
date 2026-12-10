@@ -21,11 +21,11 @@ title: "Setting Up Your Course with AI"
 
 Two start-of-term tasks eat hours: forming project groups that actually work, and updating a course shell for a new term (dates, pages, links, announcements). AI helps with both, but they involve different data.
 
-**Course content** (syllabus, pages, assignment descriptions) usually contains no student information. You can revise it with ChatGPT Edu, or with Claude if it contains nothing beyond Low Risk data.
+**Course content** (syllabus, pages, assignment descriptions) usually contains no student information. You can revise it with Copilot Premium (No Premium? Copilot Chat or ChatGPT Edu), or with Claude if it contains nothing beyond Low Risk data.
 
-**Student survey answers and rosters are education records protected by FERPA.** Before using them with AI, remove names, emails, and student IDs, and replace them with codes. Keep the file that links codes to names (the *crosswalk*) on your own computer or OneDrive, never in an AI tool. Even with codes, use only Drexel-approved tools for this data: **Copilot Chat** signed in with your Drexel account (approved for High Risk Data) or **ChatGPT Edu**. Do not use Claude, personal ChatGPT, or other consumer tools with student records, coded or not.
+**Student survey answers and rosters are education records protected by FERPA.** Before using them with AI, remove names, emails, and student IDs, and replace them with codes. Keep the file that links codes to names (the *crosswalk*) on your own computer or OneDrive, never in an AI tool. Even with codes, use **Copilot** for this data: **Copilot Premium**, or **Copilot Chat** signed in with your Drexel account. Drexel has told us that anything you can store in your Drexel OneDrive can go into Copilot. **ChatGPT Edu is not for FERPA-protected student records**, and neither are Claude, personal ChatGPT, or other consumer tools, coded or not.
 
-**The Canvas API** lets a script do what you would otherwise click through by hand: create groups, add students, update pages, shift due dates. ChatGPT Edu and Claude cannot log in to Canvas for you. Instead, you ask AI to *write* a short Python script, and you run it on your computer with your own Canvas access token. The token and the crosswalk never leave your machine.
+**The Canvas API** lets a script do what you would otherwise click through by hand: create groups, add students, update pages, shift due dates. Copilot, ChatGPT Edu, and Claude cannot log in to Canvas for you. Instead, you ask AI to *write* a short Python script, and you run it on your computer with your own Canvas access token. The token and the crosswalk never leave your machine.
 
 :::{.callout-note}
 ## Canvas's built-in AI features
@@ -69,7 +69,7 @@ Save it as `survey_raw.csv` in a private folder on your computer or OneDrive.
 
 **Steps.**
 
-1. Open `survey_raw.csv` in Excel. Insert a column called `code` and fill it with S01 through S12. Sort the rows randomly first (add a column with `=RAND()`, sort by it, then delete it) so the codes don't follow alphabetical order.
+1. Open `survey_raw.csv` in Excel. First sort the rows randomly (add a column with `=RAND()`, sort by it, then delete it) so the codes won't follow alphabetical order. Then insert a column called `code` and fill it with S01 through S12.
 2. Copy the `code`, `name`, and `email` columns into a new file. Save it as `crosswalk.csv` in your private folder. **This file never goes into an AI tool.**
 3. In the original file, delete the `name` and `email` columns.
 4. Deal with the `notes` column. Free text is where identifying details hide. "Only student joining from Ghana" and "Former hospital data manager" identify a person as surely as a name. Delete the column, or replace notes with a neutral flag you need for grouping (for example, `limited_evening_availability = yes`).
@@ -90,7 +90,7 @@ Save it as `survey_raw.csv` in a private folder on your computer or OneDrive.
 <details class="activity"><summary>Activity 2 · Moderate — Propose balanced groups from the survey</summary>
 ```
 
-**Time** ~15 min · **Tools** Copilot Chat (Drexel account) or ChatGPT Edu
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? Copilot Chat signed in with your Drexel account). Not ChatGPT Edu: coded survey answers are still FERPA-protected student records.
 
 **Goal.** Get a first draft of groups that meets your criteria, and understand the trade-offs.
 
@@ -120,7 +120,7 @@ Save it as `survey_raw.csv` in a private folder on your computer or OneDrive.
 <details class="activity"><summary>Activity 3 · Advanced — Create the groups in Canvas with the API</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu or Claude (to write the script, using no real data), Python, a Canvas practice course
+**Time** ~20 min · **Tools** Copilot Premium, ChatGPT Edu, or Claude (to write the script, using no real data), Python, a Canvas practice course
 
 **Goal.** Put the groups into Canvas without adding 12 students by hand, and without giving an AI tool your token or roster.
 
@@ -128,11 +128,11 @@ Save it as `survey_raw.csv` in a private folder on your computer or OneDrive.
 
 1. **Create a Canvas access token.** In Canvas, go to **Account → Settings** and click **+ New Access Token**. Give it a purpose ("group setup") and set an expiration date a few days out. Copy it once; Canvas won't show it again. Treat it like your password: anyone with it can act as you in Canvas.
 2. **Store it outside your script.** On a Mac, in Terminal: `export CANVAS_TOKEN="paste-token-here"`. On Windows PowerShell: `$env:CANVAS_TOKEN="paste-token-here"`. Never paste the token into an AI chat or save it in a file you share.
-3. **Add Canvas user IDs to your crosswalk.** The script needs each student's Canvas ID. In the practice course, open **People**, click a student, and read the number at the end of the URL. Add a `canvas_user_id` column to `crosswalk.csv`. This file still stays local.
+3. **Add Canvas user IDs to your crosswalk.** The script needs each student's Canvas ID. In the practice course, open **People**, click a student, and read the number at the end of the URL. Add a `canvas_user_id` column to `crosswalk.csv`. This file still stays local. A practice course has no real students, so there is no one to click yet: ask [ITG](mailto:itg@drexel.edu) whether test students can be added to your sandbox, or stop at the script's dry run and run it for real in your live course once you've checked it.
 
 **Steps.**
 
-1. Ask ChatGPT Edu or Claude to write the script. Describe the files; don't upload them:
+1. Ask Copilot Premium, ChatGPT Edu, or Claude to write the script. Describe the files; don't upload them:
 
    > Write a Python script called make_groups.py. It reads groups_coded.csv (columns: code, group) and crosswalk.csv (columns: code, name, email, canvas_user_id), joins them on code, and uses the Canvas REST API to (1) create a group category called "Project Groups" in course COURSE_ID, (2) create one group per group number, and (3) add each student to their group. Read the Canvas base URL and course ID from variables at the top of the script and the token from the CANVAS_TOKEN environment variable. Add a --dry-run option that prints what it would do without changing anything. Use the requests library. Explain each step in comments for someone new to Python.
 
@@ -158,7 +158,7 @@ Save it as `survey_raw.csv` in a private folder on your computer or OneDrive.
 <details class="activity"><summary>Activity 4 · Advanced — Update course pages and due dates for a new term</summary>
 ```
 
-**Time** ~20 min · **Tools** ChatGPT Edu or Claude (course content only), Python, a Canvas practice course
+**Time** ~20 min · **Tools** Copilot Premium, ChatGPT Edu, or Claude (course content only), Python, a Canvas practice course
 
 **Goal.** Update a course shell copied from last term (dates, term names, outdated text) without editing every page by hand.
 
@@ -166,9 +166,9 @@ Save it as `survey_raw.csv` in a private folder on your computer or OneDrive.
 
 1. Export a backup of the course (**Settings → Export Course Content**).
 2. Ask AI to write a script, `export_pages.py`, that downloads every page in the course to a local folder as one HTML file per page. It uses `GET /api/v1/courses/:course_id/pages` to list them and `GET /api/v1/courses/:course_id/pages/:url` to get each body.
-3. Revise the content. Check first that the pages contain no student names, grades, or feedback. Then open a few in ChatGPT Edu or Claude and ask, for example:
+3. Revise the content. Check first that the pages contain no student names, grades, or feedback. Then open a few in Copilot Premium (or ChatGPT Edu, or Claude if the content is Low Risk only) and ask, for example:
 
-   > Update this course page for Fall 2026: change term references from Fall 2025, flag any dates that need my attention rather than guessing them, and list every change you made. Keep the HTML structure and links intact.
+   > Update this course page for [new term]: change term references from [last term], flag any dates that need my attention rather than guessing them, and list every change you made. Keep the HTML structure and links intact.
 
 4. Compare each revised file with the original before accepting it. Word's **Compare** feature or any text-diff tool works.
 5. Ask AI for a second script, `update_pages.py`, that uploads the revised files with `PUT /api/v1/courses/:course_id/pages/:url` (field `wiki_page[body]`), with a `--dry-run` option. Run it in the practice course first.
@@ -189,9 +189,9 @@ Save it as `survey_raw.csv` in a private folder on your computer or OneDrive.
 | Step | Contains student data? | Tools to use |
 |---|---|---|
 | De-identifying the survey | Yes | Excel on your computer. No AI needed. |
-| Forming groups from the coded survey | Yes, coded | Copilot Chat (Drexel account) or ChatGPT Edu. Or have AI write a script and run it locally. |
-| Writing API scripts | No (describe files, don't upload them) | ChatGPT Edu, Copilot Chat, or Claude |
-| Revising course pages | Usually no. Check first. | ChatGPT Edu, Copilot Chat, or Claude if Low Risk only |
+| Forming groups from the coded survey | Yes, coded | Copilot Premium, or Copilot Chat signed in with your Drexel account (not ChatGPT Edu). Or have AI write a script and run it locally. |
+| Writing API scripts | No (describe files, don't upload them) | Copilot Premium, ChatGPT Edu, Copilot Chat, or Claude |
+| Revising course pages | Usually no. Check first. | Copilot Premium, ChatGPT Edu, Copilot Chat, or Claude if Low Risk only |
 | Running scripts with your token and crosswalk | Yes | Your computer only |
 
 ## Check your readiness
@@ -200,13 +200,13 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 <div class="readiness-quiz">
 <script type="application/json" class="quiz-data">
-{"questions": [{"q": "You removed names and emails from a survey, but the notes column says 'only student joining from Ghana.' Is the file de-identified?", "options": ["No: free-text details and rare combinations can identify a student", "Yes: names and emails are gone", "Yes, if you use ChatGPT Edu", "Only if the class is large"], "answer": 0, "explain": "Anyone who knows the class could identify that student. Delete free text or replace it with neutral flags, and generalize rare combinations."}, {"q": "Where should your Canvas access token go?", "options": ["An environment variable on your own computer", "Into the AI chat so it can test the script", "Hard-coded in a script you share with colleagues", "In the course syllabus"], "answer": 0, "explain": "The token lets anyone act as you in Canvas. Keep it local, give it a short expiration, and delete it when you're done."}, {"q": "Which tool is appropriate for proposing groups from a coded student survey?", "options": ["Copilot Chat signed in with your Drexel account, or ChatGPT Edu", "Claude, since the names were removed", "A personal ChatGPT account", "Any tool, since the data is coded"], "answer": 0, "explain": "Coded survey answers are still education records if you can link them back. Use Drexel-approved tools only. Claude and personal tools are Low Risk Data only."}]}
+{"questions": [{"q": "You removed names and emails from a survey, but the notes column says 'only student joining from Ghana.' Is the file de-identified?", "options": ["No: free-text details and rare combinations can identify a student", "Yes: names and emails are gone", "Yes, if you use a Drexel-licensed tool", "Only if the class is large"], "answer": 0, "explain": "Anyone who knows the class could identify that student. Delete free text or replace it with neutral flags, and generalize rare combinations."}, {"q": "Where should your Canvas access token go?", "options": ["An environment variable on your own computer", "Into the AI chat so it can test the script", "Hard-coded in a script you share with colleagues", "In the course syllabus"], "answer": 0, "explain": "The token lets anyone act as you in Canvas. Keep it local, give it a short expiration, and delete it when you're done."}, {"q": "Which tool is appropriate for proposing groups from a coded student survey?", "options": ["Copilot Premium, or Copilot Chat signed in with your Drexel account", "ChatGPT Edu, since it is Drexel-licensed", "Claude, since the names were removed", "Any tool, since the data is coded"], "answer": 0, "explain": "Coded survey answers are still FERPA-protected education records if you can link them back. Copilot is the Drexel tool for student records; ChatGPT Edu is not, and Claude and personal tools are Low Risk Data only."}]}
 </script>
 </div>
 
 ## Useful resources
 
-- [Canvas REST API documentation](https://canvas.instructure.com/doc/api/) — the Groups, Group Categories, Pages, and Assignments sections cover everything on this page.
+- [Canvas REST API documentation](https://developerdocs.instructure.com/services/canvas) — the Groups, Group Categories, Pages, and Assignments sections cover everything on this page.
 - [Drexel AI Tools page](https://drexel.edu/provost/ai/tools) — approved tools and data classifications.
 - [De-identification & Synthetic Data](de-identification-synthetic-data.qmd) — more on rare combinations and re-identification risk.
 - [Coding with AI](coding-with-ai.qmd) — getting started with AI-written Python scripts.
@@ -221,7 +221,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 ::: {.callout-warning}
 ## Data rules
-Student survey answers, rosters, grades, and submissions are FERPA-protected education records. De-identify before using an AI tool, keep the crosswalk and your Canvas token on your own computer, and use only Drexel-approved tools (Copilot Chat with your Drexel account, or ChatGPT Edu) for coded student data. Claude and personal tools are Low Risk Data only. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
+Student survey answers, rosters, grades, and submissions are FERPA-protected education records. De-identify before using an AI tool, keep the crosswalk and your Canvas token on your own computer, and use Copilot (Copilot Premium, or Copilot Chat with your Drexel account) for coded student data. ChatGPT Edu is not for FERPA-protected student records, and Claude and personal tools are Low Risk Data only. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools).
 :::
 
 {{< include /_feedback-track.qmd >}}

@@ -128,13 +128,13 @@ Routine, low-stakes tasks where you know the content: reminders, recaps, announc
 Students can't get Premium; faculty and staff can opt in for free. Uploading to ChatGPT Edu does the same jobs with one extra step: copying the answer back.
 
 **Can I use it with patient data now?**  
-Drexel has approved Copilot Premium for PHI when used per University policy, but IRB protocols, data use agreements, and the minimum-necessary rule still apply. Not today, and not in ChatGPT Edu.
+Copilot is covered by Drexel's Microsoft agreement (anything you can store in your Drexel OneDrive can go into it, including PHI and student records), but IRB protocols, data use agreements, and the minimum-necessary rule still apply. Not today, and not in ChatGPT Edu.
 
 **Which tool is better?**  
 For these tasks, Copilot Premium saves the copy-paste step and is approved for more sensitive data. ChatGPT Edu is better for long back-and-forth drafting and for scheduled tasks (Core 3).
 
 **Can I upload real work documents?**  
-In Copilot Premium, yes, if they are documents your job lets you work with and they fit University policy. In ChatGPT Edu, only if they contain no PHI or other restricted data. When in doubt, make up the details.
+In Copilot Premium, yes, if they are documents your job lets you work with and they fit University policy. In ChatGPT Edu, only if they contain no PHI, restricted data, or FERPA-protected student records. When in doubt, make up the details.
 
 ## Optional References
 

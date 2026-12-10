@@ -28,11 +28,11 @@ Use approved tools, and never paste sensitive data, credentials, or API keys int
 <details class="activity"><summary>Activity 1 · Moderate — Explain and fix a broken script</summary>
 ```
 
-**Time** ~18 min · **Tools** ChatGPT Edu + R (or Python)
+**Time** ~18 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R (or Python)
 
 **Goal.** Use AI to debug code you actually understand before trusting it.
 
-**Setup.** Download the [Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1). Below are buggy scripts in R and Stata — pick your language. Each should count pedestrian-involved crashes but returns 0 (wrong column name, NAs not handled):
+**Setup.** Download the [Crash Data 2020–2024 (CSV)](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1). Below are buggy scripts in R and Stata — pick your language. Each should count pedestrian-involved crashes but doesn't: the R version stops with an error (wrong column name; R is case-sensitive), and the Stata version can give the wrong number (Stata treats missing values as larger than any number, so `> 0` counts them):
 
 **R version:**
 
@@ -52,9 +52,9 @@ count if pedestrian > 0   // variable name may differ; missings treated as large
 
 **Steps.**
 
-1. Paste the script, the column names, and the wrong result into ChatGPT Edu:
+1. Paste the script, the column names, and the error or wrong result into Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat):
 
-   > This [R/Stata] script should count Philadelphia crashes involving a pedestrian, but it returns 0 (or the wrong number). Here are the script and the actual column names. Explain what's wrong and show the **minimal** change — don't rewrite the whole thing.
+   > This [R/Stata] script should count Philadelphia crashes involving a pedestrian, but it errors out (or gives the wrong number). Here are the script and the actual column names. Explain what's wrong and show the **minimal** change — don't rewrite the whole thing.
 
 2. Apply the fix (likely the correct field name + NA handling) and run it.
 
@@ -78,7 +78,7 @@ count if pedestrian > 0   // variable name may differ; missings treated as large
 <details class="activity"><summary>Activity 2 · Moderate — Refactor with a sanity check</summary>
 ```
 
-**Time** ~15 min · **Tools** ChatGPT Edu + R or Python
+**Time** ~15 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) + R or Python
 
 **Goal.** Improve working code and add a test that would actually catch a mistake.
 
@@ -112,15 +112,15 @@ count if pedestrian > 0   // variable name may differ; missings treated as large
 
 **Goal.** See what changes when the AI can actually run your code — Claude Code executes the buggy script, reads the real error and real column names itself, fixes it, and re-runs to confirm, with you reviewing every change before it's applied.
 
-**Setup.** Make a folder (e.g., `crash-debug/`) containing two files: the buggy script from Activity 1 saved as `count_ped.R`, and the [Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) saved as `crashes.csv`. Open a terminal in that folder and start Claude Code (`claude`). You'll need R installed locally, plus a Claude Code license — it's a consumer/PI-purchased tool, not Drexel-supported. First time? See [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
+**Setup.** Make a folder (e.g., `crash-debug/`) containing two files: the buggy script from Activity 1 saved as `count_ped.R`, and the [Crash Data 2020–2024 CSV](https://hub.arcgis.com/api/v3/datasets/21154a8f1894449f839d2288726e9837_0/downloads/data?format=csv&spatialRefId=3857&where=1%3D1) saved as `crashes.csv`. Open a terminal in that folder and start Claude Code (`claude`). You'll need R installed locally, plus a paid Claude plan (personal or PI-purchased) for Claude Code — it's a consumer tool, not Drexel-supported. First time? See [Getting Started with AI Agent Harnesses](agent-harnesses-getting-started.qmd).
 
 **Steps.**
 
 1. Instead of pasting the script into a chat, point the agent at the real files and let it hit the real failure:
 
-   > Run count_ped.R in this folder. It should count pedestrian-involved crashes in crashes.csv but returns 0, which is wrong. Look at the actual column names in the CSV, figure out why the filter matches nothing, and propose a minimal fix. Show me the diff before you change anything.
+   > Run count_ped.R in this folder. It should count pedestrian-involved crashes in crashes.csv but it errors out instead. Look at the actual column names in the CSV, figure out why the filter fails, and propose a minimal fix. Show me the diff before you change anything.
 
-   Watch what it does: it runs the script, sees the 0 (or an "object not found" error) itself, inspects the CSV header itself, and explains the mismatch — no copy-paste round-trip. Review the proposed diff and approve it only if you understand it.
+   Watch what it does: it runs the script, sees the "object not found" error itself, inspects the CSV header itself, and explains the mismatch — no copy-paste round-trip. Review the proposed diff and approve it only if you understand it.
 
 2. Don't take "it ran" as "it's right." Make the agent spot-check its own fix against the raw data:
 
@@ -168,7 +168,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [GitHub Copilot](https://github.com/features/copilot) — in-editor code assistance.
+- [GitHub Copilot](https://github.com/features/copilot) — in-editor code assistance. (Not a Drexel-supported tool: Low Risk Data only.)
 - [Posit / RStudio](https://posit.co) — R/Python environment with AI integrations.
 - [Visual Studio Code](https://code.visualstudio.com) — editor with AI coding extensions.
 

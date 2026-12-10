@@ -221,7 +221,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p><a href="../tracks.html" class="track-back">← All self-paced tracks</a></p>
 <p>AI features already built into the tools you use every day at Drexel: Outlook, Zoom, and Acrobat. You don’t need a new account or a new app. Each topic shows what the feature does, how to check its output, and when to leave it off. Every page assumes you’ve done <strong><a href="../workshop1.html">Core 1</a></strong> (prompting and the Drexel data rules).</p>
-<p>These tools carry different Drexel data classifications. Copilot Premium (opt-in, faculty and staff) is approved for protected health information when used per University policy, and Copilot Chat signed in with your Drexel account for High Risk Data. Zoom AI Companion is High Risk only when the meeting is not recorded or transcribed. Acrobat AI Assistant is Moderate Risk. Each page explains what that means for real work.</p>
+<p>These tools carry different Drexel data classifications. Copilot (Copilot Premium, the opt-in for faculty and staff, or Copilot Chat signed in with your Drexel account) is covered by Drexel’s enterprise agreement with Microsoft: anything you can store in your Drexel OneDrive can go into it, including protected health information and student records. IRB protocols, data use agreements, and sponsor terms still apply, and include only what the task needs. Zoom AI Companion is High Risk only when the meeting is not recorded or transcribed. Acrobat AI Assistant is Moderate Risk. Each page explains what that means for real work.</p>
 <section id="difficulty-levels" class="level2">
 <h2 class="anchored" data-anchor-id="difficulty-levels">Difficulty levels</h2>
 <p><span class="level-badge level-novice">Novice</span> &nbsp; getting started — no prior experience needed. <span class="level-badge level-moderate">Moderate</span> &nbsp; comfortable with some AI use. <span class="level-badge level-advanced">Advanced</span> &nbsp; experienced users going deep.</p>
@@ -353,6 +353,12 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
 </style>
 <script>
 (function(){
+  // Indices 0..n-1 in random order (Fisher-Yates).
+  function shuffled(n){
+    var a=[]; for(var i=0;i<n;i++) a.push(i);
+    for(var j=n-1;j>0;j--){ var k=Math.floor(Math.random()*(j+1)); var t=a[j]; a[j]=a[k]; a[k]=t; }
+    return a;
+  }
   function init(){
     var boxes=document.querySelectorAll('.readiness-quiz');
     boxes.forEach(function(box,bi){
@@ -365,10 +371,13 @@ details.activity > *:not(summary):first-of-type{margin-top:.4rem}
       qs.forEach(function(q,qi){
         var qd=document.createElement('div'); qd.className='rq-q';
         var p=document.createElement('p'); p.className='rq-qtext'; p.textContent=(qi+1)+'. '+q.q; qd.appendChild(p);
-        (q.options||[]).forEach(function(opt,oi){
+        // Show options in random order; each input keeps its original index,
+        // so checking against q.answer (an original index) still works.
+        var opts=q.options||[];
+        shuffled(opts.length).forEach(function(oi){
           var lab=document.createElement('label'); lab.className='rq-opt';
           var inp=document.createElement('input'); inp.type='radio'; inp.name='rq_'+bi+'_'+qi; inp.value=oi;
-          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opt)); qd.appendChild(lab);
+          lab.appendChild(inp); lab.appendChild(document.createTextNode(' '+opts[oi])); qd.appendChild(lab);
         });
         var fb=document.createElement('div'); fb.className='rq-fb'; qd.appendChild(fb);
         wrap.appendChild(qd);

@@ -20,6 +20,21 @@ title: "Data Security & Classification Deep-Dive"
 
 Every AI decision starts with one question: how sensitive is this data, and is this tool approved for it? Drexel publishes which tools may be used with which data levels. Identifiable records, PHI, protected student data, and contract material have strict limits.
 
+Drexel sorts data into four levels ([Data Classification Levels](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082/Data-Classification-Levels); Drexel marks the scheme as interim):
+
+| Level | Examples | AI tools |
+|---|---|---|
+| **Low Risk** | Public information, published reports, public datasets | Any tool, including consumer tools |
+| **Moderate Risk** | FERPA-protected student information, personnel records, coursework | Copilot, or Adobe's AI tools (Acrobat AI Assistant, Express) for documents; not ChatGPT Edu, not consumer tools |
+| **High Risk** | PHI, Social Security numbers, human research data, export-controlled data | Copilot only, within your IRB protocol, data use agreement, and sponsor terms |
+| **Restricted** | Data that must stay off Drexel's network | **No AI tool, ever** |
+
+The short version for Drexel's main tools ([Tools & Access](../tools.qmd) has the full table):
+
+- **Copilot** (Copilot Premium, or Copilot Chat signed in with your Drexel account): approved up to **High Risk Data**. Drexel has an enterprise agreement with Microsoft, and the rule of thumb is: anything you can store in your Drexel OneDrive can go into Copilot. Never Restricted data. IRB protocols, data use agreements, and sponsor terms still apply.
+- **ChatGPT Edu**: fine for everyday Drexel work, but **no PHI or other High Risk data, no restricted data, and no FERPA-protected student records** (grades, student work tied to names, advising notes). Directory information not marked confidential is OK.
+- **Consumer tools** (Claude, personal ChatGPT, Gemini, and similar): **Low Risk Data only.**
+
 When a tool isn't cleared for your data, the move is to de-identify, use synthetic data, or switch to an approved tool — not to make an exception.
 
 ## Practice activities
@@ -28,7 +43,7 @@ When a tool isn't cleared for your data, the move is to de-identify, use synthet
 <details class="activity"><summary>Activity 1 · Novice — Classify and match</summary>
 ```
 
-**Time** ~15 min · **Tools** Drexel AI Tools page + ChatGPT Edu
+**Time** ~15 min · **Tools** Drexel AI Tools page + Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat)
 
 **Goal.** Map your data to the right tools.
 
@@ -42,7 +57,7 @@ When a tool isn't cleared for your data, the move is to de-identify, use synthet
 
 **Steps.**
 
-1. For each scenario, classify the data sensitivity (Public / Low Risk / Moderate Risk / High Risk) and identify which Drexel-approved tools may be used. Check the [AI Tools page](https://drexel.edu/provost/ai/tools). (Drexel's [interim classification scheme](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20082) also defines a fourth, stricter **Restricted** tier for data requiring non-networked storage — none of the AI tools here are approved for it.)
+1. For each scenario, classify the data sensitivity (Low / Moderate / High Risk / Restricted, using the table above) and identify which Drexel-approved tools may be used. Check the [AI Tools page](https://drexel.edu/provost/ai/tools).
 
 2. Sanity-check with AI:
 
@@ -50,7 +65,7 @@ When a tool isn't cleared for your data, the move is to de-identify, use synthet
 
 3. Compare the AI’s answer to your own classification. Flag any disagreement and resolve it using the official policy, not the AI’s guess.
 
-**Expected result.** A completed classification for all three scenarios, with the tool(s) allowed for each. The crash data is likely Low Risk (de-identified, no FERPA/HIPAA data); the student email contains FERPA-protected records (Moderate or High Risk — ChatGPT Edu may be acceptable but check policy); the budget with names and salaries is at least Moderate Risk.
+**Expected result.** A completed classification for all three scenarios, with the tool(s) allowed for each. The crash data is likely Low Risk (de-identified, no FERPA/HIPAA data); the student email contains FERPA-protected student information (Moderate Risk), so it belongs in **Copilot** (Copilot Premium, or Copilot Chat signed in with your Drexel account), **not ChatGPT Edu**; the budget with names and salaries is personnel information (Moderate Risk), so Copilot again, not ChatGPT Edu.
 
 **Check your work.** Verify against Drexel’s official AI Tools page, not the AI’s guess. The AI may under-classify.
 
@@ -66,7 +81,7 @@ When a tool isn't cleared for your data, the move is to de-identify, use synthet
 <details class="activity"><summary>Activity 2 · Novice — Substitute safely</summary>
 ```
 
-**Time** ~12 min · **Tools** ChatGPT Edu (fabricated data only)
+**Time** ~12 min · **Tools** Copilot Premium (No Premium? ChatGPT Edu or Copilot Chat) (fabricated data only)
 
 **Goal.** Make sensitive data safe for a given tool.
 
