@@ -161,8 +161,8 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading Material**, and online where linked:
 
-- [**Beyond Vibes: How to Actually Evaluate AI Agents (Simon Wisdom)**](https://medium.com/data-analytics-at-nesta/how-to-evaluate-ai-agents-from-ground-truth-to-llm-as-judge-part-1-426de60f4710) — rigor in evaluation thinking (transferable).
-- [**Making Classifier Evaluation Less Confusing**](https://mindfulmodeler.substack.com/p/making-classifier-evaluation-less) — clear thinking about metrics.
+- [**A Positive Spin: Large Language Models Can Help Directors Evaluate Programs Through Their Patients' Own Words (Flaherty & Oliver, 2025)**](https://doi.org/10.1097/PR9.0000000000001219) — uses ChatGPT alongside manual review to theme open-ended participant feedback from a pain-education program for program evaluation.
+- [**Human-Led and LLM-Assisted Hybrid Deductive–Inductive Workflows for Qualitative Analysis (Bang et al., 2026)**](https://doi.org/10.1093/jamia/ocag123) — LLM coding produced valid, complementary themes, but 3% of quotations were fully hallucinated; keep humans in the loop.
 
 ## Useful resources
 

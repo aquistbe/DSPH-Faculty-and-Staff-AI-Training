@@ -167,8 +167,8 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 
 Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading Material**, and online where linked:
 
-- [**How Responsible AI Changes in the Agent Era**](https://www.turingpost.com/p/how-responsible-ai-changes-in-the-agent-era) — responsibility as AI gains autonomy.
-- [**AI and Humans: Making the Relationship Work (Schneier)**](https://www.schneier.com/blog/archives/2026/01/ai-humans-making-the-relationship-work.html) — where humans must stay in the loop.
+- [**AI-Supported Academic Advising: Exploring ChatGPT's Current State and Future Potential (Akiba & Fraboni, 2023)**](https://doi.org/10.3390/educsci13090885) — ChatGPT answers to common student advising questions were generally sound; it can complement, not replace, human advisers.
+- [**A Generative AI Clinical Clerkship Mentor Compared With Student Mentors (Ebihara et al., 2025)**](https://doi.org/10.2196/76702) — a ChatGPT-based mentor matched senior student mentors on written advice, but students rated it neutral for feedback guidance and anxiety reduction.
 
 ## Useful resources
 

@@ -155,7 +155,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 - [**Thoughts About the Roles of AI for Statistics**](https://hbiostat.org/talks/ai.html) — where AI fits — and doesn't — in statistical work.
 - [**AI and Survey Sampling Problems (Sharon Lohr)**](https://www.sharonlohr.com/blog/2026/6/10/ai-and-sampling-problems) — caution on sampling and inference.
-- [**When Is Detecting AI-Generated Text Worthwhile? (Gelman)**](https://statmodeling.stat.columbia.edu/2026/06/06/when-is-detecting-ai-generated-text-worthwhile/) — statistical thinking applied to AI.
+- [**Classifying 25 Misinterpretations of Statistical Tests: A Comparison of Six Large Language Models (Rovetta et al., 2026)**](https://doi.org/10.1186/s12874-026-03005-w) — LLMs usually rejected classic p-value and CI fallacies, but their explanations often introduced new ones.
 
 ## Useful resources
 

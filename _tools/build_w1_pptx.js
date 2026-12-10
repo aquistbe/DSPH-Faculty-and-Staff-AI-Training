@@ -104,7 +104,7 @@ function titleSlide(eyebrow, head, sub, leftName, leftRole, right, notes, dept) 
 titleSlide('AI WORKSHOPS FOR DSPH', 'Foundations & Capabilities',
   'What generative AI is, which Drexel tools to use, and how to ask for what you need. No experience needed.',
   'Alex Quistberg, PhD, MPH', 'Associate Research Professor · Department of Environmental & Occupational Health',
-  'Core 1 · Fall 2026 · on Zoom',
+  'Core 1 · on Zoom',
   'No experience needed. If you have never opened Copilot or ChatGPT, you are in the right room. By the end of the hour, everyone will have used Copilot Premium (or ChatGPT Edu, for students and anyone without Premium) for a real task.', true);
 
 // 2 Goals
@@ -141,14 +141,14 @@ column(s, X + cw + gap, 2.95 + ch + 0.45, cw, ch, 'Hallucination', C.crimson, ['
 
 // 6 Tools
 s = content('TOOLS & DATA', 'Which Tool, and the One Data Rule',
-  "For Drexel work, our main tool is Microsoft 365 Copilot Premium: free for faculty and professional staff who opt in. Students and anyone without Premium use ChatGPT Edu. Personal accounts and other tools are for public information only. The rule: sensitive information goes only into a tool approved for it. Copilot Premium is approved for PHI when used per University policy; ChatGPT Edu is not. Research data also needs the PI's OK and the IRB protocol. Today, fictional material only. Point to the Tools & Access page for the full list; do not walk through every tool and data classification here.");
+  "For Drexel work, our main tool is Microsoft 365 Copilot Premium: free for faculty and professional staff who opt in. Students and anyone without Premium use ChatGPT Edu. Personal accounts and other tools are for public information only. The rule: sensitive information goes only into a tool approved for it. Copilot (Premium, or Copilot Chat signed in with your Drexel account) is approved up to High Risk Data: anything you can store in your Drexel OneDrive, including PHI and FERPA student records. ChatGPT Edu: no PHI, restricted data, or FERPA records. Consumer tools: Low Risk Data only. Research data also needs the PI's OK and the IRB protocol. Today, fictional material only. Point to the Tools & Access page for the full list; do not walk through every tool and data classification here.");
 column(s, X, 2.95, cw, 4.6, 'Which tool to use', C.teal, [
   [B('Copilot Premium'), T(': main tool; faculty and staff opt in')],
   [B('ChatGPT Edu'), T(': second tool; students’ main tool')],
   'Personal ChatGPT, Claude, Gemini: public or low-risk information only']);
 column(s, X + cw + gap, 2.95, cw, 4.6, 'Only in an approved tool', C.crimson, [
   'Health information, student records, SSNs, identifiable research data',
-  'Copilot Premium is approved for PHI; ChatGPT Edu is not',
+  'Copilot: anything you can store in your Drexel OneDrive, incl. PHI and student records. ChatGPT Edu: no PHI or student records',
   'Research data also needs your PI’s OK and the IRB protocol',
   'Today: fictional or non-sensitive material only']);
 

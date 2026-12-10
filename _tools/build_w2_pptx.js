@@ -119,7 +119,7 @@ const cw = 8.6, gap = 0.55;
 titleSlide('AI WORKSHOPS FOR DSPH', 'Workflow Enhancement',
   'Start from your own plan, then let Copilot draft or refine, right inside Word, Outlook, and Excel',
   'Alex Quistberg, PhD, MPH', 'Associate Research Professor · Department of Environmental & Occupational Health',
-  'Core 2 · Fall 2026 · on Zoom',
+  'Core 2 · on Zoom',
   'On Zoom. Paste the Core 2 page link and the demo-file links in the chat now. The session runs on Copilot Premium inside Word, Outlook, and Excel; students and anyone without Premium follow the No Premium? notes in ChatGPT Edu. Two ideas run through the hour: plan first, then decide whether AI drafts or refines.', true);
 
 // 2 Goals
@@ -141,7 +141,7 @@ section('01', 'Plan First, Then Draft or Refine', 'Your plan comes before any AI
 
 // 5-7 Figures and cards
 imageSlide(5, 'Before AI, write a few bullets: the point, who it is for, the key facts. Two minutes. AI then drafts from your plan or refines what you wrote, and you check the result against your plan.');
-imageSlide(6, 'The center of the session. AI drafts from your outline: routine, low stakes, you know the content. You write, AI refines: your expertise, judgment, or voice is the point, or the stakes are high. Leave AI out: sensitive information and the decision itself. Ask in the chat for one task per column.');
+imageSlide(6, 'The center of the session. AI drafts from your outline: routine, low stakes, you know the content. You write, AI refines: your expertise, judgment, or voice is the point, or the stakes are high. Leave AI out: sensitive information in a tool not approved for it, and the decision itself. Ask in the chat for one task per column.');
 imageSlide(7, 'Each prompt asks for a list, not a rewrite. You stay the author; AI is the second reader. Inconsistencies are the sleeper hit: dates that do not match, a name spelled two ways, a number that changes between sections.');
 
 // 8 Tools
@@ -153,9 +153,9 @@ cardRow(s, [
 callout(s, 'Copilot Premium is free for faculty and professional staff. Opt in through the Drexel Service Desk.', 7.3);
 
 // 9 Data rule
-s = content('TOOLS & DATA', 'Same Data Rule as Core 1', 'Same rule as Core 1. Copilot Premium is approved for PHI when used per University policy; ChatGPT Edu is not. IRB protocols, data use agreements, and the minimum-necessary rule still apply. Today it is demo files only, with Work IQ off.');
+s = content('TOOLS & DATA', 'Same Data Rule as Core 1', 'Same rule as Core 1. Copilot (Premium, or Copilot Chat signed in with your Drexel account) is approved up to High Risk Data: anything you can store in your Drexel OneDrive, including PHI and FERPA student records. ChatGPT Edu: no PHI, restricted data, or FERPA records. Consumer tools: Low Risk Data only. IRB protocols, data use agreements, and the minimum-necessary rule still apply. Today it is demo files only, with Work IQ off.');
 column(s, X, 2.95, cw, 4.9, 'Fine to use', C.teal, ['Your own drafts, notes, and announcements', 'Committee and project email without sensitive details', 'Public documents and published papers', 'Made-up versions of anything sensitive']);
-column(s, X + cw + gap, 2.95, cw, 4.9, 'Only in an approved tool', C.crimson, ['Health information, student records, SSNs, identifiable research data', 'Copilot Premium is approved for PHI; ChatGPT Edu is not', 'Today: demo files only, Work IQ off', 'When in doubt, leave it out or make the details up']);
+column(s, X + cw + gap, 2.95, cw, 4.9, 'Only in an approved tool', C.crimson, ['Health information, student records, SSNs, identifiable research data', 'Copilot: anything you can store in your Drexel OneDrive, incl. PHI and student records. ChatGPT Edu: no PHI or student records', 'Today: demo files only, Work IQ off', 'When in doubt, leave it out or make the details up']);
 
 // 10 Section
 section('02', 'Check Before You Use It', 'Three quick questions before anything leaves your hands.');

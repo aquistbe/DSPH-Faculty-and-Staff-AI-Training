@@ -424,7 +424,7 @@
     "href": "tracks/statistical-interpretation.html#recommended-readings",
     "title": "Statistical Interpretation across Stata, R & Python",
     "section": "Recommended readings",
-    "text": "Recommended readings\nAvailable in the shared OneDrive folder Staff Faculty AI Workshop → Reading Material, and online where linked:\n\nThoughts About the Roles of AI for Statistics — where AI fits — and doesn’t — in statistical work.\nAI and Survey Sampling Problems (Sharon Lohr) — caution on sampling and inference.\nWhen Is Detecting AI-Generated Text Worthwhile? (Gelman) — statistical thinking applied to AI."
+    "text": "Recommended readings\nAvailable in the shared OneDrive folder Staff Faculty AI Workshop → Reading Material, and online where linked:\n\nThoughts About the Roles of AI for Statistics — where AI fits — and doesn’t — in statistical work.\nAI and Survey Sampling Problems (Sharon Lohr) — caution on sampling and inference.\nClassifying 25 Misinterpretations of Statistical Tests: A Comparison of Six Large Language Models (Rovetta et al., 2026) — LLMs usually rejected classic p-value and CI fallacies, but their explanations often introduced new ones."
   },
   {
     "objectID": "tracks/statistical-interpretation.html#useful-resources",
@@ -718,7 +718,7 @@
     "href": "tracks/multilingual-materials.html#recommended-readings",
     "title": "Multilingual & Culturally-Adapted Materials",
     "section": "Recommended readings",
-    "text": "Recommended readings\nAvailable in the shared OneDrive folder Staff Faculty AI Workshop → Reading Material, and online where linked:\n\nWatch Your Tone: Language Machines as Writing Technology — how language models handle voice and nuance.\nA Framework for Technical Writing in the Age of LLMs — accuracy discipline that applies across languages."
+    "text": "Recommended readings\nAvailable in the shared OneDrive folder Staff Faculty AI Workshop → Reading Material, and online where linked:\n\nEvaluating a Large Language Model in Translating Patient Instructions to Spanish (Ray et al., 2025) — GPT-4o Spanish translations of pediatric instructions were equivalent in quality to professional translators’, though human review remains essential.\nHuman-in-the-Loop Strategies for AI-Enabled Translation of Discharge Instructions (Brewster et al., 2025) — ChatGPT-4o did worst in Armenian and Somali; AI drafts post-edited by professional linguists matched or beat professional translation in less time."
   },
   {
     "objectID": "tracks/multilingual-materials.html#useful-resources",
@@ -781,7 +781,7 @@
     "href": "tracks/mentoring-advising.html#recommended-readings",
     "title": "AI in Mentoring & Advising",
     "section": "Recommended readings",
-    "text": "Recommended readings\nAvailable in the shared OneDrive folder Staff Faculty AI Workshop → Reading Material, and online where linked:\n\nHow Responsible AI Changes in the Agent Era — responsibility as AI gains autonomy.\nAI and Humans: Making the Relationship Work (Schneier) — where humans must stay in the loop."
+    "text": "Recommended readings\nAvailable in the shared OneDrive folder Staff Faculty AI Workshop → Reading Material, and online where linked:\n\nAI-Supported Academic Advising: Exploring ChatGPT’s Current State and Future Potential (Akiba & Fraboni, 2023) — ChatGPT answers to common student advising questions were generally sound; it can complement, not replace, human advisers.\nA Generative AI Clinical Clerkship Mentor Compared With Student Mentors (Ebihara et al., 2025) — a ChatGPT-based mentor matched senior student mentors on written advice, but students rated it neutral for feedback guidance and anxiety reduction."
   },
   {
     "objectID": "tracks/mentoring-advising.html#useful-resources",
@@ -3609,7 +3609,7 @@
     "href": "tracks/program-evaluation.html#recommended-readings",
     "title": "Program Evaluation",
     "section": "Recommended readings",
-    "text": "Recommended readings\nAvailable in the shared OneDrive folder Staff Faculty AI Workshop → Reading Material, and online where linked:\n\nBeyond Vibes: How to Actually Evaluate AI Agents (Simon Wisdom) — rigor in evaluation thinking (transferable).\nMaking Classifier Evaluation Less Confusing — clear thinking about metrics."
+    "text": "Recommended readings\nAvailable in the shared OneDrive folder Staff Faculty AI Workshop → Reading Material, and online where linked:\n\nA Positive Spin: Large Language Models Can Help Directors Evaluate Programs Through Their Patients’ Own Words (Flaherty & Oliver, 2025) — uses ChatGPT alongside manual review to theme open-ended participant feedback from a pain-education program for program evaluation.\nHuman-Led and LLM-Assisted Hybrid Deductive–Inductive Workflows for Qualitative Analysis (Bang et al., 2026) — LLM coding produced valid, complementary themes, but 3% of quotations were fully hallucinated; keep humans in the loop."
   },
   {
     "objectID": "tracks/program-evaluation.html#useful-resources",
