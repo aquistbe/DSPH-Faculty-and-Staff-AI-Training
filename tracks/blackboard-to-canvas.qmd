@@ -19,6 +19,11 @@ title: "Moving a Course from Blackboard to Canvas with AI"
 
 ## Overview
 
+::: {.callout-tip}
+## Prefer to watch?
+The [**video walkthroughs on Drexel Streams**](https://1513041.mediaspace.kaltura.com/playlist/dedicated/1_jf9tzwks/) go with this page (DSPH AI Tools Blackboard to Canvas playlist).
+:::
+
 Drexel is [moving to Canvas](https://drexel.edu/provost/news-events/announcements/2026/January/drexel-moving-to-canvas). **Blackboard Learn Original courses become read-only on December 31, 2026.** After that, [student access ends and courses become view-only for faculty](https://drexel.edu/provost/news-events/announcements/2026/August/fall-2026-courses-in-canvas). If you have a Blackboard course you want to reuse, export it before then.
 
 Most of the move is not an AI job. **Canvas has a built-in importer for Blackboard export files**, and it brings over most pages, files, assignments, tests, and discussions. What it can't do is make the result tidy. Imported courses tend to arrive with:
@@ -284,6 +289,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 ## Useful resources
 
 - [**Quick Guide (Word, 2 pages)**](../demo-materials/Blackboard_to_Canvas_Quick_Guide.docx) — the five steps, the data rules, and both prompts on one handout.
+- [**Video walkthroughs (Drexel Streams)**](https://1513041.mediaspace.kaltura.com/playlist/dedicated/1_jf9tzwks/) — the DSPH AI Tools Blackboard to Canvas playlist.
 - [Countdown to Canvas](https://drexel.edu/countdowntocanvas) — Drexel's FAQs, training, and timeline. Questions go to the Instructional Technology Group at [itg@drexel.edu](mailto:itg@drexel.edu).
 - [Setting Up Your Course with AI](course-setup-canvas.qmd) — creating a token, forming groups, and updating pages and due dates for a new term.
 - [Assessment That Holds Up to AI](secure-points-assessment.qmd) — a good moment to rethink assessments, while you're rebuilding them anyway.
