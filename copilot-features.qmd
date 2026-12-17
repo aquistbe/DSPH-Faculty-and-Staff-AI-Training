@@ -19,6 +19,8 @@ Copilot Premium has a lot of buttons: Chat, Researcher, Analyst, Projects and Wo
 
 So the question is not "which AI is smartest?" It's "which one already has the material I need, and can it do the kind of work I want?" Pick by the job. The [table below](#which-one-do-i-reach-for) is the short version.
 
+Deciding between Copilot and another tool? See **[Copilot and Your Other AI Tools](copilot-session.qmd)**.
+
 ::: {.callout-note}
 ## Labels change often
 Microsoft updates the Copilot interface every few weeks. Names on this page match Microsoft's documentation as of December 2026, but your screen may differ. For example, Microsoft is replacing **Notebooks** with two features: **Projects** for your own work and **Workspaces** for shared team work ([Microsoft](https://support.microsoft.com/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces)). Your left pane may still say Notebooks while this rolls out. If a name here doesn't match, look for the closest match; the features themselves rarely disappear.

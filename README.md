@@ -24,6 +24,7 @@ The site is built with [Quarto](https://quarto.org). Content lives in plain-text
 - `workshop3.qmd` — Core 3 · Set It Up Once
 - `workshop5.qmd` — Core 4 · Verify, Disclose, Decide
 - `workshop4.qmd` — Elective · Documents & Visuals (Adobe)
+- `copilot-session.qmd` — Elective · Copilot and Your Other AI Tools (both decks are built by `_tools/build_copilot_session.js`)
 - `workshop6.qmd` — Elective · AI for Curriculum Development
 - `how-i-use-ai.qmd` — Elective · How I Use AI: Building This Course
 - `tracks.qmd` and `tracks/` — self-paced tracks and topics

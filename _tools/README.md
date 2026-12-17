@@ -39,4 +39,13 @@ The slide text lives in each build script, separately from the HTML deck.
 Update the script to match `slides/workshopN.html` before you rebuild, or the
 new deck will carry the old wording.
 
+**Copilot session:** one script holds the slide content and writes both the HTML
+deck and the PowerPoint. No screenshots needed.
+
+```sh
+node _tools/build_copilot_session.js
+```
+
+It borrows its styles and navigation from `slides/workshop3.html`.
+
 The Core 3 deck has no build script.

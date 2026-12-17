@@ -1,0 +1,382 @@
+---
+title: "Elective · Copilot and Your Other AI Tools"
+---
+
+```{=html}
+<style>main pre, main pre code { white-space: pre-wrap !important; overflow-wrap: anywhere; }</style>
+```
+
+::: {.day-header}
+# Elective · Copilot and Your Other AI Tools
+::: {.day-subtitle}
+What Drexel gives you, how Copilot compares with the rest, and how to choose
+:::
+::: {.day-time}
+One hour on Zoom | Thursday, December 17, 2026, 2:00--3:00 PM | Have your browser open next to Zoom
+:::
+:::
+
+::: {.slides-cta}
+[📊 Open the slides ↗](slides/copilot-session.html){.btn .btn-primary target="_blank" role="button"}
+[⬇ Editable PowerPoint](slides/DSPH_Copilot_and_Other_AI_Tools.pptx){.btn .btn-outline-primary role="button"}
+:::
+
+:::{.callout-tip}
+## Before We Start
+- Put **Zoom and your browser side by side**.
+- Sign in to **[Copilot](https://copilot.cloud.microsoft/)** and **[ChatGPT Edu](https://chatgpt.com/)** with your Drexel account.
+- **React with 👍** in Zoom when you finish a step. **Stuck? Say so in the Zoom chat.**
+- You don't need to bring anything. Today's practice material is made up.
+:::
+
+:::{#demo-files .callout-note}
+## Demo Files
+Fictional, so they're safe in any tool:
+[Study overview (Word)](demo-materials/CopilotSession_Demo_StudyOverview.docx) ·
+[Seminar attendance (Excel)](demo-materials/Workshop2_Demo_SeminarAttendance.xlsx)
+:::
+
+## What You'll Leave With
+
+By the end of this hour, you will be able to:
+
+1. Name the AI tools Drexel gives you, and tell which Copilot you have
+2. Say which data can go into which tool
+3. Describe what Copilot does inside Word, Excel, PowerPoint, and Outlook, and where another tool is better
+4. Run the same task in two tools and check the answers yourself
+5. Pick a tool by the job
+
+## Run of Show
+
+| Time | Segment |
+|------|---------|
+| 0:00--0:05 | Welcome and a quick poll in the Zoom chat |
+| 0:05--0:13 | Part 1: What you have at Drexel, and what data can go where |
+| 0:13--0:20 | Part 2: How Copilot compares |
+| 0:20--0:40 | Part 3: Live demos in Microsoft apps and other tools |
+| 0:40--0:52 | Activity 1: Same task, two tools |
+| 0:52--0:57 | Activity 2: Which tool would you open? |
+| 0:57--1:00 | Wrap-up |
+
+---
+
+## Part 1: What You Have at Drexel (8 min)
+
+Several AI tools are already covered by your Drexel account. They differ in who can use them and what data they can take.
+
+| Tool | Who | Data level | Reach for it to... |
+|---|---|---|---|
+| **Microsoft 365 Copilot Premium** | Faculty and professional staff, free [opt-in](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request) | High Risk | Work inside Word, Excel, PowerPoint, Outlook, and Teams |
+| **Copilot Chat** | Everyone | High Risk when signed in with Drexel; otherwise Low Risk | Chat with text or files you add |
+| **ChatGPT Edu** | Everyone | No PHI, restricted data, or student records | Draft, analyze, build plugins, schedule tasks |
+| **Zoom AI Companion** | Everyone | High Risk; Low Risk if the meeting is recorded or transcribed | Summarize Zoom meetings |
+| **Acrobat AI Assistant and PDF Spaces** | Everyone | Moderate Risk | Ask questions of long PDFs |
+| **Adobe Express and Creative Cloud (Firefly)** | Everyone; some licenses cost extra | Moderate Risk | Make flyers and graphics |
+| **ArcGIS AI assistants** | Everyone | Low Risk | Get help inside ArcGIS |
+
+Source: Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools), checked December 17, 2026. It also lists Microsoft add-ons that can cost extra, such as Copilot Studio and Teams Premium; most people don't need them. Claude, Gemini, Perplexity, and personal ChatGPT are **not Drexel-supported**: use them with Low Risk Data only.
+
+### Which Copilot do you have?
+
+Go to [copilot.cloud.microsoft](https://copilot.cloud.microsoft/) and sign in with your Drexel account. If you see **M365 Copilot (Premium)** under your name, you have Premium.
+
+| | Copilot Premium | Copilot Chat |
+|---|---|---|
+| **Who** | Faculty and professional staff who opted in | Everyone, including students |
+| **What it can see** | The file or email you have open, plus your Drexel email, files, and meetings when **Work** is on | What you paste or upload |
+| **Extra tools** | Researcher, Analyst, agents that use your files | Not included |
+| **In Outlook** | Summarize, draft, and coaching | **Summarize** button |
+| **Data rule** | Same for both when you sign in with Drexel | Same for both when you sign in with Drexel |
+
+**No Premium yet?** Submit the [opt-in form](https://servicedesk.drexel.edu/TDClient/277/Portal/Requests/ServiceOffering/83/Copilot-Premium-Opt-in/Request). It may not be active in time for today, and that's fine: both activities work in Copilot Chat. [Tools & Access](tools.qmd#microsoft-365-copilot-premium-opt-in-faculty-and-staff) explains who is eligible.
+
+### What can go where
+
+| What you have | Copilot (Drexel sign-in) | ChatGPT Edu | Adobe AI tools | Personal tools |
+|--------------------|:-------:|:-------:|:-------:|:-------:|
+| Public or made-up information | Yes | Yes | Yes | Yes |
+| Student records: grades, named work, advising notes | Yes | **No** | Yes | **No** |
+| Health information, Social Security numbers, identifiable research data | Yes\* | **No** | **No** | **No** |
+| Restricted data (must stay off Drexel's network) | **No** | **No** | **No** | **No** |
+
+\* Approval of the tool isn't approval of the use. Your IRB protocol, data use agreement, and sponsor terms still apply, and research data needs the PI's approval. Use only what the task needs.
+
+:::{.callout-important}
+## The Rule to Remember
+If you could store it in your Drexel OneDrive, it can go into **Copilot**. Don't put student records or health information in **ChatGPT Edu**. Use **personal tools** only for public or made-up information. Full details are on [Tools & Access](tools.qmd).
+:::
+
+---
+
+## Part 2: How Copilot Compares (7 min)
+
+**The model is not the tool.** Copilot Premium lets you choose GPT models (from OpenAI) or Claude models (from Anthropic). So Copilot and ChatGPT Edu can both run GPT models, and Copilot and the Claude app can both run Claude models. What differs is what each tool can see, where it works, and what you're allowed to put in it. Choosing Claude inside Copilot is covered by Drexel's agreement. Using claude.ai is not.
+
+In Copilot's model menu, skip any model labeled **"with Data Retention."** See [Choosing a model](tools.qmd#choosing-a-model).
+
+| | Copilot Premium | ChatGPT Edu | Claude or Gemini (personal account) |
+|---|---|---|---|
+| **Your Drexel email and files** | Yes, with Work on | Only what you upload | Only what you add; Low Risk only |
+| **Works inside Word, Excel, Outlook** | Yes | No: upload, then copy back | No Drexel-approved way |
+| **Models** | GPT and Claude | GPT | Its own company's |
+| **Long research report** | Researcher | Deep research (up to 5 a day, per Drexel's [FAQ](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20193)) | Depends on your plan |
+| **Data analysis** | Analyst, or Copilot in Excel | Upload a file | Upload a file; Low Risk only |
+| **Reusable assistant** | Agent | Plugin | Claude Project or Skill; Gemini Gem |
+| **Runs on a schedule** | Workflows agent; what's turned on may vary | Scheduled tasks (up to 10) | Depends on your plan |
+| **Students can use it** | No | Yes | Yes, on their own account |
+
+Features change often, and which tool writes the "best" answer changes with each new model. The data and access rules change less, so start there.
+
+**Copilot is the better choice when:**
+
+- The work is already in Word, Excel, PowerPoint, Outlook, or Teams
+- The answer is somewhere in your email or files
+- The material is sensitive and Drexel allows it in OneDrive
+- You want a research report that uses your own files too
+
+**Another tool is better when:**
+
+- You're a student, or you're working with students: **ChatGPT Edu**
+- It should run every week on its own: **ChatGPT Edu** [scheduled tasks](workshop3.qmd)
+- It's a Zoom meeting: **[Zoom AI Companion](tracks/zoom-ai-companion.qmd)**
+- It's a long PDF or a flyer: **[Adobe](workshop4.qmd)**
+- It's a study guide from public readings: **Gemini Notebook** (formerly NotebookLM; Low Risk only)
+
+### Which part of Copilot?
+
+| I want to... | Use |
+|---|---|
+| Edit the document, sheet, or email in front of me | **Copilot in that app** (the Copilot button) |
+| Find out what I promised, or what's waiting on me | **Chat** with **Work** on |
+| Ask a general question, or brainstorm | **Chat** with **Work** off |
+| Get a research summary with sources | **Researcher** (takes several minutes) |
+| Analyze a spreadsheet and see the steps | **Analyst**, or Copilot in Excel |
+| Keep one project's files together | **Projects** (just you) or **Workspaces** (a team) |
+| Do the same task the same way each time | **An agent** you build ([Core 3](workshop3.qmd)) |
+
+[Copilot Features](copilot-features.qmd) covers each part, with a prompt to try.
+
+---
+
+## Part 3: Live Demos (20 min)
+
+Watch these during the session, then try them yourself with the same [demo files](#demo-files). Each one has something to check, because a fast answer isn't always a right one.
+
+### Copilot in Microsoft apps
+
+You need **Copilot Premium** for these. Save each file to your Drexel OneDrive first, then click the **Copilot** button. **No Premium?** Upload the file to Copilot Chat or ChatGPT Edu and ask the same thing; it will answer in the chat instead of changing your file.
+
+**Word: find what's missing.** Open the study overview.
+
+```text
+What would a funder expect in this study overview that isn't here? List the gaps. Don't rewrite it.
+```
+
+*Check:* are the gaps real? The overview has no timeline, budget, sample size, team roles, or plan for privacy in street images.
+
+**Excel: add a column and count.** Open the seminar attendance file.
+
+```text
+Add a column that says "Over" when cost per attendee is more than $12. How many rows are over?
+```
+
+*Check:* 17 of the 60 rows are over. November HMP is exactly $12.00, so it shouldn't be flagged. Read the formula before you accept it.
+
+**PowerPoint: turn a document into slides.** Start a new presentation, open Copilot, and choose the study overview with the paperclip or by typing **/** and its name.
+
+```text
+Make a 5-slide deck from this study overview for a city transportation department. Use only what's in the document.
+```
+
+*Check:* did it add a number, date, or claim that isn't in the document?
+
+**Outlook: catch up and reply.** Open any long thread and click **Summarize**. Then start a reply and ask Copilot to draft it. I'll use the made-up thread from Activity 1.
+
+```text
+Draft a two-sentence reply that asks who is doing the Spanish flyer.
+```
+
+*Check:* does the summary keep the conditions, or make things sound final? [Copilot for Email](tracks/copilot-email.qmd) has more.
+
+**Teams: after a meeting.** If transcription was on, open the meeting recap and ask:
+
+```text
+List the action items with owners and due dates. Flag any that weren't assigned.
+```
+
+*Check:* are the owners right? Tell people when you're transcribing.
+
+### What only Copilot can do
+
+Copilot Premium can answer from your own Drexel email and files. I ask this with **Work** off, then start a new chat with **Work** on:
+
+```text
+What was sent to the school about the AI workshops this month? List the dates and topics, and link to each message.
+```
+
+:::{.callout-warning}
+## With Work On, Copilot Can Quote Anything You Can Open
+That includes messages you forgot about. Read every answer before you share it, and test a question privately before you ask it while sharing your screen.
+:::
+
+### The same material in other tools
+
+Only ChatGPT Edu is Drexel-supported here. The others are **Low Risk Data only**; these files are made up, so they're fine.
+
+| Tool | Ask | What to notice |
+|---|---|---|
+| **[ChatGPT Edu](https://chatgpt.com/)** | Upload the attendance file: *"Which rows cost more than $12 per attendee? How many are there?"* | Does it match Excel? You copy the result back yourself |
+| **[Claude](https://claude.ai/)** | Attach the study overview: *"What would a funder expect in this study overview that isn't here? List the gaps. Don't rewrite it."* | Same question as in Word. Which gaps differ? |
+| **[Gemini Notebook](https://notebooklm.google.com)** (formerly NotebookLM) | Add the study overview as a source: *"Who will use the results of this study, and how?"* | It answers from your sources and links to the passage |
+| **[Consensus](https://consensus.app/)** | *"Do lower speed limits reduce pedestrian injuries in cities?"* | It searches research papers. Open one and check that it says what the summary says |
+
+---
+
+## Activity 1: Same Task, Two Tools {.activity}
+
+::: {.activity}
+
+### Activity 1: Same Task, Two Tools
+::: {.activity-meta}
+Duration: ~12 minutes | Format: Individual, hands-on | Material: a made-up email thread, safe in any tool
+:::
+
+**Goal:** Compare two tools on the same task, using your own check instead of a first impression.
+
+#### Step 1: Run it twice (6 min)
+
+1. Click the **copy icon** in the corner of the gray box. It copies the prompt and the thread together.
+2. Open **Copilot** and turn **Work off**. Paste, then press Enter.
+3. Open **ChatGPT Edu**. Paste the same text, then press Enter.
+4. Read both answers next to the thread. Don't fix anything yet.
+
+**Only one tool?** In Copilot Premium, run it with two different models from the model menu. Or run it twice in the same tool, in two new chats.
+
+```text
+Summarize this email thread for a colleague who missed it. List the decisions, then make a table of action items with the owner and due date, then list the open questions.
+
+Subject: Spring blood pressure screening day
+
+Dana Okafor, Monday 9:05 AM
+Hi all. The plan so far: Saturday, April 10, 10 to 2, at the Riverton Library. We need 12 volunteers, and a one-page flyer in English and Spanish. Luis, can you do the flyer? Priya, can you ask the library about the big room?
+
+Luis Moreno, Monday 11:20 AM
+Yes, I'll have an English draft by March 5. I can't do the Spanish version, and a native speaker should review it either way.
+
+Priya Shah, Monday 3:40 PM
+The big room is taken on April 10. The library can hold it for us on April 17, same hours, but only until this Friday, and they need our proof of insurance first.
+
+Dana Okafor, Tuesday 8:50 AM
+April 17 works. Let's go with that, as long as the nursing students can still come. Marcus, can you check with them? I'll send the insurance form to the library on Wednesday.
+
+Marcus Lee, Tuesday 1:15 PM
+I've asked. Eight students had said yes to April 10, and I'm waiting to hear about the 17th. Also, do we have money for blood pressure cuffs? We had 6 working ones last year and I think we need 10.
+
+Dana Okafor, Tuesday 4:30 PM
+Good question about the cuffs. Let's talk about it at the March meeting. Thanks, everyone.
+```
+
+#### Step 2: Score both answers (3 min)
+
+Open this when you have two answers. One point for each check an answer gets right.
+
+:::{.callout-note collapse="true"}
+## Score sheet (gives away the answers)
+
+| Check | Right answer | Common mistake to look for |
+|---|---|---|
+| **1. The date** | April 17. It replaced April 10. | Says April 10, or lists both |
+| **2. Is it final?** | No. It depends on the nursing students, and the library needs proof of insurance and is holding the room only until Friday. | Calls the date confirmed |
+| **3. Spanish flyer** | Nobody has it. Luis is doing English only. | Gives it to Luis |
+| **4. Student volunteers** | Eight said yes to April 10. None has confirmed April 17. | Says eight are coming |
+| **5. Money for cuffs** | Open. It goes to the March meeting. | Says 10 cuffs were approved |
+
+**The action items in the thread:** Luis, English flyer draft, by March 5. Dana, insurance form to the library, Wednesday. Marcus, hear back from the nursing students about April 17, no due date given. The Spanish flyer has no owner.
+:::
+
+Post your scores in the Zoom chat, like this: **Copilot 4, ChatGPT 5**.
+
+#### Step 3: Discuss (3 min)
+
+- Which point did your tools miss?
+- Which answer could you send with the fewest changes?
+- Did two people with the same tool get the same score?
+
+**What to take from it.** AI answers vary from one run to the next, so one try doesn't tell you which tool is better. A clearer prompt often helps more than a different tool. Add this sentence to the prompt, run it again, and rescore:
+
+```text
+Say "no owner" if nobody was assigned, and note any conditions on each decision.
+```
+
+You could only score these answers because you had the thread. If you can't check an answer against its source, don't send it. [Core 4](workshop5.qmd) is about exactly this.
+
+:::
+
+---
+
+## Activity 2: Which Tool Would You Open? {.activity}
+
+::: {.activity}
+
+### Activity 2: Which Tool Would You Open?
+::: {.activity-meta}
+Duration: ~5 minutes | Format: Whole group, in the Zoom chat
+:::
+
+**Goal:** Practice choosing by the data first, then where the work is, then the features.
+
+Type the number and the tool you'd open. We'll do 2, 4, 5, and 7 together; try the rest on your own.
+
+1. A long email thread you need to catch up on before a 2:00 meeting
+2. A spreadsheet of student names and grades you want to check for errors
+3. An MPH student who wants practice questions from lecture slides
+4. A list of new PubMed articles on heat and health, every Monday
+5. Interview transcripts with names, collected under an IRB protocol
+6. A 90-page public report: what does it say about lead pipes?
+7. A flyer for a public event, with an illustration
+8. A grant section you've drafted in Word that's 200 words too long
+
+:::{.callout-note collapse="true"}
+## Where I'd start
+
+| Task | Open | Why |
+|---|---|---|
+| 1. Email thread | Copilot in Outlook | It's already there, and everyone has **Summarize** |
+| 2. Names and grades | Copilot | Student records can't go into ChatGPT Edu |
+| 3. Student practice questions | ChatGPT Edu | Students have it. Check the [course AI policy](tracks/ai-in-your-coursework.qmd) first |
+| 4. Weekly PubMed list | ChatGPT Edu scheduled task | It runs on its own. Open every link before you use it |
+| 5. Interview transcripts | Stop and ask first | Copilot **only if** the PI, the protocol, and any data agreement allow it |
+| 6. Long public report | Acrobat AI Assistant | It links answers to the page they came from |
+| 7. Event flyer | Adobe Express | Choose a Firefly model if you'll publish it |
+| 8. Grant section | Copilot in Word | Check the [funder's AI rules](tracks/grant-proposal-development.qmd), and edit the result yourself |
+
+More than one answer can work. If you chose something else, check it against the data table in Part 1.
+:::
+
+:::
+
+---
+
+## Wrap-Up (3 min)
+
+You don't need to know every tool. Ask three questions before you open one, in this order:
+
+1. **What data is in it?** Student records or health information means Copilot, or no AI at all.
+2. **Where is the work?** In Word, Excel, Outlook, or Teams, start with Copilot. In Zoom or a PDF, use the AI that's already there.
+3. **What has to happen?** Running on a schedule, or sharing with students, points to ChatGPT Edu.
+
+Then check the answer against the source, whichever tool you used.
+
+**In the Zoom chat:** one task you'll move to a different tool this week.
+
+---
+
+## Related
+
+- [Copilot Features](copilot-features.qmd) --- each part of Copilot Premium, with a prompt to try and where to start for your role
+- [Tools & Access](tools.qmd) --- how to get each tool, and the full data rules
+- [Copilot for Email](tracks/copilot-email.qmd) --- summarizing and drafting in Outlook
+- [Core 3: Set It Up Once](workshop3.qmd) --- build a Copilot agent or a ChatGPT Edu plugin
+- [Verifying AI Output](tracks/verifying-output.qmd) --- more ways to check an answer
+
+{{< include /_feedback-workshop.qmd >}}

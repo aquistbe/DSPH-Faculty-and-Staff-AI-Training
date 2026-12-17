@@ -32,6 +32,8 @@ website:
             text: "Core 4 · Verify, Disclose, Decide"
       - text: "Electives"
         menu:
+          - href: copilot-session.qmd
+            text: "Copilot and Your Other AI Tools"
           - href: workshop4.qmd
             text: "Documents & Visuals (Adobe)"
           - href: workshop6.qmd

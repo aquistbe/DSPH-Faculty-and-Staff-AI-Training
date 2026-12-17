@@ -58,6 +58,7 @@ Offered **once a year, by demand**. Dates are announced by school email.
 
 | Elective | What You'll Do |
 |----------|----------------|
+| [**Copilot and Your Other AI Tools**](copilot-session.qmd) | See which AI tools Drexel gives you, how Copilot compares with ChatGPT Edu, Claude, and Gemini, and test two tools on the same task |
 | [**Documents & Visuals with Adobe**](workshop4.qmd) | Acrobat AI Assistant for PDFs and Firefly for infographics and communication graphics |
 | [**AI for Curriculum Development**](workshop6.qmd) | Design courses and build teaching materials with Copilot Premium (or Copilot Chat), ChatGPT Edu, and Gemini Notebook, plus optional Canvas-ready pages with Claude Code or Codex |
 | [**How I Use AI: Building This Course**](how-i-use-ai.qmd) | A live demo of one real project, this website, as an example of AI in teaching, admin, and research work *(date to be announced)* |
@@ -93,6 +94,10 @@ Ethics and governance aren't a bolt-on module---they run through the whole serie
 
 ::: {.quick-link-card}
 [**Core 4**<br>Verify, Disclose, Decide](workshop5.qmd){.card-day}
+:::
+
+::: {.quick-link-card}
+[**Elective**<br>Copilot and Your Other AI Tools](copilot-session.qmd){.card-day}
 :::
 
 ::: {.quick-link-card}
@@ -142,7 +147,7 @@ The **four core sessions ran this fall and repeat in winter quarter**; winter da
 
 | Date | Time | Session |
 |------|------|---------|
-| Tue, Dec 15 | 1:00--2:00 PM | AI in the Classroom (faculty session on teaching with AI; Zoom link in the Outlook invitation) |
+| Thu, Dec 17 | 2:00--3:00 PM | [Copilot and Your Other AI Tools](copilot-session.qmd) (what Drexel provides, how Copilot compares, and how to choose; Zoom link in the invitation) |
 
 **Winter quarter:** the four core sessions repeat and the [AI for Curriculum Development elective](workshop6.qmd) runs; dates announced by school email and posted here. Missed a fall session? Every session page works on its own, and the [Self-Paced Tracks](tracks.qmd) cover the same ground.
 
