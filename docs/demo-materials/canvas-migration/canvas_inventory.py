@@ -190,7 +190,8 @@ def main():
         w(f"### {m.get('position')}. {m['name']} ({state}, id {m['id']})")
         for it in m.get("items", []):
             ref = it.get("page_url") or it.get("content_id") or it.get("external_url") or ""
-            w(f"- {'  ' * it.get('indent', 0)}{it.get('type')}: {it.get('title')} [ref {ref}]")
+            ind = it.get("indent", 0) or 0
+            w(f"- {'  ' * ind}{it.get('type')}: {it.get('title')} [ref {ref}]" + (f" (indent {ind})" if ind else ""))
         w("")
 
     w("## Pages\n")
