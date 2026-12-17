@@ -201,12 +201,13 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#part-2-how-copilot-compares-7-min" id="toc-part-2-how-copilot-compares-7-min" class="nav-link" data-scroll-target="#part-2-how-copilot-compares-7-min">Part 2: How Copilot Compares (7 min)</a>
   <ul class="collapse">
+  <li><a href="#if-you-analyze-data" id="toc-if-you-analyze-data" class="nav-link" data-scroll-target="#if-you-analyze-data">If you analyze data</a></li>
   <li><a href="#which-part-of-copilot" id="toc-which-part-of-copilot" class="nav-link" data-scroll-target="#which-part-of-copilot">Which part of Copilot?</a></li>
   </ul></li>
   <li><a href="#part-3-live-demos-20-min" id="toc-part-3-live-demos-20-min" class="nav-link" data-scroll-target="#part-3-live-demos-20-min">Part 3: Live Demos (20 min)</a>
   <ul class="collapse">
   <li><a href="#copilot-in-microsoft-apps" id="toc-copilot-in-microsoft-apps" class="nav-link" data-scroll-target="#copilot-in-microsoft-apps">Copilot in Microsoft apps</a></li>
-  <li><a href="#what-only-copilot-can-do" id="toc-what-only-copilot-can-do" class="nav-link" data-scroll-target="#what-only-copilot-can-do">What only Copilot can do</a></li>
+  <li><a href="#ask-across-your-files-with-a-notebook" id="toc-ask-across-your-files-with-a-notebook" class="nav-link" data-scroll-target="#ask-across-your-files-with-a-notebook">Ask across your files with a notebook</a></li>
   <li><a href="#the-same-material-in-other-tools" id="toc-the-same-material-in-other-tools" class="nav-link" data-scroll-target="#the-same-material-in-other-tools">The same material in other tools</a></li>
   </ul></li>
   <li><a href="#activity-1-same-task-two-tools" id="toc-activity-1-same-task-two-tools" class="nav-link" data-scroll-target="#activity-1-same-task-two-tools">Activity 1: Same Task, Two Tools</a>
@@ -428,7 +429,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><strong>What it can see</strong></td>
-<td>The file or email you have open, plus your Drexel email, files, and meetings when <strong>Work</strong> is on</td>
+<td>The file or email you have open, files you attach, and files you keep in a <strong>notebook</strong></td>
 <td>What you paste or upload</td>
 </tr>
 <tr class="odd">
@@ -533,7 +534,7 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><strong>Your Drexel email and files</strong></td>
-<td>Yes, with Work on</td>
+<td>Yes: the file or email you have open, or files in a notebook</td>
 <td>Only what you upload</td>
 <td>Only what you add; Low Risk only</td>
 </tr>
@@ -585,9 +586,10 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Copilot is the better choice when:</strong></p>
 <ul>
 <li>The work is already in Word, Excel, PowerPoint, Outlook, or Teams</li>
-<li>The answer is somewhere in your email or files</li>
+<li>The answer is in files you can keep together in one notebook</li>
 <li>The material is sensitive and Drexel allows it in OneDrive</li>
 <li>You want a research report that uses your own files too</li>
+<li>You want a second look at analysis code you already have</li>
 </ul>
 <p><strong>Another tool is better when:</strong></p>
 <ul>
@@ -596,7 +598,40 @@ ul.task-list li input[type="checkbox"] {
 <li>It’s a Zoom meeting: <strong><a href="./tracks/zoom-ai-companion.html">Zoom AI Companion</a></strong></li>
 <li>It’s a long PDF or a flyer: <strong><a href="./workshop4.html">Adobe</a></strong></li>
 <li>It’s a study guide from public readings: <strong>Gemini Notebook</strong> (formerly NotebookLM; Low Risk only)</li>
+<li>You want to build an analysis step by step, with the tool writing and running the code: <strong>Claude Code, Codex, or Antigravity</strong> (<code>agy</code>). See below.</li>
 </ul>
+<section id="if-you-analyze-data" class="level3">
+<h3 class="anchored" data-anchor-id="if-you-analyze-data">If you analyze data</h3>
+<p>It depends on what you’re doing, and on the data.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What you’re doing</th>
+<th>Good fit</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reviewing, explaining, or fixing code you already have</td>
+<td><strong>Copilot</strong>: paste or upload the script</td>
+<td>Up to High Risk, signed in with Drexel</td>
+</tr>
+<tr class="even">
+<td>A quick table, chart, or check of one spreadsheet</td>
+<td><strong>Copilot</strong> in Excel or <strong>Analyst</strong>; <strong>ChatGPT Edu</strong></td>
+<td>Follow <a href="#what-can-go-where">What can go where</a></td>
+</tr>
+<tr class="odd">
+<td>Working back and forth on a whole project: the tool reads your files, writes code, runs it, and fixes errors</td>
+<td><strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Antigravity</strong> (<code>agy</code> in the terminal)</td>
+<td>Low Risk only*</td>
+</tr>
+</tbody>
+</table>
+<p>* Codex is turned on in Drexel’s ChatGPT Edu for only a few people so far. If you have it there, the ChatGPT Edu data rule applies.</p>
+<p>These coding tools can read the files in the folder you open, so <strong>keep sensitive data out of that folder</strong>. One way to work: build the code with a made-up dataset that has the same columns, then run it yourself on the real data, outside the tool. <a href="./tracks/agent-harnesses-getting-started.html">Getting Started with AI Agent Harnesses</a> covers setup.</p>
+</section>
 <section id="which-part-of-copilot" class="level3">
 <h3 class="anchored" data-anchor-id="which-part-of-copilot">Which part of Copilot?</h3>
 <table class="caption-top table">
@@ -612,26 +647,22 @@ ul.task-list li input[type="checkbox"] {
 <td><strong>Copilot in that app</strong> (the Copilot button)</td>
 </tr>
 <tr class="even">
-<td>Find out what I promised, or what’s waiting on me</td>
-<td><strong>Chat</strong> with <strong>Work</strong> on</td>
+<td>Ask a general question, or brainstorm</td>
+<td><strong>Chat</strong></td>
 </tr>
 <tr class="odd">
-<td>Ask a general question, or brainstorm</td>
-<td><strong>Chat</strong> with <strong>Work</strong> off</td>
-</tr>
-<tr class="even">
 <td>Get a research summary with sources</td>
 <td><strong>Researcher</strong> (takes several minutes)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Analyze a spreadsheet and see the steps</td>
 <td><strong>Analyst</strong>, or Copilot in Excel</td>
 </tr>
-<tr class="even">
-<td>Keep one project’s files together</td>
-<td><strong>Projects</strong> (just you) or <strong>Workspaces</strong> (a team)</td>
-</tr>
 <tr class="odd">
+<td>Ask across one project’s files</td>
+<td><strong>A notebook</strong> (may show as <strong>Projects</strong>, just you, or <strong>Workspaces</strong>, a team)</td>
+</tr>
+<tr class="even">
 <td>Do the same task the same way each time</td>
 <td><strong>An agent</strong> you build (<a href="./workshop3.html">Core 3</a>)</td>
 </tr>
@@ -663,21 +694,22 @@ ul.task-list li input[type="checkbox"] {
 <pre class="text"><code>List the action items with owners and due dates. Flag any that weren't assigned.</code></pre>
 <p><em>Check:</em> are the owners right? Tell people when you’re transcribing.</p>
 </section>
-<section id="what-only-copilot-can-do" class="level3">
-<h3 class="anchored" data-anchor-id="what-only-copilot-can-do">What only Copilot can do</h3>
-<p>Copilot Premium can answer from your own Drexel email and files. I ask this with <strong>Work</strong> off, then start a new chat with <strong>Work</strong> on:</p>
-<pre class="text"><code>What was sent to the school about the AI workshops this month? List the dates and topics, and link to each message.</code></pre>
-<div class="callout callout-style-default callout-warning callout-titled">
+<section id="ask-across-your-files-with-a-notebook" class="level3">
+<h3 class="anchored" data-anchor-id="ask-across-your-files-with-a-notebook">Ask across your files with a notebook</h3>
+<p>A notebook keeps one project’s files together, and Copilot answers from them. Yours may be called <strong>Projects</strong> (just you) or <strong>Workspaces</strong> (a team), because Microsoft is renaming it. Create one, add both <a href="#demo-files">demo files</a>, and ask:</p>
+<pre class="text"><code>Who will use the study's results? What is the study's budget? Which seminar had the highest cost per attendee? Name the file each answer came from.</code></pre>
+<p><em>Check:</em> the results go to the city transportation department and its Vision Zero task force. June HMP cost the most, about $21.67 per person. The files don’t give a budget, so Copilot should say that.</p>
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warning</span>With Work On, Copilot Can Quote Anything You Can Open
+<span class="screen-reader-only">Note</span>What About the Work Switch?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>That includes messages you forgot about. Read every answer before you share it, and test a question privately before you ask it while sharing your screen.</p>
+<p>Microsoft describes a <strong>Work</strong> switch that lets Copilot search all your Drexel email, files, and meetings. It may not be on in our accounts yet. A notebook does something similar, but only with the files you add, so you know what it’s reading.</p>
 </div>
 </div>
 </section>
@@ -730,7 +762,7 @@ ul.task-list li input[type="checkbox"] {
 <h4 class="anchored" data-anchor-id="step-1-run-it-twice-6-min">Step 1: Run it twice (6 min)</h4>
 <ol type="1">
 <li>Click the <strong>copy icon</strong> in the corner of the gray box. It copies the prompt and the thread together.</li>
-<li>Open <strong>Copilot</strong> and turn <strong>Work off</strong>. Paste, then press Enter.</li>
+<li>Open a new chat in <strong>Copilot</strong>. Paste, then press Enter.</li>
 <li>Open <strong>ChatGPT Edu</strong>. Paste the same text, then press Enter.</li>
 <li>Read both answers next to the thread. Don’t fix anything yet.</li>
 </ol>

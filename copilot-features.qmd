@@ -57,7 +57,7 @@ This is what the left pane showed for Drexel in December 2026. Yours may be in a
 
 ### 2. The prompt box: what Copilot can see and use
 
-- **Work / Web switch** (Work IQ). With **Work** on, Copilot can draw on your Drexel email, meetings, chats, and files. With it off, it answers from the web and its training only. Turn it off for general questions, so answers don't pull in unrelated messages.
+- **Work / Web switch** (Work IQ). With **Work** on, Copilot can draw on your Drexel email, meetings, chats, and files. With it off, it answers from the web and its training only. Turn it off for general questions, so answers don't pull in unrelated messages. This switch may not be on in Drexel accounts yet (December 2026). If you don't see it, a [notebook](#projects-and-workspaces-formerly-notebooks) does something similar with the files you add.
 - **Attach** (the **+** or paperclip). Add a file from your computer or OneDrive. You can also type **/** to pick a file, person, or meeting by name.
 - **Model menu.** "Auto" lets Copilot choose. You can pick a GPT or Claude model yourself; see [Choosing a model](tools.qmd#choosing-a-model). Skip any model labeled **"with Data Retention."**
 - **@ (mention).** Type **@** to call an agent, such as @Researcher, inside a chat.

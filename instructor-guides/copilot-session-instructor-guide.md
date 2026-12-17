@@ -19,13 +19,13 @@ Both decks are built by `_tools/build_copilot_session.js`. Edit the text there, 
 
 **Privacy**
 
-- [ ] **Rehearse the Work switch demo (slide 15).** It searches your real mailbox. Run the exact prompt with Work on and read the whole answer. If anything private appears, use a screenshot with details covered.
+- [ ] **Notebook demo (slide 15):** create the notebook, add both demo files, and run the prompt once. Keep your other notebooks' names off screen.
 - [ ] For Outlook, open the made-up thread in its own window so your inbox isn't on screen.
 - [ ] Clear or hide the chat history lists, and turn off notifications. Share one window, not the desktop.
 
 **Activity 1**
 
-- [ ] Run it once in Copilot (Work off) and once in ChatGPT Edu, and score both. These outputs have not been tested in advance.
+- [ ] Run it once in Copilot (new chat) and once in ChatGPT Edu, and score both. These outputs have not been tested in advance.
 
 ## Run of show (2:00-3:00 PM)
 
@@ -34,7 +34,7 @@ Both decks are built by `_tools/build_copilot_session.js`. Edit the text there, 
 | 2:00-2:05 | Welcome, poll | 1-3 | P, C, or N in the chat. |
 | 2:05-2:13 | What you have at Drexel | 4-7 | Slow down on slide 7, the data table. |
 | 2:13-2:20 | How Copilot compares | 8-12 | Slide 9 is the main idea. Slide 12 can be skipped. |
-| 2:20-2:40 | Live demos | 13-16 | Word 2, Excel 3, PowerPoint 2, Outlook 2, Work switch 3, then about 2 minutes for each other tool. |
+| 2:20-2:40 | Live demos | 13-16 | Word 2, Excel 3, PowerPoint 2, Outlook 2, notebook 3, then about 2 minutes for each other tool. |
 | 2:40-2:52 | Activity 1 | 17-20 | 6 min to run, 3 to score, 3 to discuss. Hold slide 19 until most people have two answers. |
 | 2:52-2:57 | Activity 2 | 21-22 | Do 2, 4, 5, and 7. Spend the most time on 5. |
 | 2:57-3:00 | Wrap-up, feedback | 23-24 | One task to move to a different tool. |
@@ -46,6 +46,7 @@ Both decks are built by `_tools/build_copilot_session.js`. Edit the text there, 
 - **Word and Claude (gaps):** no timeline, budget, sample size, team roles, or privacy plan for street images.
 - **Excel and ChatGPT Edu:** 17 of 60 rows are over $12 per attendee. November HMP is exactly $12.00 and should not be flagged. Highest: June HMP, $260 for 12 people, about $21.67.
 - **PowerPoint:** anything with a date, dollar amount, or result was invented; the overview has none.
+- **Copilot notebook:** city transportation department and its Vision Zero task force; no budget in the files; June HMP, about $21.67.
 - **Gemini Notebook:** the city transportation department and its Vision Zero task force, plus other cities that reuse the open-source pipeline.
 
 ## Activity 1 answer key
@@ -61,7 +62,9 @@ Don't present the scores as a ranking. Answers vary from run to run, and it's on
 ## Questions you may get
 
 - **Which one is best?** It depends on the task, and it changes with each model release. The data rule and where the work lives settle most cases.
+- **What should I use to analyze data?** Copilot works for reviewing code. For something more interactive, Claude Code, Codex, or Antigravity (`agy`) is the better option. It depends on the task and the data: those are Low Risk only, except Codex inside Drexel's ChatGPT Edu (on for only a few people), where the ChatGPT Edu rule applies. Slide 11 and "If you analyze data" on the page.
 - **Is Claude approved, since it's in Copilot?** Claude models inside Copilot are covered by Drexel's Microsoft agreement. claude.ai and the Claude app are Low Risk only. Skip models labeled "with Data Retention". For PHI with a Claude model, confirm with the IT Help Desk first.
+- **Can Copilot search all my email?** That's the Work switch, which may not be on in our accounts yet. A notebook does something similar with files you add. In Outlook, Copilot works on the thread you have open.
 - **How long does the Premium opt-in take?** Drexel's page doesn't say.
 - **Can students get Premium?** No. They have ChatGPT Edu and Copilot Chat.
 - **Can Copilot run on a schedule?** The Workflows agent can set up automations, but what's turned on at Drexel may vary. ChatGPT Edu scheduled tasks are the option this series teaches.

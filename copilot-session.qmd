@@ -83,7 +83,7 @@ Go to [copilot.cloud.microsoft](https://copilot.cloud.microsoft/) and sign in wi
 | | Copilot Premium | Copilot Chat |
 |---|---|---|
 | **Who** | Faculty and professional staff who opted in | Everyone, including students |
-| **What it can see** | The file or email you have open, plus your Drexel email, files, and meetings when **Work** is on | What you paste or upload |
+| **What it can see** | The file or email you have open, files you attach, and files you keep in a **notebook** | What you paste or upload |
 | **Extra tools** | Researcher, Analyst, agents that use your files | Not included |
 | **In Outlook** | Summarize, draft, and coaching | **Summarize** button |
 | **Data rule** | Same for both when you sign in with Drexel | Same for both when you sign in with Drexel |
@@ -116,7 +116,7 @@ In Copilot's model menu, skip any model labeled **"with Data Retention."** See [
 
 | | Copilot Premium | ChatGPT Edu | Claude or Gemini (personal account) |
 |---|---|---|---|
-| **Your Drexel email and files** | Yes, with Work on | Only what you upload | Only what you add; Low Risk only |
+| **Your Drexel email and files** | Yes: the file or email you have open, or files in a notebook | Only what you upload | Only what you add; Low Risk only |
 | **Works inside Word, Excel, Outlook** | Yes | No: upload, then copy back | No Drexel-approved way |
 | **Models** | GPT and Claude | GPT | Its own company's |
 | **Long research report** | Researcher | Deep research (up to 5 a day, per Drexel's [FAQ](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20193)) | Depends on your plan |
@@ -130,9 +130,10 @@ Features change often, and which tool writes the "best" answer changes with each
 **Copilot is the better choice when:**
 
 - The work is already in Word, Excel, PowerPoint, Outlook, or Teams
-- The answer is somewhere in your email or files
+- The answer is in files you can keep together in one notebook
 - The material is sensitive and Drexel allows it in OneDrive
 - You want a research report that uses your own files too
+- You want a second look at analysis code you already have
 
 **Another tool is better when:**
 
@@ -141,17 +142,31 @@ Features change often, and which tool writes the "best" answer changes with each
 - It's a Zoom meeting: **[Zoom AI Companion](tracks/zoom-ai-companion.qmd)**
 - It's a long PDF or a flyer: **[Adobe](workshop4.qmd)**
 - It's a study guide from public readings: **Gemini Notebook** (formerly NotebookLM; Low Risk only)
+- You want to build an analysis step by step, with the tool writing and running the code: **Claude Code, Codex, or Antigravity** (`agy`). See below.
+
+### If you analyze data
+
+It depends on what you're doing, and on the data.
+
+| What you're doing | Good fit | Data |
+|---|---|---|
+| Reviewing, explaining, or fixing code you already have | **Copilot**: paste or upload the script | Up to High Risk, signed in with Drexel |
+| A quick table, chart, or check of one spreadsheet | **Copilot** in Excel or **Analyst**; **ChatGPT Edu** | Follow [What can go where](#what-can-go-where) |
+| Working back and forth on a whole project: the tool reads your files, writes code, runs it, and fixes errors | **Claude Code**, **Codex**, or **Antigravity** (`agy` in the terminal) | Low Risk only\* |
+
+\* Codex is turned on in Drexel's ChatGPT Edu for only a few people so far. If you have it there, the ChatGPT Edu data rule applies.
+
+These coding tools can read the files in the folder you open, so **keep sensitive data out of that folder**. One way to work: build the code with a made-up dataset that has the same columns, then run it yourself on the real data, outside the tool. [Getting Started with AI Agent Harnesses](tracks/agent-harnesses-getting-started.qmd) covers setup.
 
 ### Which part of Copilot?
 
 | I want to... | Use |
 |---|---|
 | Edit the document, sheet, or email in front of me | **Copilot in that app** (the Copilot button) |
-| Find out what I promised, or what's waiting on me | **Chat** with **Work** on |
-| Ask a general question, or brainstorm | **Chat** with **Work** off |
+| Ask a general question, or brainstorm | **Chat** |
 | Get a research summary with sources | **Researcher** (takes several minutes) |
 | Analyze a spreadsheet and see the steps | **Analyst**, or Copilot in Excel |
-| Keep one project's files together | **Projects** (just you) or **Workspaces** (a team) |
+| Ask across one project's files | **A notebook** (may show as **Projects**, just you, or **Workspaces**, a team) |
 | Do the same task the same way each time | **An agent** you build ([Core 3](workshop3.qmd)) |
 
 [Copilot Features](copilot-features.qmd) covers each part, with a prompt to try.
@@ -206,17 +221,19 @@ List the action items with owners and due dates. Flag any that weren't assigned.
 
 *Check:* are the owners right? Tell people when you're transcribing.
 
-### What only Copilot can do
+### Ask across your files with a notebook
 
-Copilot Premium can answer from your own Drexel email and files. I ask this with **Work** off, then start a new chat with **Work** on:
+A notebook keeps one project's files together, and Copilot answers from them. Yours may be called **Projects** (just you) or **Workspaces** (a team), because Microsoft is renaming it. Create one, add both [demo files](#demo-files), and ask:
 
 ```text
-What was sent to the school about the AI workshops this month? List the dates and topics, and link to each message.
+Who will use the study's results? What is the study's budget? Which seminar had the highest cost per attendee? Name the file each answer came from.
 ```
 
-:::{.callout-warning}
-## With Work On, Copilot Can Quote Anything You Can Open
-That includes messages you forgot about. Read every answer before you share it, and test a question privately before you ask it while sharing your screen.
+*Check:* the results go to the city transportation department and its Vision Zero task force. June HMP cost the most, about $21.67 per person. The files don't give a budget, so Copilot should say that.
+
+:::{.callout-note}
+## What About the Work Switch?
+Microsoft describes a **Work** switch that lets Copilot search all your Drexel email, files, and meetings. It may not be on in our accounts yet. A notebook does something similar, but only with the files you add, so you know what it's reading.
 :::
 
 ### The same material in other tools
@@ -246,7 +263,7 @@ Duration: ~12 minutes | Format: Individual, hands-on | Material: a made-up email
 #### Step 1: Run it twice (6 min)
 
 1. Click the **copy icon** in the corner of the gray box. It copies the prompt and the thread together.
-2. Open **Copilot** and turn **Work off**. Paste, then press Enter.
+2. Open a new chat in **Copilot**. Paste, then press Enter.
 3. Open **ChatGPT Edu**. Paste the same text, then press Enter.
 4. Read both answers next to the thread. Don't fix anything yet.
 
