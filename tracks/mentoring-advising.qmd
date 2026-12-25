@@ -172,7 +172,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [FERPA Basics (US Dept of Education)](https://studentprivacy.ed.gov/faq) — what's protected and what isn't.
+- [FERPA Basics (US Dept of Education)](https://studentprivacy.ed.gov/ferpa) — what's protected and what isn't.
 - [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools (Copilot Premium, ChatGPT Edu, Copilot Chat) and the data rules for each.
 
 ---

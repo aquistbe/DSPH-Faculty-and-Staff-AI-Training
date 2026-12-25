@@ -167,8 +167,10 @@ The **four core sessions ran this fall and repeat in winter quarter**; winter da
 - Bring a real (non-sensitive) work task you'd like help with---an email to draft, a document to summarize, a report section or assignment to outline
 - Read the one-page [data privacy rules](#data-privacy) below
 
+[]{#data-privacy}
+
 :::{.callout-warning}
-## Data Privacy --- Read This First {#data-privacy}
+## Data Privacy --- Read This First
 
 Drexel-approved tools are not all equal on data:
 

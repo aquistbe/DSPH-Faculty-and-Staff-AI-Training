@@ -165,7 +165,7 @@ Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading 
 
 ## Useful resources
 
-- [Anthropic Prompt Library](https://docs.anthropic.com/en/resources/prompt-library/library) — worked prompt/context examples.
+- [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — Anthropic's prompting guide, with examples.
 - [Drexel AI Tools](https://drexel.edu/provost/ai/tools) — approved tools and data rules (Copilot Premium is the main tool for faculty and staff).
 
 ---

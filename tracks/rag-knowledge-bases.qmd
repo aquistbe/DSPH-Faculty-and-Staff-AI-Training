@@ -37,9 +37,9 @@ Quality depends on retrieval: if the right passage isn't found, the answer is wr
 **Setup.** In Gemini Notebook, add these 5 **public** sources on pedestrian safety:
 
 1. [Philadelphia Vision Zero Action Plan (2017)](https://www.phila.gov/media/20171025174232/Vision-Zero-Action-Plan.pdf) — the city's strategy for eliminating traffic deaths
-2. [NHTSA Pedestrian Safety Report (2023)](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813558) — national pedestrian fatality trends
+2. [NHTSA Traffic Safety Facts: Pedestrians, 2023 Data](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813727) — national pedestrian fatality trends
 3. [WHO Global Status Report on Road Safety (2023)](https://www.who.int/publications/i/item/9789240086517) — global context for pedestrian injury
-4. [FHWA Proven Safety Countermeasures: Pedestrian Safety](https://safety.fhwa.dot.gov/provencountermeasures/) — evidence-based infrastructure interventions
+4. [FHWA Proven Safety Countermeasures: Pedestrian Safety](https://highways.dot.gov/safety/proven-safety-countermeasures) — evidence-based infrastructure interventions
 5. [Philadelphia Complete Streets Design Handbook](https://www.phila.gov/documents/complete-streets-design-handbook/) — city design standards for pedestrian infrastructure
 
 Add all five to a new notebook: upload the PDF where the link opens one, or paste the web link as a source (items 3–5 open web pages; you can add the page itself, or download the report PDF from it). These are all public government or NGO documents — no data-sensitivity concerns.
@@ -109,9 +109,9 @@ Add all five to a new notebook: upload the PDF where the link opens one, or past
 **Setup.** Open Claude Code in an empty folder. You'll point it at the same 5 public sources from Activity 1 (for items 3–5, it will need to find the report PDF on the page):
 
 1. [Philadelphia Vision Zero Action Plan (2017)](https://www.phila.gov/media/20171025174232/Vision-Zero-Action-Plan.pdf)
-2. [NHTSA Pedestrian Safety Report (2023)](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813558)
+2. [NHTSA Traffic Safety Facts: Pedestrians, 2023 Data](https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813727)
 3. [WHO Global Status Report on Road Safety (2023)](https://www.who.int/publications/i/item/9789240086517)
-4. [FHWA Proven Safety Countermeasures: Pedestrian Safety](https://safety.fhwa.dot.gov/provencountermeasures/)
+4. [FHWA Proven Safety Countermeasures: Pedestrian Safety](https://highways.dot.gov/safety/proven-safety-countermeasures)
 5. [Philadelphia Complete Streets Design Handbook](https://www.phila.gov/documents/complete-streets-design-handbook/)
 
 Reminder: Claude Code is not Drexel-supported and is approved for Low Risk Data only — never feed it student records, PHI, or unpublished research data.

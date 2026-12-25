@@ -129,7 +129,7 @@ Answer these, then check — your score suggests whether to dive in or skim the 
 Available in the shared OneDrive folder **Staff Faculty AI Workshop → Reading Material**, and online where linked:
 
 - [**How Responsible AI Changes in the Agent Era**](https://www.turingpost.com/p/how-responsible-ai-changes-in-the-agent-era) — responsibility as AI gains autonomy.
-- [**Prioritizing the Risks from Artificial Intelligence**](https://osf.io/pj2qr) — a framework for weighing AI risks.
+- [**Prioritization of Risks from Artificial Intelligence: A Delphi Study of 272 International Experts**](https://arxiv.org/abs/2606.04490) — experts rate the likelihood and severity of 24 AI risks.
 
 ## Useful resources
 
