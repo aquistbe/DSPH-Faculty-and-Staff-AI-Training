@@ -42,15 +42,15 @@ tracked_gw <- sum(mw) / 1000
 
 cat(sprintf("\nTracked current capacity: %.1f GW across %d sites with a nonzero value\n",
             tracked_gw, length(mw)))
-cat("Epoch's published headline was ~12.1 GW IT power / 78 sites in Aug 2026.\n")
+cat("Epoch's published headline was ~16.5 GW IT power / 101 sites in Dec 2026 (81 with current capacity).\n")
 cat("Differ a lot? You are probably summing FACILITY power rather than IT power.\n")
 
 ## 3. Parameters — this is the actual content of the exercise ----------------
-COVERAGE <- 0.27   # Epoch's share of globally DELIVERED AI compute, in
-                   # H100-equivalents, as of April 2026. NOTE: this is a share of
-                   # COMPUTE, not of megawatts, and it carries a different date
-                   # than the capacity snapshot. Both facts matter and they push
-                   # in opposite directions.
+COVERAGE <- 0.44   # Epoch's estimate of its share of global deployed AI COMPUTE
+                   # as of 25 Dec 2026 (90% CI 0.29-0.79). UPDATE THIS: the CSV
+                   # above is live, so read the current figure at the top of
+                   # https://epoch.ai/data/ai-data-centers before you run.
+                   # It is a share of compute, not of megawatts.
 HOURS    <- 8760
 
 estimate <- function(ratio_lo, ratio_hi,
@@ -69,11 +69,12 @@ naive <- estimate(ratio_lo = 1.00, ratio_hi = 1.00,   # today's capacity, all ye
                   util_lo  = 0.60, util_hi  = 0.80)   # "servers are busy"
 show("naive", naive)
 cat("\nCompare that with the IEA's 155 TWh for AI-focused data centres in 2025\n")
-cat("and de Vries-Gao's 46-82 TWh for the same year. You are 2-3x high.\n")
+cat("and de Vries-Gao's 46-82 TWh for the same year. You are roughly 2x the IEA figure.\n")
 
 ## 5. Correction one: WHICH YEAR are you estimating? --------------------------
-## The dominant error, and the least obvious. An August 2026 capacity snapshot
-## describes 2026 - not 2025. In a fleet doubling roughly annually, energy is the
+## The dominant error, and the least obvious. A December 2026 capacity snapshot
+## describes the end of 2026 - not 2025. The ratios below assume a late-2026
+## snapshot; lower them if you run this well into 2027. In a fleet doubling roughly annually, energy is the
 ## integral of the growth curve, not the endpoint times 8,760.
 cat("\n=== STEP 2: fix the time base ===\n")
 show("2026, average capacity (ratio 0.65-0.75)", estimate(0.65, 0.75, 0.60, 0.80))

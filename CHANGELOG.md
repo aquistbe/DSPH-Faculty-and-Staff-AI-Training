@@ -14,6 +14,23 @@ that forced the change.
 
 ---
 
+## 2026-12-25 — Sustainability Activity 4: Epoch coverage and capacity updated
+
+The starter scripts download Epoch AI's live data but had a fixed coverage fraction, so results had
+drifted outside the ranges on the page.
+
+| Figure | Old | New |
+|---|---|---|
+| Epoch coverage of global AI compute | 27% (April 2026) | 44% (25 December 2026; 90% CI 29–79%) |
+| Sites / current IT power | 78 / 12.1 GW | 101 / 16.5 GW |
+| Naive estimate | 280–440 TWh | 235–370 TWh |
+| Corrected 2026 | 120–250 TWh | 100–210 TWh |
+| Corrected 2025 | 55–130 TWh | 45–110 TWh |
+
+Source: <https://epoch.ai/data/ai-data-centers>, updated 22 December 2026.
+
+---
+
 ## 2026-11-30 — Footprint Explorer moved to its own repository
 
 The AI Environmental Footprint Explorer now lives in

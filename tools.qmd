@@ -88,7 +88,7 @@ Drexel has an **enterprise agreement** with Microsoft. Per Drexel's **[Get Start
 
 **How to get access**
 
-Sign in with your Drexel account at [m365.cloud.microsoft/chat](https://m365.cloud.microsoft/chat) or open the Copilot pane in Outlook. Confirm that Enterprise Data Protection is active before using it with Drexel content. Since April 2026, the in-app Copilot button in Word, Excel, and PowerPoint requires a paid license; without Copilot Premium, use Copilot Chat in the browser or Outlook instead ([details](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20230)).
+Sign in with your Drexel account at [m365.cloud.microsoft/chat](https://m365.cloud.microsoft/chat) or open the Copilot pane in Outlook. Confirm that Enterprise Data Protection is active before using it with Drexel content. Copilot inside Word, Excel, and PowerPoint comes with Copilot Premium, which faculty and professional staff can opt in to at no cost (see above). Without Premium, use Copilot Chat in the browser or Outlook instead ([details](https://servicedesk.drexel.edu/TDClient/277/Portal/KB/Article/20230)).
 
 **Data rules**
 

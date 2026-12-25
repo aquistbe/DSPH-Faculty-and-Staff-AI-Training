@@ -53,15 +53,15 @@ quietly summarize mw
 local tracked_gw = r(sum)/1000
 local nsites = r(N)
 display _newline "Tracked current capacity: " %5.1f `tracked_gw' " GW across " `nsites' " sites with a nonzero value"
-display "Epoch's published headline was ~12.1 GW IT power / 78 sites in Aug 2026."
+display "Epoch's published headline was ~16.5 GW IT power / 101 sites in Dec 2026 (81 with current capacity)."
 display "Differ a lot? You are probably summing FACILITY power rather than IT power."
 
 *--- 3. Parameters — the actual content of the exercise ---------------------
-* COVERAGE is Epoch's share of globally DELIVERED AI compute, in H100-equivalents,
-* as of April 2026. It is a share of COMPUTE, not of megawatts, and it carries a
-* different date than the capacity snapshot. Both facts matter, and they push in
-* opposite directions.
-local COVERAGE = 0.27
+* COVERAGE is Epoch's estimate of its share of global deployed AI COMPUTE as of
+* 25 Dec 2026 (90% CI 0.29-0.79). UPDATE THIS: the CSV above is live, so read the
+* current figure at the top of https://epoch.ai/data/ai-data-centers before you run.
+* It is a share of compute, not of megawatts.
+local COVERAGE = 0.44
 local HOURS    = 8760
 local IT_GW    = `tracked_gw' / `COVERAGE'
 
@@ -80,11 +80,12 @@ end
 display _newline "=== STEP 1: the obvious calculation ==="
 epochest `IT_GW' `HOURS' 1.00 1.00 0.60 0.80 "naive"
 display _newline "Compare with the IEA's 155 TWh for AI-focused data centres in 2025,"
-display "and de Vries-Gao's 46-82 TWh for the same year. You are 2-3x high."
+display "and de Vries-Gao's 46-82 TWh for the same year. You are roughly 2x the IEA."
 
 *--- 5. Correction one: which YEAR are you estimating? ----------------------
-* The dominant error, and the least obvious. An August 2026 capacity snapshot
-* describes 2026, not 2025. In a fleet doubling roughly annually, energy is the
+* The dominant error, and the least obvious. A December 2026 capacity snapshot
+* describes the end of 2026, not 2025. The ratios below assume a late-2026
+* snapshot; lower them if you run this well into 2027. In a fleet doubling roughly annually, energy is the
 * integral of the growth curve, not the endpoint times 8,760.
 display _newline "=== STEP 2: fix the time base ==="
 epochest `IT_GW' `HOURS' 0.65 0.75 0.60 0.80 "2026, average capacity (ratio 0.65-0.75)"

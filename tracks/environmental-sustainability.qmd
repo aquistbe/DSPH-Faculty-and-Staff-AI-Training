@@ -157,9 +157,9 @@ The explorer above puts specific AI tasks (a quick chatbot query, a long reasoni
 
 **Time** ~35 min · **Tools** R or Stata · **Data** [Epoch AI, *AI Data Centers*](https://epoch.ai/data/ai-data-centers) (CC-BY)
 
-**Goal.** Produce your own bottom-up estimate of AI data-center electricity use, compare it with two published estimates, and diagnose the gap. The diagnosis is the point — this activity is designed so that your first answer is wrong by roughly a factor of three, for reasons that generalize to almost any capacity-based estimate you will ever make.
+**Goal.** Produce your own bottom-up estimate of AI data-center electricity use, compare it with two published estimates, and diagnose the gap. The diagnosis is the point — this activity is designed so that your first answer is too high, by roughly a factor of two against the IEA figure and more against the other, for reasons that generalize to almost any capacity-based estimate you will ever make.
 
-**Why this dataset.** Epoch AI tracks individual AI data centers — 78 sites, roughly 12.1 GW of current IT power capacity — built up from satellite imagery, construction permits, and company statements, and released under a Creative Commons Attribution license. It is the only open, facility-level, AI-specific dataset available. Note what it does *not* contain: any estimate of energy consumed, or any utilization assumption. Epoch stops at capacity deliberately, because the utilization assumption is where the disagreement actually lives.
+**Why this dataset.** Epoch AI tracks individual AI data centers — 101 sites, roughly 16.5 GW of current IT power capacity as of December 2026 — built up from satellite imagery, construction permits, and company statements, and released under a Creative Commons Attribution license. It is the only open, facility-level, AI-specific dataset available. Note what it does *not* contain: any estimate of energy consumed, or any utilization assumption. Epoch stops at capacity deliberately, because the utilization assumption is where the disagreement actually lives.
 
 **Setup.** Download the starter script for your language and run it. Both scripts print the column names first — check them against what the code expects before trusting any output, since Epoch revises the schema as the database grows.
 
@@ -168,7 +168,7 @@ The explorer above puts specific AI tasks (a quick chatbot query, a long reasoni
 
 **Steps.**
 
-1. **Run the naive estimate.** The script computes: tracked IT power ÷ Epoch's stated coverage fraction × PUE × utilization × 8,760 hours. Record what you get (it should land around 280–440 TWh/year).
+1. **Run the naive estimate.** The script computes: tracked IT power ÷ Epoch's stated coverage fraction × PUE × utilization × 8,760 hours. Record what you get (with December 2026 data it should land around 235–370 TWh/year). Epoch updates this dataset often and the script downloads the live version, so first check the coverage percentage at the top of [Epoch's page](https://epoch.ai/data/ai-data-centers) and change `COVERAGE` in the script if it has moved from 44%.
 
 2. **Compare it with two published estimates for 2025.**
 
@@ -183,19 +183,19 @@ The explorer above puts specific AI tasks (a quick chatbot query, a long reasoni
 
 3. **Write down, before reading further, why you think your number is too high.** Be specific — name a quantity and a direction.
 
-4. **Now fix the two things that matter.** First the time base: an August 2026 capacity snapshot describes **2026**, not 2025, and in a fleet doubling annually the energy is the integral of the growth curve, not the endpoint times 8,760. Second the load factor: published fleet-wide effective load runs **0.4–0.6**, not 0.6–0.8. The scripts do both, and report a 2026 estimate and a 2025 back-cast separately.
+4. **Now fix the two things that matter.** First the time base: a December 2026 capacity snapshot describes the end of **2026**, not 2025, and in a fleet doubling annually the energy is the integral of the growth curve, not the endpoint times 8,760. Second the load factor: published fleet-wide effective load runs **0.4–0.6**, not 0.6–0.8. The scripts do both, and report a 2026 estimate and a 2025 back-cast separately. Their time-base ratios assume a late-2026 snapshot; if you run this well into 2027, lower them.
 
 5. **Rank the corrections by how much each one moves your answer.** The script's last section changes one assumption at a time from the naive values (only the load factor; only the time base, to 2026; only the time base, to 2025; then both). Record the effect of each. Then check your ranking against Module "Capacity is not consumption" in the [Footprint Explorer](https://aquistbe.github.io/ai-footprint-explorer/).
 
 6. **State the boundary problem.** In one or two sentences, explain why the IEA figure being larger than de Vries-Gao's does not mean either is wrong.
 
-**Expected result.** A defensible band of roughly **120–250 TWh for 2026** and **55–130 TWh for 2025**, a ranked list of what went wrong in the naive version, and a written statement of why your 2025 estimate should sit *below* the IEA's 155 TWh rather than matching it.
+**Expected result.** A defensible band of roughly **100–210 TWh for 2026** and **45–110 TWh for 2025**, a ranked list of what went wrong in the naive version, and a written statement of why your 2025 estimate should sit *below* the IEA's 155 TWh rather than matching it.
 
 **Check your work.** If your ranking puts "planned capacity is included in the total" at the top, re-read the Epoch documentation — sites under construction contribute zero to the current-capacity total. The dominant error is the time base: you annualized a snapshot taken today against a calendar year that has already ended, for a fleet that grows about 2× a year.
 
 **Common pitfalls.**
 
-- Dividing a *power* figure by a *compute*-based coverage fraction. Epoch's 27% is a share of delivered H100-equivalents, not a share of megawatts, and it carries a different date than the capacity snapshot. Both facts matter, and they push in opposite directions.
+- Dividing a *power* figure by a *compute*-based coverage fraction. Epoch's 44% (as of December 25, 2026) is a share of global AI computing capacity, not a share of megawatts. It is also uncertain: Epoch's 90% interval is 29% to 79%, which alone moves your answer by more than a factor of two. If you use a coverage figure from a different date than the capacity snapshot, you add another error.
 - Treating nameplate capacity as average draw. Published fleet-wide effective load factors run 0.4–0.6; LBNL models inference fleets nearer 0.2.
 - Reporting a point estimate. Every input here is a range. Your output is a range.
 
