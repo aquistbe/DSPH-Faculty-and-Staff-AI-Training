@@ -3350,7 +3350,14 @@
     "href": "tracks/governance-ethics.html#not-sure-where-to-start",
     "title": "Governance, Ethics & Equity Track",
     "section": "Not sure where to start?",
-    "text": "Not sure where to start?\nAnswer a few questions to find your starting point in this track.\n\n\n\n\n\n\n\n\n\nWarningData rules apply throughout\n\n\n\nUse public or non-sensitive data for every activity, and match any tool to Drexel’s data classification. See Tools & Access and Drexel’s AI Tools page. Study data is stricter: never in commercial/consumer AI tools, and even aggregate or de-identified study data needs the PI’s approval and must respect the IRB protocol, DUA, and the data’s terms of use — see the Research Data callout on Tools & Access."
+    "text": "Not sure where to start?\nAnswer a few questions to find your starting point in this track."
+  },
+  {
+    "objectID": "tracks/governance-ethics.html#useful-resources",
+    "href": "tracks/governance-ethics.html#useful-resources",
+    "title": "Governance, Ethics & Equity Track",
+    "section": "Useful resources",
+    "text": "Useful resources\n\nOIF AI Legislation Tracker — federal AI bills since 2017 and state AI bills since 2019, with sponsors and status. Run by the Open Intelligence Foundation, which reads each bill for its effect on open-source and open-weight AI. Not legal advice.\n\n\n\n\n\nWarningData rules apply throughout\n\n\n\nUse public or non-sensitive data for every activity, and match any tool to Drexel’s data classification. See Tools & Access and Drexel’s AI Tools page. Study data is stricter: never in commercial/consumer AI tools, and even aggregate or de-identified study data needs the PI’s approval and must respect the IRB protocol, DUA, and the data’s terms of use — see the Research Data callout on Tools & Access."
   },
   {
     "objectID": "tracks/governance-ethics.html#give-feedback-on-this-page",

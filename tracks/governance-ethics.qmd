@@ -38,6 +38,10 @@ Answer a few questions to find your starting point in this track.
 </script>
 </div>
 
+## Useful resources
+
+- [OIF AI Legislation Tracker](https://legislationtracker.ai/) — federal AI bills since 2017 and state AI bills since 2019, with sponsors and status. Run by the Open Intelligence Foundation, which reads each bill for its effect on open-source and open-weight AI. Not legal advice.
+
 ::: {.callout-warning}
 ## Data rules apply throughout
 Use **public or non-sensitive** data for every activity, and match any tool to Drexel's data classification. See [Tools & Access](../tools.qmd) and Drexel's [AI Tools page](https://drexel.edu/provost/ai/tools). **Study data is stricter:** never in commercial/consumer AI tools, and even aggregate or de-identified study data needs the PI's approval and must respect the IRB protocol, DUA, and the data's terms of use — see the Research Data callout on [Tools & Access](../tools.qmd).
